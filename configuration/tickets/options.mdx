@@ -44,24 +44,45 @@ Option permissions are broken into three distinct groups:
     Controls basic user access.
     * **Required Roles**: Only members with these roles can open tickets from this option. If left empty, any member can open a ticket.
     * **Require All Roles**: Requires **every** selected role (instead of just any one).
-    * **Ticket Creator Can Close**: Controls whether the ticket creator can close tickets.
+    * **Ticket Permissions**: Extra permissions given to the ticket creator in tickets from this option. See [Ticket Permissions](#ticket-permissions).
+
+    **Close Behavior:**
+    * **Auto-Delete On Auto-Close**: Lets the option's `Auto-Delete Timer` also run on tickets that were closed automatically for inactivity. When this is off, only tickets closed by a person get auto-deleted.
     * **Close On Leave**: Automatically closes tickets if the ticket creator leaves the server. This uses the normal close flow and the documented reason will be `"Ticket creator left the server."`.
+    * <Badge stroke color="green">Enabled by default</Badge> **Creator Can Close**: Controls whether the ticket creator can close tickets.
+    * <Badge stroke color="red">Disabled by default</Badge> **Keep Creator Visible**: Lets the ticket creator keep seeing their ticket after it is closed. They can read it but can't send messages.
+    * <Badge stroke color="red">Disabled by default</Badge> **Keep Greeting**: Keeps the greeting message when the ticket is closed. The close message is posted underneath it instead of replacing it, so transcripts still have the greeting. See [Keep Greeting](/configuration/tickets/lifecycle#keep-greeting).
   </Tab>
   <Tab title="Support">
     Controls support visibility and permissions.
     * **Support Roles**: Staff roles that should see/manage tickets from this option exclusively. If not set, global staff roles will be used.
+    * **Ticket Permissions**: Extra permissions given to visible support roles in tickets from this option. See [Ticket Permissions](#ticket-permissions).
     *  <Badge stroke color="red">Disabled by default</Badge> **Keep Staff Visible On Claim**: Lets option support roles keep seeing tickets even after they are claimed by another staff member.
     *  <Badge stroke color="red">Disabled by default</Badge> **Staff Can Speak On Claim**: Lets support roles continue replying even when a ticket is claimed. `Keep Staff Visible On Claim` must be enabled for this to work.
+    *  <Badge stroke color="red">Disabled by default</Badge> **Allow Claim Takeovers**: Lets support roles claim a ticket that a <Badge stroke color="orange">Trainee</Badge> already claimed, taking it over from them. Falls back to global staff roles if the option has no support roles.
   </Tab>
   <Tab title="Trainees">
     Controls trainee visibility and permissions.
     * **Trainee Roles**: Trainee roles that can visually see tickets from this option.
-    * **Keep Trainees Visible On Claim**: Lets trainee roles keep seeing tickets after they are claimed by another staff member.
+    * **Ticket Permissions**: Extra permissions given to trainee roles in tickets from this option. See [Ticket Permissions](#ticket-permissions).
+    * <Badge stroke color="green">Enabled by default</Badge> **Keep Trainees Visible On Claim**: Lets trainee roles keep seeing tickets after they are claimed by another staff member.
     * **Trainees Can Claim**: Allows trainees to claim tickets.
     * **Trainees Can Close**: Allows trainees to close tickets.
     * **Trainees Can Speak**: Allows trainees to reply in tickets by default.
   </Tab>
 </Tabs>
+
+### Ticket Permissions
+`Member`, `Support`, and `Trainees` each have their own **Ticket Permissions** list. Any permission you select is allowed for that group in tickets opened from this option. These stay applied when the ticket is claimed, unclaimed, closed, reopened, or moved.
+
+| Permission | What it allows |
+| ---------- | -------------- |
+| `Embed Links` | Embeds from posted links |
+| `Attach Files` | File uploads |
+| `Add Reactions` | Adding reactions to messages |
+| `Use Emoji` | External custom emoji |
+| `Use Stickers` | External stickers |
+| `Send Voice Messages` | Voice messages |
 
 ---
 
@@ -77,6 +98,8 @@ Attach an optional intake form prior to ticket creation.
 ## Messages and Automations
 
 Messages dictate the literal output text at different points in the ticket workflow. You can easily utilize context variables inside of these.
+
+<Tip>Most message editors have an **Allowed Mentions** checkbox labeled `Roles`. Turn it on to let the message ping roles. Members mentioned in the message are always pinged.</Tip>
 
 <AccordionGroup>
   <Accordion title="Greeting" icon="hand-wave">
@@ -97,7 +120,7 @@ Messages dictate the literal output text at different points in the ticket workf
     * **Auto-Close Message**: optional message sent when this option closes a ticket automatically
     * **Auto-Close Timer**: optional per-option timer that closes tickets after author inactivity (set it between `1m` and `30d`)
     * **Auto-Delete Message**: optional message sent when this option automatically deletes a closed ticket
-    * **Auto-Delete Timer**: optional per-option timer that deletes closed ticket channels automatically. Set it to `0s` if you want the ticket to delete immediately after it is closed. Reopening or manually deleting the ticket clears that pending auto-delete
+    * **Auto-Delete Timer**: optional per-option timer that deletes closed ticket channels automatically. Set it to `0s` if you want the ticket to delete immediately after it is closed. Reopening or manually deleting the ticket clears that pending auto-delete. Tickets that were auto-closed are only auto-deleted if `Auto-Delete On Auto-Close` is enabled under `Permissions > Member`
     * **Inactivity Message**: reminder sent when the creator has gone quiet for too long
     * **Inactivity Timer**: how long to wait before sending the inactivity reminder
   </Accordion>

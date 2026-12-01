@@ -34,6 +34,9 @@ $v{field: User && {ticket.form.field.user} inline}
 $v{field: Reason && {ticket.form.field.reason}}
 ```
 
+### Allowed Mentions
+Most message editors have an **Allowed Mentions** checkbox labeled `Roles`. When it is checked, role mentions in that message will ping. Members mentioned in the message are always pinged.
+
 ### Required Roles Message
 Each option has its own `Required Roles` message inside the `messages` section of the option settings. Use this to explain to a member why they are not permitted to open that option.
 - It is always sent <Tooltip headline="Ephemeral Messages" tip="Ephemeral messages are only visible to the user who triggered the command." cta="Learn more" href="https://support-apps.discord.com/hc/en-us/articles/26501839512855-Ephemeral-Messages-FAQ">ephemerally</Tooltip>.

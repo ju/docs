@@ -14,10 +14,13 @@ You can fully customize how the panel functions, and how it looks on the fronten
 
 ## Panel Configuration Options
 
+<Tip>If your server only has one panel, `/tickets panels` opens it directly. Press `Back` to get to the panel list, where you can add more.</Tip>
+
 <AccordionGroup>
   <Accordion title="Behavior" icon="gear">
     * **Delete Delay**: How long a deleted ticket waits before its channel is actually removed from the server. Set it to `0s` if you want deletion to happen immediately.
     * **Maximum Open Tickets**: How many concurrent tickets a single member may have open on this specific panel at once.
+    * **Support Ticket Limit Bypass**: Lets members with a global ticket <Badge stroke color="yellow">Staff</Badge> role open more tickets than the `Maximum Open Tickets` limit.
     * **Auto-Pin Controls**: Automatically pins the ticket control message in the created ticket.
     * **Claims Enabled**: Panel-wide toggle controlling whether staff can claim tickets.
   </Accordion>

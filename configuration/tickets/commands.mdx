@@ -78,7 +78,7 @@ Because ticket ecosystems have so many users and actions, **permissions are stri
   <Accordion title="Claiming" icon="hand">
     **These require:**
     - Claiming enabled on the panel
-    - The ticket is not already claimed
+    - The ticket is not already claimed (unless the option has *Allow Claim Takeovers* enabled and a <Badge stroke color="orange">Trainee</Badge> claimed it)
     - The ticket creator cannot claim their own ticket
     
     **And one of the following:**
@@ -131,6 +131,7 @@ Because ticket ecosystems have so many users and actions, **permissions are stri
       **Extra notes:**
       - `/tickets allow add` and `/tickets deny` require the bot to have `Manage Channels`.
       - `/tickets delete` is strict for trainees. A trainee cannot delete a ticket.
+      - `/tickets delete` deletes the ticket straight away without a confirmation, and replies with the delete countdown. The `Delete` button inside a ticket still asks first.
       - `/tickets transcript` by case ID falls back to archived transcript access. If there is no matching live ticket record, only the server owner or an administrator can access it.
     </Info>
   </Accordion>

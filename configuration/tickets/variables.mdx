@@ -45,6 +45,8 @@ You can also use other variables from the [scripting variables](/resources/scrip
     | `{ticket.deleted_at}` | The ticket's deletion time |
     | `{ticket.deleted_at.raw}` | The ticket's deletion time (unix) |
     | `{ticket.deleted_at.short}` | The ticket's deletion time (short) |
+    | `{ticket.duration}` | How long the ticket was open, in words (e.g. `1 hour, 55 minutes`) |
+    | `{ticket.duration.raw}` | How long the ticket was open (seconds) |
     | `{ticket.last_author_message_at}` | The ticket's last author message time |
     | `{ticket.last_author_message_at.raw}` | The ticket's last author message time (unix) |
     | `{ticket.last_inactivity_notice_at}` | The ticket's last inactivity notice time |
@@ -223,14 +225,17 @@ Timestamps usually come in three forms:
     | `{ticket.transcript.created_at}` | The transcript's creation date |
     | `{ticket.transcript.created_at.raw}` | The transcript's creation date (unix) |
     | `{ticket.transcript.created_at.short}` | The transcript's creation date (short) |
-    | `{ticket.transcript.expires_at}` | The transcript's expiration date |
-    | `{ticket.transcript.expires_at.raw}` | The transcript's expiration date (unix) |
-    | `{ticket.transcript.expires_at.short}` | The transcript's expiration date (short) |
+    | `{ticket.transcript.expires_at}` | Always `Indefinite` |
+    | `{ticket.transcript.expires_at.raw}` | Always `Indefinite` |
+    | `{ticket.transcript.expires_at.short}` | Always `Indefinite` |
+
+    <Info>Transcripts no longer expire. They are kept for as long as bleed is in your server, so the `expires_at` variables now always say `Indefinite`. They still work in saved messages, but you can remove them.</Info>
   </Tab>
 </Tabs>
 
 ---
 ## <Icon icon="lightbulb" size={32} />  Quick Tips
+* `ticket.duration` counts from when the ticket was opened until it was closed (or deleted, if it was deleted while open). While the ticket is still open, it counts up to now. It shows the two largest units, like `2 days, 4 hours`.
 * The base timer variables return raw seconds. Use the `.human` variants for formatted values like `5m`, `2h`, or `1d12h`.
 * Use `ticket.form.field.<key>` for the display value users submitted.
 * Use `ticket.form.field.<key>.raw` when you need the raw stored value or selected ID.

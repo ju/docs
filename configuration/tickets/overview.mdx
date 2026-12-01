@@ -32,6 +32,7 @@ The ticket system supports scaling and customizations to fit your server's needs
     - Auto-close timers.
     - Auto-delete timers.
     - Close-on-leave automation.
+    - Optional auto-delete for auto-closed tickets.
   </Accordion>
 
   <Accordion title="Roles & Access" icon="shield">
@@ -40,7 +41,10 @@ The ticket system supports scaling and customizations to fit your server's needs
     - Personal ticket claim profiles for staff, support, and trainees.
     - Server-wide ticket profile enable/disable controls.
     - Required-role gating (any-role or all-role matching).
-    - Trainee toggles (claim, close, speak).
+    - Trainee toggles (claim, close, speak, stay visible on claim).
+    - Claim takeovers from trainees.
+    - Extra per-option channel permissions for members, support, and trainees (embeds, files, reactions, emoji, stickers, voice messages).
+    - Staff bypass for the max open tickets limit.
     - System blacklists.
     - Lifecycle-aware manual ticket access (`allow` / `deny`).
   </Accordion>
@@ -51,7 +55,8 @@ The ticket system supports scaling and customizations to fit your server's needs
     - Channel name format overrides.
     - Claim categories and claim rename templates.
     - Close categories and close rename templates.
-    - Toggles controlling whether a creator can close their own ticket.
+    - Toggles controlling whether a creator can close their own ticket, and whether they can still see it after it closes.
+    - Keeping the greeting message when a ticket closes.
     - Staff visibility toggles for claimed tickets.
     - Support for button panels and dropdown panels.
   </Accordion>

@@ -79,7 +79,7 @@ flowchart TD
 
     subgraph CLOSE["Close"]
         direction TB
-        CLS1[Mark closed · hide creator] --> CLS2[Deny manual allows while closed]
+        CLS1[Mark closed · hide creator unless Keep Creator Visible] --> CLS2[Deny manual allows while closed]
         CLS2 --> CLS3[Move to close category if configured]
         CLS3 --> CLS4[Rename via close template if configured]
         CLS4 --> CLS5[Record closer & reason]
@@ -182,12 +182,12 @@ flowchart TD
   <Accordion title="5. Close" icon="lock">
     Closing a ticket:
     * Marks it closed.
-    * Hides the creator from the channel.
+    * Hides the creator from the channel, unless `Keep Creator Visible` is enabled on the option. Then the creator can still read the ticket but can't send messages.
     * Also denies manually allowed users and roles while the ticket is closed.
     * If the option has a close category, the ticket is moved there on close.
     * If the option has a close rename template, the ticket is renamed on close.
     * Records who closed it and why.
-    * Can send a close message and optional DM.
+    * Can send a close message and optional DM. The close message replaces the greeting, unless `Keep Greeting` is enabled on the option.
   </Accordion>
 
   <Accordion title="6. Reopen" icon="lock-open">
@@ -206,6 +206,8 @@ flowchart TD
     * Generates or refreshes a transcript before deletion, even if no log channel is configured.
     * Can log the final result in the configured log channel.
     * Removes the channel after the configured delete delay.
+
+    `/tickets delete` deletes the ticket right away without asking you to confirm, and replies with the delete countdown. The `Delete` button inside the ticket still asks for confirmation.
   </Accordion>
 </AccordionGroup>
 
@@ -228,6 +230,7 @@ Set up automation at the Option level to keep channels clean:
     * The system tracks the same creator activity window.
     * If the creator stays inactive long enough, the ticket closes automatically.
     * The auto-close message is sent when that timer triggers.
+    * The recorded close reason becomes `"Closed automatically after inactivity."`
     * `{ticket.closed_automatically}` becomes available for templates.
   </Accordion>
 
@@ -238,6 +241,7 @@ Set up automation at the Option level to keep channels clean:
     * Reopening the ticket clears that timer.
     * Deleting the ticket manually clears that timer too.
     * When the timer expires, the closed ticket channel is deleted automatically.
+    * Tickets closed by **Auto-Close** are skipped unless `Auto-Delete On Auto-Close` is enabled on the option.
   </Accordion>
 
   <Accordion title="Close On Leave" icon="person-walking-arrow-right">
@@ -247,6 +251,17 @@ Set up automation at the Option level to keep channels clean:
     * Close category moves, close rename templates, close messages, and close DMs still behave normally.
     * The recorded close reason becomes `"Ticket creator left the server."`
   </Accordion>
+
+  <Accordion title="Keep Greeting" icon="hand-wave">
+    A ticket's greeting is its first control message, the one with the `Close` and `Claim` buttons. By default, closing a ticket replaces it with the close message.
+
+    If `Keep Greeting` is enabled on the option (`Permissions > Member > Close Behavior`):
+    * Closing posts the close message as a new message under the greeting, and the close message gets the ticket's buttons.
+    * The greeting only loses its buttons. The rest of it stays, and so does the transcript's copy.
+    * Reopening and claiming then work from the close message as usual.
+    * Deleting an open ticket with `/tickets delete` keeps the greeting the same way.
+    * Moving a ticket to another option still replaces the greeting.
+  </Accordion>
 </AccordionGroup>
 
 ---
@@ -255,6 +270,8 @@ Set up automation at the Option level to keep channels clean:
 
 Transcripts allow archival of ticket data in a log channel to be viewed later.
 
+<Info>Transcripts don't expire. They are kept for as long as bleed is in your server. If bleed leaves, the server's data and transcripts are deleted 30 days later.</Info>
+
 **The transcript system can:**
 * Generate a transcript on demand.
 * Generate or refresh a transcript automatically when a ticket is closed.
@@ -262,7 +279,6 @@ Transcripts allow archival of ticket data in a log channel to be viewed later.
 * Refresh an existing transcript for the same ticket.
 * Reuse the same transcript record instead of making endless duplicates.
 * Include transcript links in logs and variables.
-* Include transcript expiration timestamps in variables and the default transcript log.
 * Fetch an existing saved transcript by case ID.
 
 **Available access paths via commands:**
