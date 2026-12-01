@@ -1,0 +1,32 @@
+---
+title: "Autonick"
+description: "Variables for the nickname given to new members."
+icon: "user-pen"
+---
+
+These variables can be used in the autonick, which is the nickname given to members when they join your server. You can set it with the **Autonick** setting on the **Roles & Automation** page of the `/settings config` command. The autonick is raw text only.
+
+<Info>
+  `{user.*}` is the member who joined. Every `{user.*}`, `{guild.*}`, `{date.*}`, `{time.*}` and `{roblox.*}` variable on the [variables](/resources/scripting/variables) page can be used, but `{channel.*}` variables cannot.
+</Info>
+
+<Warning>
+  Variables must be written exactly as shown, without any spaces inside the brackets. Misspelled variables will not cause an error. They will appear as raw text instead.
+</Warning>
+
+<Warning>
+  The autonick must be between **2** and **32** characters. Discord does not allow nicknames over **32** characters, so if the nickname is longer than that once its variables are filled, no nickname is set.
+</Warning>
+
+## Most Used
+
+| Variable              | Output                    |
+| --------------------- | ------------------------- |
+| `{user.name}`         | The member's username     |
+| `{user.display_name}` | The member's display name |
+
+<Tip>
+  `{user.display_name} | {guild.name}` will display as **jon | bleed**.
+</Tip>
+
+Every other shared variable can be found on the [variables](/resources/scripting/variables) page.

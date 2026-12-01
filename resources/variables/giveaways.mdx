@@ -1,0 +1,87 @@
+---
+title: "Giveaways"
+description: "Variables for the giveaway Message, End Message and Win Message."
+icon: "party-horn"
+---
+
+These variables can be used in a giveaway's Message, End Message and Win Message, which are set when you start a giveaway with the `/giveaways start` command or in a preset. The Message is posted while the giveaway is running, the End Message replaces it once the giveaway ends, and the Win Message is sent to each winner in their DMs. All three can be [components](/resources/scripting/components) or an [embed](/resources/scripting/embeds). You can learn more about giveaways on the [giveaway](/miscellaneous/giveaway) page.
+
+<Info>
+  In the Message and End Message, `{user.*}` is the giveaway's first host. In the Win Message, `{user.*}` is the winner it is sent to. Every `{user.*}`, `{guild.*}`, `{date.*}`, `{time.*}` and `{roblox.*}` variable on the [variables](/resources/scripting/variables) page can be used, but `{channel.*}` variables cannot. Use `{giveaway.channel.mention}` instead.
+</Info>
+
+<Warning>
+  Variables must be written exactly as shown, without any spaces inside the brackets. Misspelled variables will not cause an error. They will appear as raw text instead.
+</Warning>
+
+## Giveaway
+
+| Variable                     | Output                                                              |
+| ---------------------------- | ------------------------------------------------------------------- |
+| `{giveaway.prize}`           | The giveaway's prize                                                |
+| `{giveaway.description}`     | The giveaway's description (possibly empty)                         |
+| `{giveaway.duration}`        | The giveaway's length, like `1 day and 2 hours`                     |
+| `{giveaway.end}`             | The giveaway's end date as a relative timestamp (e.g. `in 3 hours`) |
+| `{giveaway.end.date}`        | The giveaway's end date as a full date                              |
+| `{giveaway.winners}`         | The giveaway's number of winners                                    |
+| `{giveaway.winners.mention}` | The winners' mentions                                               |
+| `{giveaway.winners.name}`    | The winners' usernames                                              |
+| `{giveaway.entries}`         | The giveaway's number of entries                                    |
+| `{giveaway.emoji}`           | The giveaway's entry emoji (🎉 by default)                           |
+| `{giveaway.color}`           | The giveaway's color as a hex code (possibly empty)                 |
+| `{giveaway.image}`           | The giveaway's image URL (possibly empty)                           |
+| `{giveaway.thumbnail}`       | The giveaway's thumbnail URL (possibly empty)                       |
+| `{giveaway.channel.mention}` | The giveaway channel's mention                                      |
+| `{giveaway.url}`             | The giveaway message's link                                         |
+
+## Hosts
+
+| Variable                   | Output                                                                     |
+| -------------------------- | -------------------------------------------------------------------------- |
+| `{giveaway.host.name}`     | The first host's username (`Unknown` if they left)                         |
+| `{giveaway.host.mention}`  | The first host's mention                                                   |
+| `{giveaway.host.id}`       | The first host's ID                                                        |
+| `{giveaway.hosts.name}`    | Every host's username, separated by commas (`Unknown` for a host who left) |
+| `{giveaway.hosts.mention}` | Every host's mention, separated by commas                                  |
+
+## Requirements
+
+| Variable                           | Output                                                       |
+| ---------------------------------- | ------------------------------------------------------------ |
+| `{giveaway.requirements}`          | Every requirement on its own line, or `None`                 |
+| `{giveaway.minlevel}`              | The minimum level, like `Level 5`, or `None`                 |
+| `{giveaway.maxlevel}`              | The maximum level, like `Level 50`, or `None`                |
+| `{giveaway.age}`                   | The minimum account age, like `2 weeks`, or `None`           |
+| `{giveaway.stay}`                  | The minimum time in the server, like `3 days`, or `None`     |
+| `{giveaway.requiredroles.name}`    | The required roles' names, separated by commas, or `None`    |
+| `{giveaway.requiredroles.mention}` | The required roles' mentions, separated by commas, or `None` |
+| `{giveaway.awardroles.name}`       | The names of the roles given to winners, or `None`           |
+| `{giveaway.awardroles.mention}`    | The mentions of the roles given to winners, or `None`        |
+
+<Tip>
+  In a components message, use `{controls}` to place the entry button, or `{controls && side}` to place it beside a block of text. The Win Message is sent in DMs, so it cannot use `{controls}`. `{controls}` is a spot in the script, not a variable.
+</Tip>
+
+<Tip>
+  `{color: {giveaway.color}}` will be removed if the giveaway has no color, so it can be used in every giveaway.
+</Tip>
+
+## Only in Some Cases
+
+<Info>
+  `{giveaway.winners.mention}` and `{giveaway.winners.name}` are for the End Message. They will display as `None` while the giveaway is running or if nobody won, and as `Hidden` if the winners are hidden. Only the first **5** winners are shown, followed by **and N more**.
+</Info>
+
+<Info>
+  `{giveaway.entries}` shows the live count on giveaways entered with a button. Giveaways entered by reacting will show `0` until they end. In the End Message, it shows the final count.
+</Info>
+
+<Info>
+  If the first host has left the server, the `{user.*}`, `{date.*}`, `{time.*}` and `{roblox.*}` variables cannot be used. Only `{guild.name}`, `{guild.id}`, `{guild.count}` and `{guild.icon}` will still work.
+</Info>
+
+<Info>
+  If the Message is a components script, or if no Message is set, the End Message must be a components script too.
+</Info>
+
+Every other shared variable can be found on the [variables](/resources/scripting/variables) page.

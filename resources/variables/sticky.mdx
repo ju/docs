@@ -1,0 +1,39 @@
+---
+title: "Sticky Messages"
+description: "Variables for sticky messages."
+icon: "note-sticky"
+---
+
+These variables can be used in sticky messages, which are added with the `/config stickymessage add` command. A sticky message is sent again after new messages in its channel, so it always stays at the bottom. The message can be raw text, [components](/resources/scripting/components) or an [embed](/resources/scripting/embeds).
+
+<Info>
+  Each time the sticky message is sent again, `{user.*}` is the member whose message made it send, and `{channel.*}` is the sticky message's channel. Every `{user.*}`, `{guild.*}`, `{channel.*}`, `{date.*}`, `{time.*}` and `{roblox.*}` variable on the [variables](/resources/scripting/variables) page can be used.
+</Info>
+
+<Info>
+  When the sticky message is added from the dashboard, or sent again after its channel is nuked, `{user.*}` is the server owner and `{channel.*}` variables cannot be used.
+</Info>
+
+<Warning>
+  Variables must be written exactly as shown, without any spaces inside the brackets. Misspelled variables will not cause an error. They will appear as raw text instead.
+</Warning>
+
+## Most Used
+
+| Variable            | Output                                     |
+| ------------------- | ------------------------------------------ |
+| `{channel.mention}` | The channel's mention                      |
+| `{channel.name}`    | The channel's name                         |
+| `{guild.name}`      | The server's name                          |
+| `{guild.count}`     | The server's member count                  |
+| `{date.now}`        | The current date in the server's time zone |
+
+<Tip>
+  `{user.*}` changes every time the sticky message is sent again, so `{channel.*}` and `{guild.*}` variables are usually the better choice.
+</Tip>
+
+<Info>
+  The first time the sticky message is sent, right after it is added, `{user.*}` is the member who added it and `{channel.*}` is the channel where the command was used.
+</Info>
+
+Every other shared variable can be found on the [variables](/resources/scripting/variables) page.

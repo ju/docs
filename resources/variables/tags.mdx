@@ -1,0 +1,36 @@
+---
+title: "Tags"
+description: "Variables for tags."
+icon: "tag"
+---
+
+These variables can be used in tags, which are added with the `/tags add` command and shown with the `/tags use` command. A tag can be raw text, [components](/resources/scripting/components) or an [embed](/resources/scripting/embeds).
+
+<Info>
+  `{user.*}` is the member who used the tag, not the member who added it. Every `{user.*}`, `{guild.*}`, `{date.*}`, `{time.*}` and `{roblox.*}` variable on the [variables](/resources/scripting/variables) page can be used, but `{channel.*}` variables cannot.
+</Info>
+
+<Warning>
+  Variables must be written exactly as shown, without any spaces inside the brackets. Misspelled variables will not cause an error. They will appear as raw text instead.
+</Warning>
+
+## Most Used
+
+| Variable                | Output                                     |
+| ----------------------- | ------------------------------------------ |
+| `{user.mention}`        | The member's mention                       |
+| `{user.name}`           | The member's username                      |
+| `{user.display_name}`   | The member's display name                  |
+| `{user.display_avatar}` | The member's available profile picture     |
+| `{guild.name}`          | The server's name                          |
+| `{date.now}`            | The current date in the server's time zone |
+
+<Info>
+  Mentions in a tag never ping anyone. When a tag that is not written as components is used with the prefix `tags` command, mentions such as `{user.mention}` are shown as plain text.
+</Info>
+
+<Info>
+  A raw text tag sent by the prefix `tags random` command does not fill any variables. The `/tags random` command fills them as usual.
+</Info>
+
+Every other shared variable can be found on the [variables](/resources/scripting/variables) page.

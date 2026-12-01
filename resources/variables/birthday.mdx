@@ -1,0 +1,29 @@
+---
+title: "Birthday"
+description: "Variables for the birthday message."
+icon: "cake-candles"
+---
+
+These variables can be used in the birthday message, which is sent in the birthday channel on a member's birthday. You can set it with the **Message** setting on the `/birthday config` command. The message can be raw text, [components](/resources/scripting/components) or an [embed](/resources/scripting/embeds).
+
+<Info>
+  `{user.*}` is the member whose birthday it is. Each birthday member gets their own message. Every `{user.*}`, `{guild.*}`, `{date.*}`, `{time.*}` and `{roblox.*}` variable on the [variables](/resources/scripting/variables) page can be used, but `{channel.*}` variables cannot.
+</Info>
+
+<Warning>
+  Variables must be written exactly as shown, without any spaces inside the brackets. Misspelled variables will not cause an error. They will appear as raw text instead.
+</Warning>
+
+## Most Used
+
+| Variable         | Output                |
+| ---------------- | --------------------- |
+| `{user.mention}` | The member's mention  |
+| `{user.name}`    | The member's username |
+| `{guild.name}`   | The server's name     |
+
+## Only in Some Cases
+
+Only the first **10** birthday members of a day get the custom message. The rest share the default message, which is fixed text with no variables. The default message is also used when no custom message is set.
+
+Every other shared variable can be found on the [variables](/resources/scripting/variables) page.

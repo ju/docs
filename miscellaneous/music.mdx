@@ -6,12 +6,18 @@ icon: music
 
 ## Configuration
 
-You can view and change **DJ Role**, **Volume** (defaults to `20%`), **Autoplay**, and **Max Bitrate** on one card with `/music config` (requires `Manage Server`):
+You can view and change **DJ Role**, **Volume** (defaults to `20%`), **Autoplay**, and **Max Bitrate** with the `/music config` command.
 
-- **DJ Role** — Restricts who can control the music player.
-- **Volume** — Sets the default player volume.
-- **Autoplay** — Automatically plays similar tracks when the queue is empty.
-- **Max Bitrate** — Sets the voice channel to the max bitrate.
+<Info>
+  You must have the `Manage Server` permission to use this command.
+</Info>
+
+| Setting         | Description                                             |
+| --------------- | ------------------------------------------------------- |
+| **DJ Role**     | Restricts who can control the music player.             |
+| **Volume**      | Sets the default player volume.                         |
+| **Autoplay**    | Automatically plays similar tracks when the queue is empty. |
+| **Max Bitrate** | Sets the voice channel to the max bitrate.              |
 
 <CodeGroup>
 ```javascript Syntax
@@ -49,7 +55,7 @@ You can queue music with the `/play` command.
 
 ## Managing the Queue
 
-### Viewing the tracks in the queue
+### Viewing the Tracks in the Queue
 
 Use the `/queue view` command to view the tracks in the queue.
 Each track has a corresponding position which can be used to interact with the queue.
@@ -58,7 +64,7 @@ Each track has a corresponding position which can be used to interact with the q
   <img src="/images/miscellaneous/music/queue.png" />
 </Frame>
 
-### Removing a track from the queue
+### Removing a Track from the Queue
 
 Use the `/queue remove` command to remove a track from the queue.
 You must provide the [track position](#viewing-the-tracks-in-the-queue) which can be found with the `/queue view` command.
@@ -78,7 +84,7 @@ You must provide the [track position](#viewing-the-tracks-in-the-queue) which ca
     <img src="/images/miscellaneous/music/queue-remove.png" />
 </Frame>
 
-### Moving a track in the queue
+### Moving a Track in the Queue
 
 Use the `/queue move` command to move a track in the queue.
 You must provide the [current position](#viewing-the-tracks-in-the-queue) and the new position.
@@ -106,7 +112,7 @@ You can control playback with the following commands:
     <Accordion title="Skipping to the next track">
         Use the `/skip` command to skip to the next track.
     </Accordion>
-    <Accordion title="Pausing & Resuming playback">
+    <Accordion title="Pausing & resuming playback">
         Use the `/queue pause` & `/queue resume` commands to pause and resume playback.
     </Accordion>
     <Accordion title="Seeking to a specific position">

@@ -4,7 +4,7 @@ description: "Create temporary voice channels which can be customized to your li
 icon: microphone
 ---
 
-## Getting started
+## Getting Started
 
 The first step to using **VoiceMaster** is to use the `/voicemaster setup` command.
 
@@ -19,7 +19,7 @@ The first step to using **VoiceMaster** is to use the `/voicemaster setup` comma
   <img src="/images/configuration/voicemaster/setup.png" />
 </Frame>
 
-### What is the interface channel?
+### What Is the Interface Channel?
 
 The `#interface` channel will contain an embed with buttons that allow members to customize their temporary voice channel. This channel should be locked to keep the embed message at the top of the channel.
 
@@ -27,7 +27,7 @@ The `#interface` channel will contain an embed with buttons that allow members t
   <img src="/images/configuration/voicemaster/interface.png" />
 </Frame>
 
-### What is the Join to Create channel?
+### What Is the Join to Create Channel?
 
 The **Join to Create** channel is where members will join to create their temporary voice channel. This channel is required for the **VoiceMaster** system to work.
 
@@ -35,9 +35,9 @@ The **Join to Create** channel is where members will join to create their tempor
   <img src="/images/configuration/voicemaster/join-to-create.gif" />
 </Frame>
 
-## Customizing new voice channels
+## Customizing New Voice Channels
 
-Use `/voicemaster menu` to customize how temporary voice channels are created—including the **Join to Create** and **Interface** channels, public and private categories, join and lock roles, default name, voice region, bitrate, **Random Room**, and whether an interface panel is posted in new channels. You can also use **Resend Interface** if the panel is deleted.
+Use `/voicemaster menu` to customize how temporary voice channels are created, including the **Join to Create** and **Interface** channels, public and private categories, join and lock roles, default name, voice region, bitrate, **Random Room**, and whether an interface panel is posted in new channels. You can also use **Resend Interface** if the panel is deleted.
 
 <CodeGroup>
 ```javascript Syntax
@@ -80,11 +80,11 @@ Use `/voicemaster menu` to customize how temporary voice channels are created—
 
 </AccordionGroup>
 
-## Granting a role to members
+## Granting a Role to Members
 
 You can assign a role in `/voicemaster menu` that members receive when they join a temporary voice channel, which is automatically removed when they leave. This is helpful if you want your `#interface` channel to be visible only to members currently in a temporary voice channel.
 
-### Setting up the permissions
+### Setting Up the Permissions
 
 If you're interested in making your `#interface` channel only visible to members inside a temporary voice channel, you would need to set the permissions accordingly.
 
@@ -94,11 +94,11 @@ You would need to deny the **View Channel** permission for the `@everyone` role 
   <img src="/images/configuration/voicemaster/interface-permissions.gif" />
 </Frame>
 
-## Customizing your voice channel
+## Customizing Your Voice Channel
 
 The following commands can be run directly, via `/voicemaster config` (while you own an active VoiceMaster voice channel), or from the `#interface` channel.
 
-### Renaming your voice channel
+### Renaming Your Voice Channel
 
 You can use the `/voicemaster name` command to change the name of your voice channel.
 
@@ -115,7 +115,7 @@ You can use the `/voicemaster name` command to change the name of your voice cha
 
 </CodeGroup>
 
-### Limiting the number of members
+### Limiting the Number of Members
 
 You can use the `/voicemaster limit` command to set a limit on the number of members that can join your voice channel.
 
@@ -130,7 +130,7 @@ You can use the `/voicemaster limit` command to set a limit on the number of mem
 
 </CodeGroup>
 
-### Making your voice channel private
+### Making Your Voice Channel Private
 
 You can lock & hide your voice channel with the following commands.
 
@@ -144,7 +144,7 @@ You can lock & hide your voice channel with the following commands.
   `/voicemaster ghost` and `/voicemaster unghost` commands.
 </Card>
 
-#### Permitting members to join
+#### Permitting Members to Join
 
 You can use the `/voicemaster permit` command to allow specific members or roles to join your voice channel.
 
@@ -172,7 +172,7 @@ Use the `/voicemaster reject` command to stop a member or role from joining your
 
 </CodeGroup>
 
-### Granting a role to members in your voice channel
+### Granting a Role to Members in Your Voice Channel
 
 You can use the `/voicemaster role` command to set a role that members will receive when they join your voice channel.
 
@@ -189,13 +189,13 @@ You can use the `/voicemaster role` command to set a role that members will rece
 
 </CodeGroup>
 
-## Related commands
+## Related Commands
 
 <AccordionGroup>
-    <Accordion title="Claiming ownership">
+    <Accordion title="Claiming Ownership">
         If the owner of a voice channel leaves, you can use the `/voicemaster claim` command to take ownership of the voice channel.
     </Accordion>
-    <Accordion title="Transferring ownership">
+    <Accordion title="Transferring Ownership">
         You can use the `/voicemaster transfer` command to transfer ownership of a voice channel to another member.
         <CodeGroup>
             ```javascript Syntax

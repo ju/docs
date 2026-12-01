@@ -1,0 +1,49 @@
+---
+title: "Bump Reminder"
+description: "Variables for the Reminder and Thank You messages."
+icon: "bell"
+---
+
+These variables can be used in the two [bump reminder](/configuration/bump-reminder) messages:
+
+- The **Reminder**, which is sent when it is time to `/bump` the server. You can set it on the `/bumpreminder config` command.
+- The **Thank You**, which is sent after a member bumps the server. You can also set it on the `/bumpreminder config` command.
+
+Both messages can be raw text, [components](/resources/scripting/components) or an [embed](/resources/scripting/embeds).
+
+<Info>
+  In the Reminder, `{user.*}` is the last member to bump the server. In the Thank You, `{user.*}` is the member who just bumped. Every `{user.*}`, `{guild.*}`, `{date.*}`, `{time.*}` and `{roblox.*}` variable on the [variables](/resources/scripting/variables) page can be used, but `{channel.*}` variables cannot.
+</Info>
+
+<Warning>
+  Variables must be written exactly as shown, without any spaces inside the brackets. Misspelled variables will not cause an error. They will appear as raw text instead.
+</Warning>
+
+## Bump Reminder
+
+| Variable                         | In the Reminder                                | In the Thank You                       |
+| -------------------------------- | ---------------------------------------------- | -------------------------------------- |
+| `{bumpreminder.last_user_bump}`  | The last member to bump's mention, or `Nobody` | The mention of the member who bumped   |
+| `{bumpreminder.next_bump}`       | The text `Now`                                 | A relative timestamp for the next bump |
+| `{unix(bumpreminder.next_bump)}` | The time the reminder was sent in UNIX         | The next bump in UNIX                  |
+
+<Tip>
+  `<t:{unix(bumpreminder.next_bump)}:t>` will display the time of the next bump, such as **4:30 PM**.
+  In the Reminder, this is the time the reminder was sent.
+</Tip>
+
+## Most Used
+
+| Variable         | Output                |
+| ---------------- | --------------------- |
+| `{user.mention}` | The member's mention  |
+| `{user.name}`    | The member's username |
+| `{guild.name}`   | The server's name     |
+
+## Only in Some Cases
+
+- If the member is no longer in the server, or bleed cannot find them as a member, variables such as `{user.joined_at}` and `{user.top_role}` show `N/A`, and `{user.role_list}` is empty.
+- When you preview the Reminder on the `/bumpreminder config` command, `{bumpreminder.last_user_bump}` shows the last member to bump, or `Nobody` if they cannot be found.
+- When no custom message is set, the default Reminder and Thank You messages are fixed text with no variables.
+
+Every other shared variable can be found on the [variables](/resources/scripting/variables) page.

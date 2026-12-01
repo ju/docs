@@ -12,12 +12,15 @@ escalation ladder.
 
 Filter types configured via `/filter config` cover `caps`, `musicfiles`, `emoji`, `links`, `spoilers`, `invites`, `massmention`, `spam`, and **Scam Images**. Words are handled separately with `/filter word menu`, and member names with `/filter names config`.
 
-## Configuring filters
+## Configuring Filters
 
 Use `/filter config` to open the **Auto-mod** panel, which has three views in the bottom selector:
-- **Filters** — Turn filters on or off and edit each filter's action, threshold, exempt roles, and skipped channels.
-- **Points & Escalation** — Set how many points triggers add and configure your punishment escalation ladder.
-- **Snipe** — Choose which filtered content types are hidden from snipe.
+
+| View                    | Description                                                                                  |
+| ----------------------- | -------------------------------------------------------------------------------------------- |
+| **Filters**             | Turn filters on or off and edit each filter's action, threshold, exempt roles, and skipped channels. |
+| **Points & Escalation** | Set how many points each trigger adds and configure your punishment escalation ladder.      |
+| **Snipe**               | Choose which filtered content types are hidden from snipe.                                  |
 
 Leave `type` empty to open the full panel, or pass a filter type to jump straight to it. Select the pencil button beside a filter to edit its action, timeout or jail length, threshold, exempt roles, and skipped channels.
 
@@ -44,7 +47,7 @@ Leave `type` empty to open the full panel, or pass a filter type to jump straigh
   <img src="/images/security/filters/config.png" />
 </Frame>
 
-## Turning a filter on or off
+## Turning a Filter On or Off
 
 Use `/filter set` to turn a filter on or off without the form. Leave `channel`
 empty to apply it everywhere. Leave `threshold` or `punishment` empty to use the
@@ -68,7 +71,7 @@ empty to apply it everywhere. Leave `threshold` or `punishment` empty to use the
   unjailed.
 </Info>
 
-## Clearing per-channel settings
+## Clearing Per-Channel Settings
 
 Use `/filter clear` to remove a filter's per-channel settings. Leave `channel`
 empty to clear every channel for that filter.
@@ -84,7 +87,7 @@ empty to clear every channel for that filter.
 ```
 </CodeGroup>
 
-## Filter defaults
+## Filter Defaults
 
 | Filter | Default threshold | Default punishment | Default points |
 | --- | --- | --- | --- |
@@ -98,13 +101,13 @@ empty to clear every channel for that filter.
 | `spam` | 5 messages in the spam window (5s window) | Delete | None |
 | Scam Images (`Scam Filter` in `/filter set`) | None | Softban | 1 a hit |
 
-## Exempt roles
+## Exempt Roles
 
 Members with an exempt role are ignored by that filter, including the word
 filter. Configure exempt roles inside `/filter config`. Requires **Manage
 Channels**.
 
-## Word filter
+## Word Filter
 
 Block words and regex patterns, or allow words that would otherwise be caught.
 
@@ -135,12 +138,12 @@ Block words and regex patterns, or allow words that would otherwise be caught.
 ```
 </CodeGroup>
 
-## Links whitelist
+## Links Whitelist
 
 Allow specific sites through the links filter inside `/filter config` (for
 example, `/filter config type:links`). Requires **Manage Channels**.
 
-## Name filter
+## Name Filter
 
 The name filter cleans fancy text, such as `𝓭𝓮𝓻𝓻𝓲𝓬𝓴`, and hoisting symbols out
 of member names. It can clean names automatically, or every member's name at
@@ -176,15 +179,17 @@ Server administrators can also turn snipe on or off for the server with
 ```
 </CodeGroup>
 
-## Filter points
+## Filter Points
 
 Switch to **Points & Escalation** in `/filter config` to set how many points each trigger adds and which punishments members receive as points build up.
 
-- **Escalation** — Select the pencil button to add escalation steps (`points action [duration] [| reason]`) and set the maximum **Points Limit** (`5`–`100`; starts at `0` until configured, so points are only counted).
-- **Points** — Select the pencil button to choose whether points come from filters only or also mod actions, and set point values per trigger.
-- **Expire, Deleted Messages & Next Punishment** — Choose when points expire (`1h` to `365d`, or never), whether deleted messages add points, and whether members are told their next punishment.
+| Setting                                         | Description                                                                                                                                                       |
+| ----------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Escalation**                                  | Select the pencil button to add escalation steps (`points action [duration] [\| reason]`) and set the maximum **Points Limit** (`5` to `100`; starts at `0` until configured, so points are only counted). |
+| **Points**                                      | Select the pencil button to choose whether points come from filters only or also mod actions, and set point values per trigger.                                  |
+| **Expire, Deleted Messages & Next Punishment** | Choose when points expire (`1h` to `365d`, or never), whether deleted messages add points, and whether members are told their next punishment.                   |
 
-For a server that hasn't set anything up, **Points & Escalation** starts with these defaults:
+For a server that has not set anything up, **Points & Escalation** starts with these defaults:
 
 | Setting | Default |
 | --- | --- |
@@ -217,7 +222,7 @@ For a server that hasn't set anything up, **Points & Escalation** starts with th
 <CodeGroup>
 ```javascript Syntax
 /filter points member member:<user>
-/filter points clear member:<user> amount:<1–100>
+/filter points clear member:<user> amount:<1-100>
 ```
 
 ```javascript Examples

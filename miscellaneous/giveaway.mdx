@@ -9,7 +9,7 @@ icon: party-horn
 You can start a giveaway with the `/giveaways start` command.
 
 <Info>
-  All parameters are optional—defaults use `1` winner, the current channel, `🎉`, and the server's entry mode (`reaction` or `button`, defaulting to `reaction`). You can also pass a `preset` (other options override it) or custom embed/components scripts for `message`, `end_message`, and `win_message`, or customize giveaways afterward in `/giveaways menu`.
+  All parameters are optional. The defaults are `1` winner, the current channel, `🎉`, and the server's entry mode (`reaction` or `button`, defaulting to `reaction`). You can also pass a `preset` (other options override it) or custom embed/components scripts for `message`, `end_message`, and `win_message`, or customize giveaways afterward in `/giveaways menu`.
 </Info>
 
 <CodeGroup>
@@ -27,9 +27,9 @@ You can start a giveaway with the `/giveaways start` command.
     <img src="/images/miscellaneous/giveaway/start.png" />
 </Frame>
 
-## Managing and editing giveaways
+## Managing and Editing Giveaways
 
-You can manage up to **50** running giveaways from `/giveaways menu`—switch the **Entry** mode (defaults to **Reaction**), start a new giveaway (minimum **15 seconds** duration), manage **Presets**, end a giveaway early, or edit active giveaways.
+You can manage up to **50** running giveaways from `/giveaways menu`. You can switch the **Entry** mode (defaults to **Reaction**), start a new giveaway (minimum **15 seconds** duration), manage presets, end a giveaway early, or edit active giveaways.
 
 <CodeGroup>
 ```javascript Syntax
@@ -48,7 +48,7 @@ You can manage up to **50** running giveaways from `/giveaways menu`—switch th
     <Accordion title="Customizing the embed">
         Customize the giveaway embed description, thumbnail, image, or color.
     </Accordion>
-    <Accordion title="Setting requirements">
+    <Accordion title="Setting Requirements">
         Set required roles, minimum or maximum level requirements (using bleed's [leveling system](/configuration/level-rewards)), or a minimum account age and server stay in days.
     </Accordion>
 </AccordionGroup>

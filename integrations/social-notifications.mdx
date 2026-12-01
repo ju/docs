@@ -19,7 +19,7 @@ There are nine social notification commands, each with the same subcommands.
 
 ## Commands
 
-The following examples use YouTube, but the same `add`, `remove`, and `menu` subcommands apply to the other social notification platforms (with platform-specific option names such as `handle` for X, `streamer` for Twitch/Kick, `username` for Instagram/TikTok/SoundCloud, `name` for Subreddit, and `user` plus an optional `board` for Pinterest—leave `board` empty to follow all pins).
+The following examples use YouTube, but the same `add`, `remove`, and `menu` subcommands apply to the other social notification platforms (with platform-specific option names such as `handle` for X, `streamer` for Twitch/Kick, `username` for Instagram/TikTok/SoundCloud, `name` for Subreddit, and `user` plus an optional `board` for Pinterest). Leave `board` empty to follow all pins.
 
 <AccordionGroup>
     <Accordion title="Creating a new feed">
@@ -51,7 +51,7 @@ The following examples use YouTube, but the same `add`, `remove`, and `menu` sub
         ```
         </CodeGroup>
     </Accordion>
-    <Accordion title="Managing feeds">
+    <Accordion title="Managing Feeds">
         Use `/social youtube menu` (or the matching `menu` command for another platform, such as `/social tiktok menu` or `/social instagram menu`) to view, add, or remove monitored feeds, customize notification messages and pingable mentions via **Messages** (or **Options** on Pinterest and Subreddit), change platform options, and clear feed settings.
         <Info>
           Feed limits per server vary by platform: **YouTube**, **Twitch**, **Kick**, and **Pinterest** support up to **45** feeds; **SoundCloud** up to **35**; **X** up to **8**; **Instagram** and **Subreddit** up to **5**; and **TikTok** up to **2**. Adding an Instagram feed (including via `/social instagram menu`) requires a [Tier 3 subscription](/overview/donator-perks), and customizing or clearing **TikTok** notification messages requires a [Tier 2 subscription](/overview/donator-perks).
@@ -139,7 +139,6 @@ notifications should be dispatched instantly whenever a new video or stream goes
 </Card>
 
 <Card title="Customizing the Message" icon="message">
-You can't customize the full embed layout for social notifications.
-However, you can customize the **message content** that is dispatched from each platform's `menu` command (such as `/social youtube menu`), toggle embeds for Pinterest in `/social pinterest menu`, and set or clear the embed color for subreddits in `/social subreddit menu`.
+You can customize the message dispatched for each platform from its `menu` command (such as `/social youtube menu`). The message can be raw text, [components](/resources/scripting/components) or an [embed](/resources/scripting/embeds) with [variables](/resources/scripting/variables). You can also toggle embeds for Pinterest in `/social pinterest menu`, and set or clear the embed color for subreddits in `/social subreddit menu`.
 
 </Card>

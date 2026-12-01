@@ -1,0 +1,40 @@
+---
+title: "Confessions"
+description: "Variables for the confession message."
+icon: "user-secret"
+---
+
+These variables can be used in the confession message, which is set with the pencil button beside **Message** on the `/confessions config` command. The message can be raw text, [components](/resources/scripting/components) or an [embed](/resources/scripting/embeds). You can learn more about confessions on the [confessions](/miscellaneous/confessions) page.
+
+<Info>
+  Confessions are anonymous, so there are no `{user.*}` variables. Only the variables below can be used. `{channel.*}`, `{date.*}`, `{time.*}` and the other [shared variables](/resources/scripting/variables) cannot be used.
+</Info>
+
+<Warning>
+  Variables must be written exactly as shown, without any spaces inside the brackets. Misspelled variables will not cause an error. They will appear as raw text instead.
+</Warning>
+
+## Confession
+
+| Variable              | Output                                                  |
+| --------------------- | ------------------------------------------------------- |
+| `{confession.number}` | The confession's number                                 |
+| `{confession.text}`   | The confession's text                                   |
+| `{confession.date}`   | The confession's date, shown in each member's time zone |
+
+## Server
+
+| Variable        | Output                                       |
+| --------------- | -------------------------------------------- |
+| `{guild.name}`  | The server's name                            |
+| `{guild.id}`    | The server's ID                              |
+| `{guild.count}` | The server's member count                    |
+| `{guild.icon}`  | The server's icon URL (empty if it has none) |
+
+<Warning>
+  A message with a member variable, such as `{user.name}`, `{member.name}` or `{author.name}`, will not be saved.
+</Warning>
+
+<Tip>
+  In a components message, use `{controls}` to place the **Report** button, or `{controls && side}` to place it beside a block of text. `{controls}` is a spot in the script, not a variable.
+</Tip>

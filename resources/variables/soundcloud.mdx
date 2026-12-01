@@ -1,0 +1,44 @@
+---
+title: "SoundCloud"
+description: "Variables for SoundCloud feed messages."
+icon: "soundcloud"
+---
+
+These variables can be used in the SoundCloud feed message, which is sent with each new track from a SoundCloud account. The message is set with `/social soundcloud menu`, under **Messages**. It can be raw text, [components](/resources/scripting/components) or an [embed](/resources/scripting/embeds).
+
+<Info>
+  Every `{guild.*}`, `{date.*}` and `{time.*}` variable on the [variables](/resources/scripting/variables) page can be used, but `{channel.*}` variables cannot.
+</Info>
+
+<Warning>
+  Variables must be written exactly as shown, without any spaces inside the brackets. Misspelled variables will not cause an error. They will appear as raw text instead.
+</Warning>
+
+## Variables
+
+<Info>
+  The message must use at least **one** of these variables.
+</Info>
+
+| Variable                | Output                                                      |
+| ----------------------- | ----------------------------------------------------------- |
+| `{sc.title}`            | The track's title                                           |
+| `{sc.url}`              | The track's link                                            |
+| `{sc.id}`               | The track's ID                                              |
+| `{sc.artwork.url}`      | The track's artwork (a default cover if none)               |
+| `{sc.author.name}`      | The artist's name                                           |
+| `{sc.author.username}`  | The artist's username (from their profile link)             |
+| `{sc.author.full_name}` | The artist's full name (possibly empty)                     |
+| `{sc.author.icon_url}`  | The artist's profile picture (a default cover if none)      |
+| `{sc.plays}`            | The track's play count, with commas                         |
+| `{sc.created_at}`       | The track's upload date in UTC (e.g. `2026-11-20 18:30:00`) |
+
+## Format
+
+- There is no card. Raw text is sent as written, with its variables filled in.
+- An embed or components script is the whole post.
+- In a components script, `{pingable: everyone}` only pings while **Allow @everyone and role mentions** is on for the feed.
+- With no message set, bleed sends the artist's username, `just uploaded` and the track's link.
+- If the message has errors, nothing is sent.
+
+Every other shared variable can be found on the [variables](/resources/scripting/variables) page.

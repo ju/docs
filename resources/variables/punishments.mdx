@@ -1,0 +1,65 @@
+---
+title: "Punishments"
+description: "Variables for punishment messages set with the invoke command."
+icon: "gavel"
+---
+
+These variables can be used in punishment messages, which are set with the [`/invoke set`](/security/moderation#invoke-messages) command. Each punishment has a **Channel Message**, sent where the command was used, and a **DM**, sent to the punished member. Hardban, Image Mute, Image Unmute, Reaction Mute and Reaction Unmute do not send a DM, so they only have a Channel Message. The message can be raw text, [components](/resources/scripting/components) or an [embed](/resources/scripting/embeds).
+
+<Info>
+  `{user.*}` is the punished member, never the moderator. Every `{user.*}`, `{guild.*}`, `{date.*}`, `{time.*}` and `{roblox.*}` variable on the [variables](/resources/scripting/variables) page can be used, but `{channel.*}` variables cannot. If the punished user is not in the server (for example, an unban), every `{guild.*}` variable shows `N/A`.
+</Info>
+
+<Warning>
+  Variables must be written exactly as shown, without any spaces inside the brackets. Misspelled variables will not cause an error. They will appear as raw text instead.
+</Warning>
+
+## Punishment Variables
+
+| Variable                           | Output                                                 |
+| ---------------------------------- | ------------------------------------------------------ |
+| `{moderator}`                      | The moderator's username                               |
+| `{moderator.name}`                 | The moderator's username                               |
+| `{moderator.display_name}`         | The moderator's display name                           |
+| `{moderator.id}`                   | The moderator's ID                                     |
+| `{moderator.mention}`              | The moderator's mention                                |
+| `{moderator.avatar}`               | The moderator's profile picture                        |
+| `{moderator.color}`                | The moderator's top role hex code                      |
+| `{moderator.bot}`                  | `True`/`False` if the moderator is a bot               |
+| `{moderator.created_at}`           | The moderator's account creation date in UTC           |
+| `{moderator.created_at_timestamp}` | The moderator's account creation date in UNIX          |
+| `{moderator.tag}`                  | The moderator's discriminator (always `0`)             |
+| `{reason}`                         | The reason, or `No reason provided` if none was given  |
+| `{duration}`                       | The punishment's length (see below)                    |
+| `{invite_url}`                     | An invite back to the server (Softban only, see below) |
+
+## Most Used
+
+| Variable              | Output                                                |
+| --------------------- | ----------------------------------------------------- |
+| `{user.mention}`      | The member's mention                                  |
+| `{user.name}`         | The member's username                                 |
+| `{moderator.mention}` | The moderator's mention                               |
+| `{reason}`            | The reason, or `No reason provided` if none was given |
+| `{duration}`          | The punishment's length                               |
+| `{guild.name}`        | The server's name                                     |
+
+## Only in Some Cases
+
+| Variable                            | When it is filled                                                                                                                                                                    |
+| ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `{duration}` in the Channel Message | The length (e.g. `5 minutes`) for Timeout, Mute, Image Mute, Reaction Mute, Tempban and Jail. Every other punishment, or one set without a length, shows `Indefinite`                |
+| `{duration}` in the DM              | The length for Timeout, Mute, Tempban and Jail. Tempban and Jail read like `an hour`. A punishment set without a length shows `Indefinite`, and every other punishment shows nothing |
+| `{invite_url}`                      | A real invite only for Softban. Every other punishment shows `None`                                                                                                                  |
+| `{reason}` in the DM                | With no reason, the Untimeout, Unmute and Unjail DMs say who ended the punishment early, such as `Mute manually ended early by …`                                                    |
+| `{reason}` on an unban              | When a hardban is removed, `(Hardban removed)` is added after the reason                                                                                                             |
+
+<Info>
+  Some DMs are sent automatically when a punishment ends:
+
+  - When a jail ends, the Unjail DM is sent with `{reason}` set to `Jail time expired` and `{duration}` set to the jail's length.
+  - When a tempban ends, the Unban DM is sent with the tempban's length and reason. This is the only time the Unban DM is sent. The member is not in the server, so every `{guild.*}` variable shows `N/A`.
+  - When a mute ends, the Unmute DM is sent with the mute's reason, and `{duration}` shows nothing.
+</Info>
+
+Every other shared variable can be found on the [variables](/resources/scripting/variables) page.

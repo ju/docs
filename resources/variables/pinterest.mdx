@@ -1,0 +1,41 @@
+---
+title: "Pinterest"
+description: "Variables for Pinterest feed messages."
+icon: "pinterest"
+---
+
+These variables can be used in the Pinterest feed message, which is sent with each new pin from a Pinterest account or board. The message is set with `/social pinterest menu`, under **Options** and then **Messages**. It can be raw text, [components](/resources/scripting/components) or an [embed](/resources/scripting/embeds).
+
+<Info>
+  Every `{guild.*}`, `{date.*}` and `{time.*}` variable on the [variables](/resources/scripting/variables) page can be used, but `{channel.*}` variables cannot.
+</Info>
+
+<Warning>
+  Variables must be written exactly as shown, without any spaces inside the brackets. Misspelled variables will not cause an error. They will appear as raw text instead.
+</Warning>
+
+## Variables
+
+| Variable                    | Output                                            |
+| --------------------------- | ------------------------------------------------- |
+| `{pinterest.url}`           | The pin's link                                    |
+| `{pinterest.title}`         | The pin's title (possibly empty)                  |
+| `{pinterest.image}`         | The pin's image (possibly empty)                  |
+| `{pinterest.video}`         | The pin's video as an MP4 (possibly empty)        |
+| `{pinterest.board}`         | The board's name (possibly empty)                 |
+| `{pinterest.author}`        | The pin author's username                         |
+| `{pinterest.author.avatar}` | The pin author's profile picture (possibly empty) |
+
+## Notes
+
+- `{pinterest.video}` is empty for image pins.
+- When **Embeds** is off for the channel, raw text is sent as the post's text, with the pin's file.
+
+## Format
+
+- Raw text is sent above bleed's card.
+- An embed or components script replaces bleed's card and is the whole post.
+- In a components script, `{pingable: everyone}` only pings while **Allow @everyone and role mentions** is on for the feed.
+- If the message cannot be sent, bleed's card is sent without it.
+
+Every other shared variable can be found on the [variables](/resources/scripting/variables) page.

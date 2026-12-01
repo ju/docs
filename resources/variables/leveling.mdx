@@ -1,0 +1,35 @@
+---
+title: "Leveling"
+description: "Variables for the level-up message."
+icon: "ranking-star"
+---
+
+These variables can be used in the level-up message, which is set with the pencil button beside **Level Up Messages** on the [`/levels config`](/configuration/level-rewards#customizing-level-up-messages) command and sent when a member reaches a new level. The message can be raw text, [components](/resources/scripting/components) or an [embed](/resources/scripting/embeds).
+
+<Info>
+  `{user.*}` is the member who leveled up. Every `{user.*}`, `{guild.*}`, `{channel.*}`, `{date.*}`, `{time.*}` and `{roblox.*}` variable on the [variables](/resources/scripting/variables) page can be used. `{channel.*}` is the channel where the member sent the message that leveled them up, even when the level-up message is sent to another channel or in DMs.
+</Info>
+
+<Warning>
+  Variables must be written exactly as shown, without any spaces inside the brackets. Misspelled variables will not cause an error. They will appear as raw text instead.
+</Warning>
+
+## Leveling Variables
+
+| Variable           | Output                 |
+| ------------------ | ---------------------- |
+| `{level.new_rank}` | The member's new level |
+| `{level.user_xp}`  | The member's total XP  |
+
+## Most Used
+
+| Variable            | Output                 |
+| ------------------- | ---------------------- |
+| `{level.new_rank}`  | The member's new level |
+| `{level.user_xp}`   | The member's total XP  |
+| `{user.mention}`    | The member's mention   |
+| `{user.name}`       | The member's username  |
+| `{channel.mention}` | The channel's mention  |
+| `{guild.name}`      | The server's name      |
+
+Every other shared variable can be found on the [variables](/resources/scripting/variables) page.

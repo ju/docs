@@ -10,24 +10,24 @@ This page lists updates and improvements to bleed, with the newest changes first
 
 ### New Features
 
-- A whole new refresh of the [Commands](https://bleed.dev/commands) and [Status](https://bleed.bot/status) pages.
-- Unnecessary bloated subcommands have been folded into menus to make bleed easier to use and manage.
+- The [Commands](https://bleed.bot/commands) and [Status](https://bleed.bot/status) pages got a fresh new look.
+- Many subcommands have been folded into menus to make bleed easier to use and manage.
 - Stats are here! `/stats` shows activity cards for your server, a member or a channel, with message and voice charts and leaderboards. Days follow your server's timezone.
 - Back up your server with `/backup`. Save your channels, roles, settings, bans and bleed features, and load them back later. Backups can be made automatically, and a server can load one every 24 hours. Only the server owner can use it.
 - Jail cells give each jailed member a private thread in the jail channel that only they and staff can see. Set them up on `/settings jail config`, where Delete Cells removes a cell after the unjail.
-- The new Scam Images Filter on `/filter config` catches the scam pictures hacked accounts post, such as fake giveaways. 
+- The new **Scam Images** filter on `/filter config` catches the scam images hacked accounts post, such as fake giveaways.
 - Logs got a big upgrade with log groups on `/logs menu`:
   - Pick single events for each log channel.
   - Give any event its own message.
   - Log mod cases, case changes, Discord's AutoMod, threads, webhooks, server settings, bleed's own features and bleed settings changes.
-  - New events start off.
+  - New log events are off by default.
 - Write your own Mod Log message, embed or components script for case posts, for all cases or per case type, from the Mod Log Message row on `/settings config`.
 - Giveaways got a big upgrade:
   - Enter with a button that shows the live entry count, with a Participants list.
   - Custom start, end and win messages.
   - Up to 10 presets on `/giveaways menu`.
 - Random Room on `/voicemaster menu` moves members to a random public voice channel.
-- Play blackjack with `/game blackjack`, and see every game's leaderboard and stats on one card with `/game stats`. 
+- Play blackjack with `/game blackjack`, and see every game's leaderboard and stats on one card with `/game stats`.
 - Reminders can now repeat daily, weekly, monthly or yearly, and there's a new `/remind menu`.
 - Set your own birthday message with the new Message row on `/birthday config`.
 - `/confessions config` has a new Threads switch.
@@ -47,7 +47,7 @@ This page lists updates and improvements to bleed, with the newest changes first
 - Confessions now require a Reports channel, and every confession keeps its Report button.
 - `,chatgpt` and `/search chatgpt` now ask once before your first question is sent to OpenAI.
 - Config cards are shorter, with the on/off switch beside the title and labels in Title Case.
-- Private Last.fm profiles' requests will not work when requeted by it's authorized user.
+- Private Last.fm profiles now work for their owner.
 - Lists now have size limits, like 1,500 autoresponders, 1,000 filtered words and 50 reminders.
 - The slash list, toggle and setter subcommands that the new cards replace were removed. Their prefix commands still work.
 - Using a slash command while bleed restarts now tells you to try again in a couple of minutes instead of sending an error.

@@ -1,0 +1,34 @@
+---
+title: "Timers"
+description: "Variables for auto messages."
+icon: "clock"
+---
+
+These variables can be used in [auto messages](/configuration/messages/timer), which are sent in a channel at an interval. You can set one with the `/automation timer add` command. The message can be raw text, [components](/resources/scripting/components) or an [embed](/resources/scripting/embeds).
+
+<Info>
+  Auto messages are not sent for a member, so `{user.*}` variables describe the server owner and are not listed here. Every `{guild.*}`, `{date.*}` and `{time.*}` variable on the [variables](/resources/scripting/variables) page can be used, but `{channel.*}` variables cannot.
+</Info>
+
+<Warning>
+  Variables must be written exactly as shown, without any spaces inside the brackets. Misspelled variables will not cause an error. They will appear as raw text instead.
+</Warning>
+
+## Most Used
+
+| Variable              | Output                                                |
+| --------------------- | ----------------------------------------------------- |
+| `{guild.name}`        | The server's name                                     |
+| `{guild.count}`       | The server's member count                             |
+| `{guild.boost_count}` | The server's boost count                              |
+| `{guild.icon}`        | The server's icon URL (possibly `N/A`)                |
+| `{date.now}`          | The current date and time in the server's time zone   |
+| `{time.now}`          | The current time as 12 hour in the server's time zone |
+| `{date.utc_now}`      | The current date and time in UTC                      |
+| `{time.utc_now}`      | The current time as 12 hour in UTC                    |
+
+<Info>
+  If the message is wrapped in a code block (` ``` `), the code block will be removed before it is sent. A raw text message is cut to **1,999** characters.
+</Info>
+
+Every other shared variable can be found on the [variables](/resources/scripting/variables) page.

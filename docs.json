@@ -118,6 +118,47 @@
               "resources/scripting/pagination"
             ]
           },
+          {
+            "group": "Variables",
+            "icon": "brackets-curly",
+            "pages": [
+              "resources/variables/automod",
+              "resources/variables/autonick",
+              "resources/variables/autoresponder",
+              "resources/variables/badge",
+              "resources/variables/birthday",
+              "resources/variables/boost",
+              "resources/variables/bump-reminder",
+              "resources/variables/confessions",
+              "resources/variables/counters",
+              "resources/variables/giveaways",
+              "resources/variables/goodbye",
+              "resources/variables/jail",
+              "resources/variables/lastfm",
+              "resources/variables/leaderboards",
+              "resources/variables/leveling",
+              "resources/variables/logs",
+              "resources/variables/punishments",
+              "resources/variables/sticky",
+              "resources/variables/tags",
+              "resources/variables/timers",
+              "resources/variables/welcome",
+              {
+                "group": "Social Feeds",
+                "pages": [
+                  "resources/variables/instagram",
+                  "resources/variables/kick",
+                  "resources/variables/pinterest",
+                  "resources/variables/reddit",
+                  "resources/variables/soundcloud",
+                  "resources/variables/tiktok",
+                  "resources/variables/twitch",
+                  "resources/variables/x",
+                  "resources/variables/youtube"
+                ]
+              }
+            ]
+          },
           "resources/permissions",
           "resources/events",
           "resources/voices"

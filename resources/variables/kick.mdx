@@ -1,0 +1,40 @@
+---
+title: "Kick"
+description: "Variables for Kick feed messages."
+icon: "video"
+---
+
+These variables can be used in the Kick feed message, which is sent when a Kick streamer goes live. The message is set with `/social kick menu`, under **Messages**. It can be raw text, [components](/resources/scripting/components) or an [embed](/resources/scripting/embeds).
+
+<Info>
+  Every `{guild.*}`, `{date.*}` and `{time.*}` variable on the [variables](/resources/scripting/variables) page can be used, but `{channel.*}` variables cannot.
+</Info>
+
+<Warning>
+  Variables must be written exactly as shown, without any spaces inside the brackets. Misspelled variables will not cause an error. They will appear as raw text instead.
+</Warning>
+
+## Variables
+
+| Variable           | Output                                                          |
+| ------------------ | --------------------------------------------------------------- |
+| `{kick.url}`       | The channel's link                                              |
+| `{kick.name}`      | The streamer's username                                         |
+| `{kick.title}`     | The stream's title, or `<username> is now live!` if it has none |
+| `{kick.thumbnail}` | A frame of the stream (possibly empty)                          |
+| `{kick.avatar}`    | The streamer's profile picture (possibly empty)                 |
+
+## Notes
+
+- `{kick.thumbnail}` is uploaded with the post, so it only works as an image in an embed or components script. Written as text, it is removed.
+- `{kick.thumbnail}` is empty when no frame of the stream could be taken.
+- When the stream ends, bleed updates its own card. A message that replaced the card is left as it is.
+
+## Format
+
+- Raw text is sent above bleed's card.
+- An embed or components script replaces bleed's card and is the whole post.
+- In a components script, `{pingable: everyone}` only pings while **Allow @everyone and role mentions** is on for the feed.
+- If the message cannot be sent, bleed's card is sent without it.
+
+Every other shared variable can be found on the [variables](/resources/scripting/variables) page.

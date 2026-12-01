@@ -1,0 +1,98 @@
+---
+title: "Jail"
+description: "Variables for the jail message, the jail invoke messages and the cell name."
+icon: "handcuffs"
+---
+
+These variables can be used in the jail settings on the `/settings jail config` command: the **Jail Message**, the **Invoke Messages** (Jail and Unjail) and the **Cell Name**.
+
+<Info>
+  `{user.*}` is the jailed member, and `{channel.*}` variables cannot be used. Which other variables from the [variables](/resources/scripting/variables) page can be used depends on the message, as shown below.
+</Info>
+
+<Warning>
+  Variables must be written exactly as shown, without any spaces inside the brackets. Misspelled variables will not cause an error. They will appear as raw text instead.
+</Warning>
+
+## Jail Message
+
+The Jail Message is sent when a member is jailed with the `/jail add` command or by auto-mod. It is sent in the member's cell when Cells are on, and in the jail channel when they are off. A member jailed by auto-mod only gets the message in a cell.
+
+### Components or Embed
+
+A Jail Message written as [components](/resources/scripting/components) or an [embed](/resources/scripting/embeds) can use every [punishment variable](/resources/variables/punishments), along with every `{user.*}`, `{guild.*}`, `{date.*}`, `{time.*}` and `{roblox.*}` variable on the [variables](/resources/scripting/variables) page.
+
+| Variable              | Output                                                |
+| --------------------- | ----------------------------------------------------- |
+| `{user.mention}`      | The member's mention                                  |
+| `{user.name}`         | The member's username                                 |
+| `{moderator.mention}` | The moderator's mention                               |
+| `{reason}`            | The reason, or `No reason provided` if none was given |
+| `{duration}`          | The jail's length (e.g. `an hour`), or `Indefinite`   |
+| `{guild.name}`        | The server's name                                     |
+
+<Info>
+  `{invite_url}` shows nothing in the Jail Message. When auto-mod jails a member, `{moderator}`, `{moderator.name}` and `{moderator.display_name}` show `Auto-mod`, and `{moderator.mention}` mentions bleed.
+</Info>
+
+### Raw Text
+
+A Jail Message written as raw text can only use these variables.
+
+| Variable                   | Output                                                  |
+| -------------------------- | ------------------------------------------------------- |
+| `{user}`                   | The member's username                                   |
+| `{user.id}`                | The member's ID                                         |
+| `{user.mention}`           | The member's mention                                    |
+| `{user.name}`              | The member's username                                   |
+| `{user.display_name}`      | The member's display name                               |
+| `{user.tag}`               | The member's discriminator (always `0`)                 |
+| `{user.avatar}`            | The member's profile picture                            |
+| `{user.color}`             | The member's top role hex code                          |
+| `{user.created_at}`        | The member's account creation date in UTC               |
+| `{guild.name}`             | The server's name                                       |
+| `{guild.id}`               | The server's ID                                         |
+| `{guild.icon}`             | The server's icon URL (empty if the server has no icon) |
+| `{reason}`                 | The reason, or `No reason provided` if none was given   |
+| `{duration}`               | The jail's length (e.g. `an hour`), or `Indefinite`     |
+| `{moderator}`              | The moderator's username                                |
+| `{moderator.id}`           | The moderator's ID                                      |
+| `{moderator.mention}`      | The moderator's mention                                 |
+| `{moderator.name}`         | The moderator's username                                |
+| `{moderator.display_name}` | The moderator's display name                            |
+| `{moderator.tag}`          | The moderator's discriminator (always `0`)              |
+| `{moderator.avatar}`       | The moderator's profile picture                         |
+| `{moderator.color}`        | The moderator's top role hex code                       |
+| `{moderator.created_at}`   | The moderator's account creation date in UTC            |
+
+<Info>
+  If a raw text Jail Message does not contain `{user.mention}`, the member's mention and a comma are added in front of it. When auto-mod jails a member, `{moderator}`, `{moderator.name}`, `{moderator.display_name}` and `{moderator.mention}` show `Auto-mod`.
+</Info>
+
+## Invoke Messages
+
+The Jail and Unjail messages on the Invoke Messages form are the same messages as `/invoke set punishment:jail target:message` and `/invoke set punishment:unjail target:message`, so they can use every variable on the [punishments](/resources/variables/punishments) page.
+
+<Info>
+  In the Jail message, `{duration}` shows the jail's length, or `Indefinite` if the jail has no length. In the Unjail message, `{duration}` always shows `Indefinite`.
+</Info>
+
+## Cell Name
+
+The Cell Name is the name of each member's cell. It can be up to 100 characters long, and when it is left blank it uses the default, `Cell {cell.number}`. Only these variables can be used.
+
+| Variable                   | Output                                                 |
+| -------------------------- | ------------------------------------------------------ |
+| `{cell.number}`            | The cell's number, with at least 3 digits (e.g. `007`) |
+| `{user}`                   | The member's username                                  |
+| `{user.name}`              | The member's username                                  |
+| `{user.display_name}`      | The member's display name                              |
+| `{user.id}`                | The member's ID                                        |
+| `{moderator.name}`         | The moderator's username                               |
+| `{moderator.display_name}` | The moderator's display name                           |
+
+<Info>
+  When auto-mod jails a member, `{moderator.name}` and `{moderator.display_name}` show `Auto-mod`.
+</Info>
+
+Every other shared variable can be found on the [variables](/resources/scripting/variables) page.

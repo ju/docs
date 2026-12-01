@@ -4,7 +4,7 @@ description: "Automatically respond to trigger messages."
 icon: reply
 ---
 
-## Creating an auto responder
+## Creating an Auto Responder
 
 You can create an auto responder with the `/autoresponder add` command.
 
@@ -30,36 +30,36 @@ This command will open a Discord modal where you can specify the content of the 
     <img src="/images/configuration/messages/responder/add.png" />
 </Frame>
 
-### Available parameters
+### Available Parameters
 
 The following parameters can be used to customize the response
 
 <AccordionGroup>
-  <Accordion title="Strict matching">
+  <Accordion title="Strict Matching">
     Setting `strict:False` searches for the trigger anywhere in the message.
     For example, with `strict:False`, if the trigger is `hello`, it will respond to `hello there`. Setting `strict:True` only responds when the entire message matches the trigger.
   </Accordion>
-  <Accordion title="Self destruct">
+  <Accordion title="Self Destruct">
     The `self_destruct:` parameter schedules the response for deletion after a
     specified time (`0` to `60` seconds; `0` for never).
   </Accordion>
-  <Accordion title="Delete trigger">
+  <Accordion title="Delete Trigger">
     The `delete:` parameter will delete the trigger message after the response is
     sent.
   </Accordion>
-  <Accordion title="Reply to trigger">
+  <Accordion title="Reply to Trigger">
     The `reply:` parameter will reply to the trigger message.
   </Accordion>
-  <Accordion title="Ignore command check">
+  <Accordion title="Ignore Command Check">
     The `ignore_command_check:` parameter will allow the responder to trigger even
     if it's a pre-existing command.
   </Accordion>
-  <Accordion title="Ticket form">
+  <Accordion title="Ticket Form">
     The `ticket_form:` parameter restricts the responder to only reply inside tickets created from the specified [ticket form](/configuration/tickets/forms) names, separated by spaces.
   </Accordion>
 </AccordionGroup>
 
-## Removing an auto responder
+## Removing an Auto Responder
 
 You can remove an auto responder with the `/autoresponder remove` command.
 
@@ -79,7 +79,7 @@ You can remove an auto responder with the `/autoresponder remove` command.
     <img src="/images/configuration/messages/responder/remove.png" />
 </Frame>
 
-## Managing auto responders
+## Managing Auto Responders
 
 Use `/autoresponder menu` to view, add, or remove up to **1,500** auto responders (or pass `tickets:True` for ticket auto responders). Select the pencil button beside an auto responder to edit its reply, self-destruct timer, trigger options, role assignment and removal, allowed members or channels (**Allowed For**), and ticket forms.
 

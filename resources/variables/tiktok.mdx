@@ -1,0 +1,43 @@
+---
+title: "TikTok"
+description: "Variables for TikTok feed messages."
+icon: "tiktok"
+---
+
+These variables can be used in the TikTok feed message, which is sent with each new post or live from a TikTok account. The message is set with `/social tiktok menu`, under **Messages**. It can be raw text, [components](/resources/scripting/components) or an [embed](/resources/scripting/embeds).
+
+<Info>
+  Every `{guild.*}`, `{date.*}` and `{time.*}` variable on the [variables](/resources/scripting/variables) page can be used, but `{channel.*}` variables cannot.
+</Info>
+
+<Warning>
+  Variables must be written exactly as shown, without any spaces inside the brackets. Misspelled variables will not cause an error. They will appear as raw text instead.
+</Warning>
+
+## Variables
+
+| Variable                 | Output                                                              |
+| ------------------------ | ------------------------------------------------------------------- |
+| `{tiktok.url}`           | The post's link                                                     |
+| `{tiktok.caption}`       | The post's caption, cut to 125 characters (possibly empty)          |
+| `{tiktok.image}`         | The post's first photo, or the video's cover (possibly empty)       |
+| `{tiktok.author}`        | The account's username                                              |
+| `{tiktok.author.name}`   | The account's nickname (possibly empty)                             |
+| `{tiktok.author.avatar}` | The account's profile picture (possibly empty)                      |
+| `{tiktok.views}`         | The post's view count, with commas (possibly empty)                 |
+| `{tiktok.likes}`         | The post's like count, with commas (possibly empty)                 |
+| `{tiktok.created_at}`    | The post's date in UTC (e.g. `2026-11-20 18:30:00`, possibly empty) |
+
+## Notes
+
+- For a live, `{tiktok.caption}` is the stream's title, or `<name> is now live!` if it has none, and `{tiktok.image}` is the live's cover. `{tiktok.views}`, `{tiktok.likes}` and `{tiktok.created_at}` are empty.
+- When a live ends, bleed updates its own card. A message that replaced the card is left as it is.
+
+## Format
+
+- Raw text is sent above bleed's card.
+- An embed or components script replaces bleed's card and is the whole post.
+- In a components script, `{pingable: everyone}` only pings while **Allow @everyone and role mentions** is on for the feed.
+- If the message cannot be sent, bleed's card is sent without it.
+
+Every other shared variable can be found on the [variables](/resources/scripting/variables) page.

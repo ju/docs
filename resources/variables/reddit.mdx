@@ -1,0 +1,36 @@
+---
+title: "Reddit"
+description: "Variables for subreddit feed messages."
+icon: "reddit"
+---
+
+These variables can be used in the subreddit feed message, which is sent with each new post in a subreddit. The message is set with `/social subreddit menu`, under **Options** and then **Messages**. It can be raw text, [components](/resources/scripting/components) or an [embed](/resources/scripting/embeds).
+
+<Info>
+  Every `{guild.*}`, `{date.*}` and `{time.*}` variable on the [variables](/resources/scripting/variables) page can be used, but `{channel.*}` variables cannot.
+</Info>
+
+<Warning>
+  Variables must be written exactly as shown, without any spaces inside the brackets. Misspelled variables will not cause an error. They will appear as raw text instead.
+</Warning>
+
+## Variables
+
+| Variable              | Output                                                              |
+| --------------------- | ------------------------------------------------------------------- |
+| `{reddit.url}`        | The post's link                                                     |
+| `{reddit.title}`      | The post's title                                                    |
+| `{reddit.text}`       | The post's text, cut to 500 characters (possibly empty)             |
+| `{reddit.subreddit}`  | The subreddit's name, in lowercase                                  |
+| `{reddit.author}`     | The post author's username                                          |
+| `{reddit.image}`      | The post's first picture (possibly empty)                           |
+| `{reddit.created_at}` | The post's date in UTC (e.g. `2026-11-20 18:30:00`, possibly empty) |
+
+## Format
+
+- Raw text is sent above bleed's card.
+- An embed or components script replaces bleed's card and is the whole post.
+- In a components script, `{pingable: everyone}` only pings while **Allow @everyone and role mentions** is on for the feed.
+- If the message cannot be sent, bleed's card is sent without it.
+
+Every other shared variable can be found on the [variables](/resources/scripting/variables) page.

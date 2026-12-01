@@ -6,27 +6,35 @@ icon: ranking-star
 
 ## Overview
 
-Leaderboards show the **top 10** most active members in your server, either by messages sent or by time spent in voice channels. This can be useful for rewarding your most active members. The leaderboard will automatically update every **10 minutes**.
+Leaderboards show the **top 10** most active members in your server, by messages sent, by time spent in voice channels or by time spent streaming in voice channels. This can be useful for rewarding your most active members. The leaderboard will automatically update every **10 minutes**.
 
 <Frame>
   <img src="/images/miscellaneous/leaderboards/example.png" />
 </Frame>
 
 <Info>
-  Leaderboards can be `daily`, `weekly` or `monthly`. Every leaderboard resets at **midnight UTC**,
+  Leaderboards can be `daily`, `weekly` or `monthly`. Every leaderboard resets at **midnight** in your server's timezone (UTC if none is set),
   weekly leaderboards reset every **Friday** and monthly leaderboards reset on the **1st** of each month.
 </Info>
 
-## Setting up a leaderboard
+| Type                | Ranks members by                                     |
+| ------------------- | ---------------------------------------------------- |
+| **Messages**        | The messages they sent                               |
+| **Voice Hours**     | The time they spent in voice channels                |
+| **Streaming Hours** | The time they spent live (Go Live) in voice channels |
 
-You can set up, view, preview, resend, or remove daily, weekly, and monthly message and voice leaderboards using the `/automation leaderboard config` command.
+<Note>
+  Streaming leaderboards only record that a member was live, and for how long. bleed never records what was streamed.
+</Note>
+
+## Setting Up a Leaderboard
+
+You can set up every leaderboard using the `/automation leaderboard config` command. Use the **Select a Page** menu under the title to switch between **Messages**, **Voice Hours** and **Streaming Hours**, then select the pencil button beside **Daily**, **Weekly** or **Monthly** to set that leaderboard's channel.
 
 <Info>
   You must have the `Manage Server` permission to use this command. bleed needs the **View Channel**,
   **Send Messages** and **Embed Links** permissions in the channel.
 </Info>
-
-<Warning>Removing a leaderboard will also remove its custom message.</Warning>
 
 <CodeGroup>
 
@@ -40,9 +48,24 @@ You can set up, view, preview, resend, or remove daily, weekly, and monthly mess
   <img src="/images/miscellaneous/leaderboards/config.png" />
 </Frame>
 
-## Customizing the message
+The pencil button beside **Daily**, **Weekly** or **Monthly** opens a form with these options:
 
-You can customize a leaderboard's message from `/automation leaderboard config`.
+| Option          | Description                                                                       |
+| --------------- | --------------------------------------------------------------------------------- |
+| **Channel**     | The channel the leaderboard is posted in.                                         |
+| **Message**     | The leaderboard's custom message. Leave it empty to reset to the default message. |
+| **Winner Role** | The role given to first place after each reset. See [Winner Role](#winner-role).  |
+| **Removal**     | Removes the leaderboard. This option only shows for a leaderboard that is set up. |
+
+<Warning>Removing a leaderboard will also remove its custom message.</Warning>
+
+## Previewing a Leaderboard
+
+You can use the **Preview a message** menu on `/automation leaderboard config` to privately preview a leaderboard. If the leaderboard is set up, the preview has a **Resend Message** button, which posts it again if the message was deleted.
+
+## Customizing the Message
+
+You can customize a leaderboard's message with the **Message** option on its form in `/automation leaderboard config`.
 
 <Tip>
 You can enter raw text, [components](/resources/scripting/components), or [embeds](/resources/scripting/embeds) with dynamic [variables](#variables). Leave it empty to reset to the default message.
@@ -55,6 +78,7 @@ You can enter raw text, [components](/resources/scripting/components), or [embed
 {user.first.emote} {user.first.mention} - **{proper(user.first.message_count)}** messages
 {user.second.emote} {user.second.mention} - **{proper(user.second.message_count)}** messages
 {user.third.emote} {user.third.mention} - **{proper(user.third.message_count)}** messages
+Last winner: {winner.mention}
 -# Reset <t:{next_reset}:R>
 ```
 
@@ -62,59 +86,45 @@ You can enter raw text, [components](/resources/scripting/components), or [embed
 
 ### Variables
 
-<Info>
-  Replace `first` with any rank up to `tenth`, like `{user.third.mention}`. The ranks are `first`, `second`,
-  `third`, `fourth`, `fifth`, `sixth`, `seventh`, `eighth`, `ninth` and `tenth`.
-</Info>
-
-<Warning>
-  Variables must be written exactly as shown. `{user.three.name}` and `{user.first.messages_count}` are not
-  variables and will appear as raw text in the message.
-</Warning>
-
-<AccordionGroup>
-  <Accordion title="Every leaderboard">
-    | Variable                    | Output                                                       |
-    | --------------------------- | ------------------------------------------------------------ |
-    | `{user.first.name}`         | The user's username                                          |
-    | `{user.first.display_name}` | The user's display name                                      |
-    | `{user.first.id}`           | The user's ID                                                |
-    | `{user.first.mention}`      | The user's mention                                           |
-    | `{user.first.avatar}`       | The user's avatar URL                                        |
-    | `{user.first.emote}`        | The rank's emote                                             |
-    | `{last_reset}`              | The last reset in UNIX                                       |
-    | `{next_reset}`              | The next reset in UNIX                                       |
-    | `{leaderboard.type}`        | The leaderboard's type (`Message` or `Voice`)                |
-    | `{leaderboard.timeframe}`   | The leaderboard's timeframe (`Daily`, `Weekly` or `Monthly`) |
-  </Accordion>
-  <Accordion title="Message leaderboards">
-    | Variable                             | Output                               |
-    | ------------------------------------ | ------------------------------------ |
-    | `{user.first.message_count}`         | The user's message count             |
-    | `{proper(user.first.message_count)}` | The user's message count with commas |
-  </Accordion>
-  <Accordion title="Voice leaderboards">
-    | Variable                          | Output                                  |
-    | --------------------------------- | --------------------------------------- |
-    | `{user.first.hour_count}`         | The user's hours in voice (e.g. `12.5`) |
-    | `{proper(user.first.hour_count)}` | The user's hours in voice with commas   |
-  </Accordion>
-</AccordionGroup>
+Every leaderboard variable, including the ranks, streaks and the last winner, can be found on the [Leaderboards variables](/resources/variables/leaderboards) page.
 
 <Tip>
   If a rank has not been reached yet, its line will not be shown. For example, a leaderboard with **4** active members will only show **4** lines.
 </Tip>
 
-<Tip>
-  `{last_reset}` and `{next_reset}` can be used with Discord timestamps. For example, `<t:{next_reset}:R>`
-  will display as **in 3 days**.
-</Tip>
+## Your Rank
 
-Every `{guild.*}` [variable](/resources/scripting/variables) can be used as well, such as `{guild.name}`.
+Every leaderboard has a gray **Your Rank** button under it. When a member presses it, bleed privately shows them their place on the leaderboard, what they have, how far they are from the next place, and their **Streak** if they have one.
 
-## Changing the rank emotes
+In a [components](/resources/scripting/components) message, you can place the button with `{controls}`, or beside a text block with `{controls && side}`. Without either, the button sits under the message.
 
-You can customize individual rank emotes or set all **10** emotes at once from `/automation leaderboard config`.
+## Streaks
+
+A streak is the number of days in a row a member was active on the leaderboard's activity:
+
+| Type                | An active day is                          |
+| ------------------- | ----------------------------------------- |
+| **Messages**        | A day with at least one message           |
+| **Voice Hours**     | A day with **3 minutes** or more in voice |
+| **Streaming Hours** | A day with **3 minutes** or more live     |
+
+Days follow your server's timezone, which can be set on the `/settings config` command. A day that is not over yet does not break a streak. For example, a member active for the five days up to yesterday has a streak of **5** this morning, and **6** once they are active today. A streak can be at most **365** days.
+
+## Winner Role
+
+Each leaderboard can have a **Winner Role**, set with the **Winner Role** option on its form. After each reset, first place is given the role and the last winner loses it.
+
+- The role moves about **10 minutes** after the reset.
+- If nobody is on the leaderboard at a reset, the last winner keeps the role.
+- The role is first given at the next reset after it is set.
+
+<Info>
+  Setting or clearing a Winner Role also needs the `Manage Roles` permission. The role cannot have moderation permissions, and it must be below bleed's highest role.
+</Info>
+
+## Changing the Rank Emotes
+
+You can select the pencil button beside the leaderboard type's name on `/automation leaderboard config` to change its **10** rank emotes. Enter one emote per line, from first to tenth place. A blank line goes back to the default emote.
 
 <Info>
   Emotes are shared between the daily, weekly and monthly leaderboards of the same type.

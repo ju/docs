@@ -1,0 +1,41 @@
+---
+title: "YouTube"
+description: "Variables for YouTube feed messages."
+icon: "youtube"
+---
+
+These variables can be used in the YouTube feed message, which is sent with each new video from a YouTube channel. The message is set with `/social youtube menu`, under **Messages**. It can be raw text, [components](/resources/scripting/components) or an [embed](/resources/scripting/embeds).
+
+<Info>
+  Every `{guild.*}`, `{date.*}` and `{time.*}` variable on the [variables](/resources/scripting/variables) page can be used, but `{channel.*}` variables cannot.
+</Info>
+
+<Warning>
+  Variables must be written exactly as shown, without any spaces inside the brackets. Misspelled variables will not cause an error. They will appear as raw text instead.
+</Warning>
+
+## Variables
+
+<Info>
+  The message must use at least **one** of these variables.
+</Info>
+
+| Variable                        | Output                                                                      |
+| ------------------------------- | --------------------------------------------------------------------------- |
+| `{youtube.video.url}`           | The video's link                                                            |
+| `{youtube.video.title}`         | The video's title                                                           |
+| `{youtube.video.thumbnail_url}` | The video's thumbnail                                                       |
+| `{youtube.video.created_at}`    | The video's upload date in UTC (e.g. `2026-11-20 18:30:00`, possibly empty) |
+| `{youtube.channel.name}`        | The channel's name, or `Unknown Channel` if it cannot be found              |
+| `{youtube.channel.url}`         | The channel's link                                                          |
+| `{youtube.channel.id}`          | The channel's ID                                                            |
+
+## Format
+
+- There is no card. Raw text is sent as written, with its variables filled in.
+- An embed or components script is the whole post.
+- In a components script, `{pingable: everyone}` only pings while **Allow @everyone and role mentions** is on for the feed.
+- With no message set, bleed sends `A new video was just posted:` and the video's link.
+- If the message has errors, nothing is sent, and the server owner is sent a DM, at most once a day.
+
+Every other shared variable can be found on the [variables](/resources/scripting/variables) page.

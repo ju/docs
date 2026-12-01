@@ -1,0 +1,105 @@
+---
+title: "Leaderboards"
+description: "Variables for the leaderboard message."
+icon: "ranking-star"
+---
+
+These variables can be used in the leaderboard message, which is set with the **Message** option on the leaderboard's form in the `/automation leaderboard config` command. The message can be raw text, [components](/resources/scripting/components) or an [embed](/resources/scripting/embeds). You can learn more about leaderboards on the [leaderboards](/miscellaneous/leaderboards) page.
+
+<Info>
+  Every `{guild.*}`, `{date.*}` and `{time.*}` variable on the [variables](/resources/scripting/variables) page can be used, but `{channel.*}` variables cannot. Use the ranked `{user.first.*}` variables below for members.
+</Info>
+
+<Warning>
+  Variables must be written exactly as shown, without any spaces inside the brackets. Misspelled variables will not cause an error. They will appear as raw text instead.
+</Warning>
+
+## Leaderboard
+
+| Variable                  | Output                                                       |
+| ------------------------- | ------------------------------------------------------------ |
+| `{leaderboard.type}`      | The leaderboard's type (`Message`, `Voice` or `Streaming`)   |
+| `{leaderboard.timeframe}` | The leaderboard's timeframe (`Daily`, `Weekly` or `Monthly`) |
+| `{last_reset}`            | The leaderboard's last reset in UNIX                         |
+| `{next_reset}`            | The leaderboard's next reset in UNIX                         |
+
+<Tip>
+  `{last_reset}` and `{next_reset}` can be used with Discord timestamps. For example, `<t:{next_reset}:R>` will display as **in 3 days**.
+</Tip>
+
+## Ranks
+
+<Info>
+  Replace `first` with any rank up to `tenth`, like `{user.third.mention}`. The ranks are `first`, `second`, `third`, `fourth`, `fifth`, `sixth`, `seventh`, `eighth`, `ninth` and `tenth`.
+</Info>
+
+| Variable                    | Output                                                                                    |
+| --------------------------- | ----------------------------------------------------------------------------------------- |
+| `{user.first.emote}`        | The rank's emote (a number by default, or the server's custom one)                        |
+| `{user.first.name}`         | The member's username                                                                     |
+| `{user.first.display_name}` | The member's display name                                                                 |
+| `{user.first.id}`           | The member's ID                                                                           |
+| `{user.first.mention}`      | The member's mention                                                                      |
+| `{user.first.avatar}`       | The member's available profile picture                                                    |
+| `{user.first.streak}`       | The member's streak in days on this leaderboard's activity (e.g. `6`), or `0` without one |
+
+### Message Leaderboards
+
+| Variable                             | Output                                     |
+| ------------------------------------ | ------------------------------------------ |
+| `{user.first.message_count}`         | The member's message count for this period |
+| `{proper(user.first.message_count)}` | The member's message count with commas     |
+
+### Voice and Streaming Leaderboards
+
+| Variable                          | Output                                                                                               |
+| --------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| `{user.first.hour_count}`         | The member's hours in voice, or hours live on a streaming leaderboard, for this period (e.g. `12.5`) |
+| `{proper(user.first.hour_count)}` | The same hours with commas                                                                           |
+
+<Warning>
+  `{user.first.message_count}` only works on message leaderboards, and `{user.first.hour_count}` only works on voice and streaming leaderboards. On the other type, they will appear as raw text.
+</Warning>
+
+## Last Winner
+
+These variables show the member who was in first place at the last reset, and what they won with. They work with or without a [Winner Role](/miscellaneous/leaderboards#winner-role).
+
+| Variable                         | Output                                                                     |
+| -------------------------------- | -------------------------------------------------------------------------- |
+| `{winner.name}`                  | The last winner's username                                                 |
+| `{winner.display_name}`          | The last winner's display name                                             |
+| `{winner.id}`                    | The last winner's ID                                                       |
+| `{winner.mention}`               | The last winner's mention                                                  |
+| `{winner.avatar}`                | The last winner's profile picture                                          |
+| `{winner.message_count}`         | The messages they won with, on a message leaderboard                       |
+| `{proper(winner.message_count)}` | The messages they won with, with commas                                    |
+| `{winner.hour_count}`            | The hours they won with, on a voice or streaming leaderboard (e.g. `14.2`) |
+| `{proper(winner.hour_count)}`    | The hours they won with, with commas                                       |
+
+<Info>
+  A line that uses a `{winner.*}` variable is not shown until the leaderboard has had a reset with a winner. A winner who left the server is not shown either.
+</Info>
+
+## Your Rank Button
+
+| Variable             | Output                                                      |
+| -------------------- | ----------------------------------------------------------- |
+| `{controls}`         | Where the **Your Rank** button goes in a components message |
+| `{controls && side}` | Places the **Your Rank** button beside a text block         |
+
+<Tip>
+  Without `{controls}`, the **Your Rank** button sits under the message. You can learn more about it on the [leaderboards](/miscellaneous/leaderboards#your-rank) page.
+</Tip>
+
+## Only in Some Cases
+
+<Info>
+  If a rank has not been reached yet, its line will not be shown. For example, a leaderboard with **4** active members will only show **4** lines. In an [embed](/resources/scripting/embeds), lines that hold embed parts are kept, so a rank that has not been reached will display as `N/A`, with a count of `0`.
+</Info>
+
+<Info>
+  Every leaderboard resets at midnight in your server's timezone, which is UTC unless it is set on the `/settings config` command. Weekly leaderboards reset every **Friday** and monthly leaderboards reset on the **1st** of each month.
+</Info>
+
+Every other shared variable can be found on the [variables](/resources/scripting/variables) page.

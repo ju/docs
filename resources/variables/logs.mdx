@@ -1,0 +1,411 @@
+---
+title: "Logs"
+description: "Variables for custom log messages."
+icon: "scroll"
+---
+
+These variables can be used in a log group's custom messages, which replace bleed's default log card for one event. To set one, use `/logs menu`, select a log group, press **Messages**, select an event and press the edit button. The message can be raw text, [components](/resources/scripting/components) or an [embed](/resources/scripting/embeds).
+
+<Info>
+  `{user.*}` is the member the log is about, as named in the heading of the default card. For example, it is the author of a deleted message, or the member who created a role. Every `{user.*}`, `{guild.*}`, `{date.*}` and `{time.*}` variable on the [variables](/resources/scripting/variables) page can be used, but `{channel.*}` variables cannot. Use `{log.channel}` instead.
+</Info>
+
+<Warning>
+  Variables must be written exactly as shown, without any spaces inside the brackets. Misspelled variables will not cause an error. They will appear as raw text instead.
+</Warning>
+
+## Every Event
+
+| Variable             | Output                                                          |
+| -------------------- | --------------------------------------------------------------- |
+| `{user}`             | The member's username                                           |
+| `{user.mention}`     | The member's mention                                            |
+| `{user.name}`        | The member's username                                           |
+| `{user.id}`          | The member's ID                                                 |
+| `{user.avatar}`      | The member's profile picture                                    |
+| `{log.event}`        | The event's name (e.g. `Message Delete`)                        |
+| `{log.title}`        | The default card's title (e.g. `Message Deleted`)               |
+| `{log.details}`      | The default card's text and fields                              |
+| `{log.channel}`      | The channel it happened in, as a mention (possibly empty)       |
+| `{log.channel.name}` | The channel's name (possibly empty)                             |
+| `{log.channel.id}`   | The channel's ID (possibly empty)                               |
+| `{log.color}`        | The card's color as a hex code (e.g. `#ff0000`, possibly empty) |
+| `{log.time}`         | When it happened, as a Discord timestamp                        |
+
+<Info>
+  Some events are not about a member, such as **Message Bulk Delete**, **Giveaway End**, **Bump Reminder Sent**, **Confession Posted** and **Confession Reported**. In those events, and when bleed cannot find the member, `{user.*}`, `{guild.*}`, `{date.*}` and `{time.*}` variables cannot be used.
+</Info>
+
+## Audit Log Events
+
+These variables can be used in the events marked **Audit** below, which are read from the server's audit log.
+
+| Variable               | Output                                        |
+| ---------------------- | --------------------------------------------- |
+| `{log.moderator}`      | The mention of who did it (possibly empty)    |
+| `{log.moderator.name}` | The username of who did it (possibly empty)   |
+| `{log.moderator.id}`   | The ID of who did it (possibly empty)         |
+| `{log.reason}`         | The audit log reason, or `No reason provided` |
+
+<Info>
+  The moderator variables are empty when Discord does not say who did it.
+</Info>
+
+## Per Event
+
+In the tables below, **Moderator** means `{log.moderator}`, `{log.moderator.name}` and `{log.moderator.id}`, which is whoever did it. **Member** means `{log.member}` (a mention) and `{log.member.id}`, which is whoever it is about.
+
+<AccordionGroup>
+  <Accordion title="Messages">
+    | Event               | Extra variables                                  |
+    | ------------------- | ------------------------------------------------ |
+    | Message Delete      | `{log.content}`                                  |
+    | Message Bulk Delete | `{log.count}`                                    |
+    | Message Edit        | `{log.before}` `{log.after}` `{log.message.url}` |
+    | Message Pinned      | Audit, Member, `{log.message.url}`               |
+    | Message Unpinned    | Audit, Member, `{log.message.url}`               |
+
+    - `{log.content}` is the deleted message's text, and `{log.count}` is how many messages were deleted.
+    - `{log.before}` and `{log.after}` are the message's text before and after the edit.
+    - In **Message Pinned** and **Message Unpinned**, Member is the message's author, and `{user.*}` is who pinned or unpinned it.
+  </Accordion>
+  <Accordion title="Members">
+    | Event                | Extra variables                   |
+    | -------------------- | --------------------------------- |
+    | Member Join          | None                              |
+    | Member Leave         | None                              |
+    | Nickname Change      | `{log.before}` `{log.after}`      |
+    | Timeout              | Audit, `{log.until}`              |
+    | Member Roles Update  | Audit                             |
+    | Server Avatar Change | `{log.before}` `{log.after}`      |
+    | Member Banned        | Audit                             |
+    | Member Unbanned      | Audit                             |
+    | Boost Start          | `{log.count}`                     |
+    | Boost End            | `{log.count}`                     |
+    | Bot Added            | Audit, `{log.bot}` `{log.bot.id}` |
+
+    - `{log.before}` and `{log.after}` are the old and new nickname, or the old and new server avatar URL (possibly empty).
+    - `{log.until}` is when the timeout ends, as a Discord timestamp (possibly empty).
+    - `{log.count}` is the server's boost count.
+    - `{log.bot}` is the added bot's mention, and `{log.bot.id}` is its ID. In **Bot Added**, `{user.*}` is who added it.
+    - Bans and unbans made with bleed are posted as a case in the Mod Log instead. You can customize those with a [Mod Log message](#mod-log-messages).
+  </Accordion>
+  <Accordion title="Voice">
+    | Event         | Extra variables              |
+    | ------------- | ---------------------------- |
+    | Voice Join    | `{log.before}` `{log.after}` |
+    | Voice Leave   | `{log.before}` `{log.after}` |
+    | Voice Move    | `{log.before}` `{log.after}` |
+    | Server Mute   | None                         |
+    | Server Deafen | None                         |
+
+    `{log.before}` and `{log.after}` are the names of the old and new voice channel. `{log.before}` is empty in **Voice Join**, and `{log.after}` is empty in **Voice Leave**.
+  </Accordion>
+  <Accordion title="Roles">
+    | Event       | Extra variables |
+    | ----------- | --------------- |
+    | Role Create | Audit           |
+    | Role Update | Audit           |
+    | Role Delete | Audit           |
+  </Accordion>
+  <Accordion title="Channels">
+    | Event             | Extra variables |
+    | ----------------- | --------------- |
+    | Channel Create    | Audit           |
+    | Channel Update    | Audit           |
+    | Channel Delete    | Audit           |
+    | Permission Create | Audit           |
+    | Permission Update | Audit           |
+    | Permission Delete | Audit           |
+  </Accordion>
+  <Accordion title="Threads">
+    | Event          | Extra variables |
+    | -------------- | --------------- |
+    | Thread Create  | Audit           |
+    | Thread Update  | Audit           |
+    | Thread Archive | Audit           |
+    | Thread Delete  | Audit           |
+  </Accordion>
+  <Accordion title="Invites">
+    | Event         | Extra variables |
+    | ------------- | --------------- |
+    | Invite Create | Audit           |
+    | Invite Delete | Audit           |
+  </Accordion>
+  <Accordion title="Emojis & Stickers">
+    | Event          | Extra variables     |
+    | -------------- | ------------------- |
+    | Emoji Create   | Audit               |
+    | Emoji Update   | Audit               |
+    | Emoji Delete   | Audit               |
+    | Sticker Create | Audit, `{log.name}` |
+    | Sticker Update | Audit, `{log.name}` |
+    | Sticker Delete | Audit, `{log.name}` |
+
+    `{log.name}` is the sticker's name.
+  </Accordion>
+  <Accordion title="Server">
+    | Event              | Extra variables                     |
+    | ------------------ | ----------------------------------- |
+    | Server Update      | Audit                               |
+    | Vanity Change      | Audit, `{log.before}` `{log.after}` |
+    | Webhook Create     | Audit, `{log.name}`                 |
+    | Webhook Update     | Audit, `{log.name}`                 |
+    | Webhook Delete     | Audit, `{log.name}`                 |
+    | Integration Add    | Audit, `{log.name}`                 |
+    | Integration Remove | Audit, `{log.name}`                 |
+    | Event Create       | Audit, `{log.name}`                 |
+    | Event Update       | Audit, `{log.name}`                 |
+    | Event Delete       | Audit, `{log.name}`                 |
+
+    - `{log.before}` and `{log.after}` are the old and new vanity code (possibly empty).
+    - `{log.name}` is the name of the webhook, integration or event.
+  </Accordion>
+  <Accordion title="AutoMod">
+    | Event            | Extra variables                              |
+    | ---------------- | -------------------------------------------- |
+    | Rule Create      | Audit, `{log.name}`                          |
+    | Rule Update      | Audit, `{log.name}`                          |
+    | Rule Delete      | Audit, `{log.name}`                          |
+    | Message Blocked  | `{log.rule}` `{log.keyword}` `{log.content}` |
+    | Message Flagged  | `{log.rule}` `{log.keyword}` `{log.content}` |
+    | Member Timed Out | `{log.rule}` `{log.until}`                   |
+
+    - `{log.name}` is the rule's name.
+    - `{log.rule}` is the rule's type (e.g. `Keyword`), not its name.
+    - `{log.keyword}` is the matched keyword, and `{log.content}` is the message's text (both possibly empty).
+    - `{log.until}` is when the timeout ends, as a Discord timestamp (possibly empty).
+  </Accordion>
+  <Accordion title="Cases">
+    | Event            | Extra variables                                      |
+    | ---------------- | ---------------------------------------------------- |
+    | Reason Edit      | Moderator, `{log.case}` `{log.before}` `{log.after}` |
+    | Case Remove      | Moderator, Member, `{log.case}`                      |
+    | All Cases Remove | Moderator, Member, `{log.count}`                     |
+    | Proof Add        | Moderator, `{log.case}` `{log.count}`                |
+    | Proof Remove     | Moderator, `{log.case}` `{log.count}`                |
+    | Note Add         | Moderator, Member, `{log.note}`                      |
+    | Note Remove      | Moderator, Member, `{log.count}`                     |
+    | Notes Clear      | Moderator, Member                                    |
+    | Cases Reset      | Moderator                                            |
+
+    - In every Cases event, `{user.*}` is the moderator.
+    - `{log.case}` is the case number, and `{log.note}` is the note's text.
+    - `{log.before}` and `{log.after}` are the old and new reason.
+    - `{log.count}` is how many cases, attachments or notes were removed or added.
+  </Accordion>
+  <Accordion title="Filters">
+    | Event                    | Extra variables                                                      |
+    | ------------------------ | -------------------------------------------------------------------- |
+    | Message Removed          | Member, `{log.filter}` `{log.reason}` `{log.content}`                |
+    | Member Punished          | Member, `{log.filter}` `{log.action}` `{log.reason}` `{log.content}` |
+    | Points Escalated         | Member, `{log.action}` `{log.count}`                                 |
+    | Name Filtered            | Member, `{log.before}` `{log.after}`                                 |
+    | Forced Nickname Restored | Member, `{log.before}` `{log.after}`                                 |
+    | Autonick Given           | Member, `{log.after}`                                                |
+
+    - `{log.filter}` is the filter's name, and `{log.content}` is the message's text.
+    - In **Points Escalated**, `{log.count}` is the member's total points.
+    - In **Name Filtered** and **Forced Nickname Restored**, `{log.before}` and `{log.after}` are the old and new name.
+    - In **Autonick Given**, `{log.after}` is the nickname given.
+  </Accordion>
+  <Accordion title="Jail">
+    | Event       | Extra variables                 |
+    | ----------- | ------------------------------- |
+    | Cell Open   | Member, Moderator, `{log.cell}` |
+    | Cell Close  | Member, `{log.cell}`            |
+    | Cell Move   | Member, `{log.cell}`            |
+    | Cell Delete | Member, `{log.cell}`            |
+
+    `{log.cell}` is the cell's number.
+  </Accordion>
+  <Accordion title="Tickets">
+    | Event            | Extra variables                                                |
+    | ---------------- | -------------------------------------------------------------- |
+    | Ticket Open      | Member, `{log.ticket}`                                         |
+    | Ticket Close     | Member, Moderator, `{log.ticket}` `{log.reason}`               |
+    | Ticket Reopen    | Member, Moderator, `{log.ticket}` `{log.reason}`               |
+    | Ticket Claim     | Member, Moderator, `{log.ticket}`                              |
+    | Ticket Unclaim   | Member, Moderator, `{log.ticket}`                              |
+    | Ticket Rename    | Member, Moderator, `{log.ticket}` `{log.before}` `{log.after}` |
+    | Member Added     | Member, Moderator, `{log.ticket}` `{log.name}`                 |
+    | Member Removed   | Member, Moderator, `{log.ticket}` `{log.name}`                 |
+    | Auto Close       | Member, `{log.ticket}` `{log.reason}`                          |
+    | Transcript Saved | Member, `{log.ticket}` `{log.url}`                             |
+
+    - Member is the member who opened the ticket, and `{log.ticket}` is the ticket's number.
+    - In **Ticket Rename**, `{log.before}` and `{log.after}` are the old and new name.
+    - In **Member Added** and **Member Removed**, `{log.name}` is the mention of the member added or removed.
+    - `{log.url}` is the transcript's link.
+  </Accordion>
+  <Accordion title="VoiceMaster">
+    | Event            | Extra variables                 |
+    | ---------------- | ------------------------------- |
+    | Channel Create   | Member, `{log.name}`            |
+    | Channel Delete   | Member, `{log.name}`            |
+    | Channel Lock     | Member, `{log.name}`            |
+    | Channel Unlock   | Member, `{log.name}`            |
+    | Channel Claim    | Member, `{log.name}`            |
+    | Channel Transfer | Member, Moderator, `{log.name}` |
+
+    `{log.name}` is the voice channel's name.
+  </Accordion>
+  <Accordion title="Role Features">
+    | Event                | Extra variables                                   |
+    | -------------------- | ------------------------------------------------- |
+    | Autorole Given       | Member, `{log.roles}`                             |
+    | Button Role          | Member, `{log.action}` `{log.roles}`              |
+    | Reaction Role        | Member, `{log.action}` `{log.roles}`              |
+    | Dropdown Role        | Member, `{log.action}` `{log.roles}`              |
+    | Sticky Role Restored | Member, `{log.roles}`                             |
+    | Level Role Given     | Member, `{log.roles}` `{log.level}`               |
+    | Booster Role Given   | Member, `{log.roles}`                             |
+    | Guild Tag Role       | Member, `{log.action}` `{log.roles}`              |
+    | Autoresponder Role   | Member, `{log.action}` `{log.roles}` `{log.name}` |
+    | Leaderboard Winner   | Member, `{log.roles}` `{log.name}` `{log.count}`  |
+
+    - `{log.roles}` is the roles, as mentions.
+    - `{log.action}` says whether the role was added or removed.
+    - `{log.level}` is the level the member reached.
+    - In **Autoresponder Role**, `{log.name}` is the autoresponder's trigger.
+    - In **Leaderboard Winner**, `{log.name}` is the leaderboard, like `Weekly Streaming Leaderboard`, and `{log.count}` is what it was won with, like `14.2 hours` or `1,204 messages`.
+  </Accordion>
+  <Accordion title="Giveaways">
+    | Event           | Extra variables                                              |
+    | --------------- | ------------------------------------------------------------ |
+    | Giveaway Start  | Moderator, `{log.prize}` `{log.count}` `{log.message.url}`   |
+    | Giveaway End    | `{log.prize}` `{log.winners}` `{log.message.url}`            |
+    | Giveaway Reroll | Moderator, `{log.prize}` `{log.winners}` `{log.message.url}` |
+    | Giveaway Cancel | Moderator, `{log.prize}`                                     |
+
+    - `{log.count}` is the number of winners, and `{log.winners}` is who won.
+    - `{log.message.url}` is the link to the giveaway.
+  </Accordion>
+  <Accordion title="Confessions">
+    | Event               | Extra variables                        |
+    | ------------------- | -------------------------------------- |
+    | Confession Posted   | `{log.confession}` `{log.message.url}` |
+    | Confession Reported | `{log.confession}` `{log.message.url}` |
+    | Confession Removed  | Moderator, `{log.confession}`          |
+    | Author Blocked      | Moderator, `{log.confession}`          |
+
+    - `{log.confession}` is the confession's number.
+    - Confession logs never name the author or the reporter. In **Confession Removed** and **Author Blocked**, `{user.*}` is the staff member who removed it or blocked its author.
+  </Accordion>
+  <Accordion title="Community">
+    | Event              | Extra variables                           |
+    | ------------------ | ----------------------------------------- |
+    | Starboard Post     | Member, `{log.count}` `{log.message.url}` |
+    | Clownboard Post    | Member, `{log.count}` `{log.message.url}` |
+    | Bump Detected      | Member                                    |
+    | Bump Reminder Sent | None                                      |
+    | Welcome Sent       | Member                                    |
+    | Welcome Failed     | Member, `{log.reason}`                    |
+    | Goodbye Sent       | Member                                    |
+    | Level Up           | Member, `{log.level}`                     |
+    | Message Published  | Member, `{log.message.url}`               |
+
+    - In **Starboard Post** and **Clownboard Post**, Member is the message's author, and `{log.count}` is the reaction count.
+    - `{log.level}` is the member's new level.
+  </Accordion>
+  <Accordion title="No Self React">
+    | Event           | Extra variables                     |
+    | --------------- | ----------------------------------- |
+    | Member Punished | Member, `{log.action}` `{log.name}` |
+
+    - `{log.action}` is the punishment given, and `{log.name}` is the emoji the member reacted with.
+  </Accordion>
+  <Accordion title="bleed Settings">
+    | Event                | Extra variables                                         |
+    | -------------------- | ------------------------------------------------------- |
+    | Moderation Settings  | Moderator, `{log.setting}` `{log.before}` `{log.after}` |
+    | Logging Settings     | Moderator, `{log.setting}` `{log.before}` `{log.after}` |
+    | Antinuke Settings    | Moderator, `{log.setting}` `{log.before}` `{log.after}` |
+    | Antiraid Settings    | Moderator, `{log.setting}` `{log.before}` `{log.after}` |
+    | Filter Settings      | Moderator, `{log.setting}` `{log.before}` `{log.after}` |
+    | Role Settings        | Moderator, `{log.setting}` `{log.before}` `{log.after}` |
+    | Message Settings     | Moderator, `{log.setting}` `{log.before}` `{log.after}` |
+    | Community Settings   | Moderator, `{log.setting}` `{log.before}` `{log.after}` |
+    | VoiceMaster Settings | Moderator, `{log.setting}` `{log.before}` `{log.after}` |
+    | Ticket Settings      | Moderator, `{log.setting}` `{log.before}` `{log.after}` |
+    | Bot Settings         | Moderator, `{log.setting}` `{log.before}` `{log.after}` |
+
+    - `{user.*}` is the member who changed the setting.
+    - `{log.setting}` is the setting's name, and `{log.before}` and `{log.after}` are its old and new value (possibly empty).
+  </Accordion>
+</AccordionGroup>
+
+<Info>
+  In the events of Cases and below, a variable the event has no value for is filled empty instead of appearing as raw text.
+</Info>
+
+<Info>
+  Mod Actions events post bleed's case card. You can customize it with a [Mod Log message](#mod-log-messages) instead.
+</Info>
+
+<Tip>
+  Log messages never ping anyone, and can only have link buttons. If a message cannot be sent, the default card is posted instead.
+</Tip>
+
+Every other shared variable can be found on the [variables](/resources/scripting/variables) page.
+
+## Mod Log Messages
+
+These variables can be used in Mod Log messages, which replace the text of bleed's case card in your Mod Log channel. You can set them with the **Mod Log Message** setting on the **Moderation** page of the `/settings config` command. The message can be raw text, [components](/resources/scripting/components) or an [embed](/resources/scripting/embeds).
+
+You can write one message for **All Cases**, one for each case type, one for **Antinuke** and **Antiraid** cases, and one for each alert. A case uses its own type's message first, then the **All Cases** message, then bleed's card. Antinuke and Antiraid cases use their system's message instead of their type's. An alert only uses its own message, never **All Cases**.
+
+<Info>
+  `{user.*}` is the member the case or alert is about. When it is about nobody, such as a **Mass Join** or **Raid Lockdown** alert, `{user.*}` is bleed. Every `{guild.*}`, `{date.*}` and `{time.*}` variable on the [variables](/resources/scripting/variables) page can be used. Mod Log messages never ping anyone.
+</Info>
+
+### Every Message
+
+| Variable         | Output                                                     |
+| ---------------- | ---------------------------------------------------------- |
+| `{user}`         | The member's username                                      |
+| `{user.mention}` | The member's mention                                       |
+| `{user.name}`    | The member's username                                      |
+| `{user.id}`      | The member's ID                                            |
+| `{user.avatar}`  | The member's profile picture                               |
+| `{log.event}`    | The case type or alert's name (e.g. `Ban` or `Nuke Alert`) |
+| `{log.time}`     | When it happened, as a Discord timestamp                   |
+| `{log.channel}`  | The channel it happened in, as a mention (possibly empty)  |
+| `{controls}`     | Where the case's buttons go                                |
+
+<Tip>
+  The case's buttons are **Edit Reason**, **Provide Evidence** and **User History**. Without `{controls}`, they sit at the end of the message. Evidence is always shown under the message.
+</Tip>
+
+### Cases
+
+These variables can be used in the messages for **All Cases**, every case type (**Ban**, **Unban**, **Hackban**, **Temp Ban**, **Temp Ban Expired**, **Hard Ban**, **Hard Ban Removed**, **Soft Ban**, **Kick**, **Warn**, **Timeout**, **Remove Timeout**, **Mute**, **Unmute**, **Image Mute**, **Image Unmute**, **Reaction Mute**, **Reaction Unmute**, **Jail**, **Unjail**, **Lockdown**, **Unlockdown**, **Nuke** and **Staff Stripped**), **Antinuke** and **Antiraid**.
+
+| Variable               | Output                                                              |
+| ---------------------- | ------------------------------------------------------------------- |
+| `{log.case}`           | The case number                                                     |
+| `{log.member}`         | The mention of the member the case is about (possibly empty)        |
+| `{log.member.id}`      | The ID of the member the case is about (possibly empty)             |
+| `{log.moderator}`      | The moderator's mention                                             |
+| `{log.moderator.name}` | The moderator's username                                            |
+| `{log.moderator.id}`   | The moderator's ID (possibly empty)                                 |
+| `{log.reason}`         | The case's reason                                                   |
+| `{log.duration}`       | How long the punishment lasts (possibly empty)                      |
+| `{log.module}`         | The Antinuke or Antiraid module that made the case (possibly empty) |
+
+### Alerts
+
+Alerts are posted once for a whole nuke or raid, without a case number.
+
+| Alert            | Extra variables                                                                                           |
+| ---------------- | --------------------------------------------------------------------------------------------------------- |
+| Nuke Alert       | `{log.action}` `{log.count}` `{log.threshold}` `{log.window}` `{log.module}` `{log.before}` `{log.after}` |
+| Permission Alert | `{log.action}` `{log.name}`                                                                               |
+| Mass Join        | `{log.count}` `{log.threshold}` `{log.window}` `{log.action}`                                             |
+| Raid Lockdown    | `{log.count}` `{log.action}`                                                                              |
+
+- In **Nuke Alert**, `{user.*}` is the member who was caught. `{log.action}` is what they did and what bleed did about it, `{log.count}` is how many actions were caught, `{log.threshold}` is the module's threshold, `{log.window}` is the time they were caught in (e.g. `20s`), and `{log.module}` is the module's name. When the vanity URL is changed, `{log.before}` and `{log.after}` are the old and new vanity code.
+- In **Permission Alert**, `{user.*}` is the member who changed the role. `{log.action}` is what was done, and `{log.name}` is the role's name.
+- In **Mass Join**, `{log.count}` is how many members joined, `{log.threshold}` is the threshold, and `{log.action}` is what bleed did to new members, or `None`. `{log.window}` is empty.
+- In **Raid Lockdown**, `{log.count}` is how many channels were locked, and `{log.action}` is `Locked`.
+- A variable an alert has no value for is filled empty.

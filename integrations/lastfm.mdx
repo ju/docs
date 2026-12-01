@@ -4,11 +4,11 @@ description: "Share your music listening activity with your friends."
 icon: lastfm
 ---
 
-## What is Last.fm?
+## What Is Last.fm?
 
 Last.fm is a website which tracks the music you listen to and provides statistics based on your listening history. You can register for a Last.fm account by clicking [here](https://www.last.fm/join).
 
-## Creating a Last.fm account
+## Creating a Last.fm Account
 
 <Steps>
   <Step title="Registration">
@@ -30,7 +30,7 @@ the **Connect** button next to **Spotify Scrobbling**.
   <img src="/images/integrations/lastfm/spotify-scrobbling.png" />
 </Frame>
 
-## Connecting your Last.fm account
+## Connecting Your Last.fm Account
 
 Use the `/lastfm account login` command, and follow the instructions sent in your direct messages.
 
@@ -49,9 +49,9 @@ Use the `/lastfm account login` command, and follow the instructions sent in you
 
 If you no longer wish to use the **Last.fm integration**, you can use the `/lastfm account logout` command to disconnect your account from bleed.
 
-## Customizing your now playing
+## Customizing Your Now Playing
 
-Use the `/fm` command to show what you're listening to. You can customize it with the following commands.
+Use the `/fm` command to show what you are listening to. You can customize it with the following commands.
 
 <AccordionGroup>
     <Accordion title="Changing the color">
@@ -86,16 +86,16 @@ Use the `/fm` command to show what you're listening to. You can customize it wit
         ```
         </CodeGroup>
     </Accordion>
-    <Accordion title="Custom layouts and personal reactions">
+    <Accordion title="Custom Layouts and Personal Reactions">
         Donators (Tier 1+) can write a custom now playing layout with `/lastfm mode set` (optionally setting `reply:True` to send your track as a reply), view or reset it with `/lastfm mode view` and `/lastfm mode clear`, and set their own reactions with
         `/lastfm config customreactions`. See [donator perks](/overview/donator-perks) for more information.
     </Accordion>
 </AccordionGroup>
 
-## Server management
+## Server Management
 
 <AccordionGroup>
-    <Accordion title="Custom Now Playing commands">
+    <Accordion title="Custom Now Playing Commands">
         Members can set a personal custom Now Playing command with `/lastfm custom set` (set `public:True` to allow all members to use it) and view it with `/lastfm custom view`. Members with the `Manage Server` permission can remove a custom command with `/lastfm custom remove`, or view, blacklist, and clean up custom commands in `/lastfm custom menu`.
         <CodeGroup>
         ```javascript Syntax

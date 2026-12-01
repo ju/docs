@@ -1,0 +1,36 @@
+---
+title: "Auto Responders"
+description: "Variables for auto responder messages."
+icon: "reply"
+---
+
+These variables can be used in auto responder messages, which are set with the [`/autoresponder add`](/configuration/messages/responder) command and sent when a member's message matches the trigger. The message can be raw text, [components](/resources/scripting/components) or an [embed](/resources/scripting/embeds).
+
+<Info>
+  `{user.*}` is the member who sent the trigger. Every `{user.*}`, `{guild.*}`, `{channel.*}`, `{date.*}`, `{time.*}` and `{roblox.*}` variable on the [variables](/resources/scripting/variables) page can be used. `{channel.*}` is the channel the trigger was sent in.
+</Info>
+
+<Warning>
+  Variables must be written exactly as shown, without any spaces inside the brackets. Misspelled variables will not cause an error. They will appear as raw text instead.
+</Warning>
+
+## Most Used
+
+| Variable              | Output                                     |
+| --------------------- | ------------------------------------------ |
+| `{user.mention}`      | The member's mention                       |
+| `{user.name}`         | The member's username                      |
+| `{user.display_name}` | The member's display name                  |
+| `{channel.mention}`   | The channel's mention                      |
+| `{guild.name}`        | The server's name                          |
+| `{date.now}`          | The current date in the server's time zone |
+
+## Ticket Variables
+
+An auto responder can also use the [ticket variables](/configuration/tickets/variables).
+
+<Info>
+  An auto responder that contains a `{ticket.` variable only works in ticket channels. Anywhere else, bleed replies that it can only be used in ticket channels.
+</Info>
+
+Every other shared variable can be found on the [variables](/resources/scripting/variables) page.

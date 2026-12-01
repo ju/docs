@@ -1,0 +1,42 @@
+---
+title: "Boost"
+description: "Variables for the boost message."
+icon: "gem"
+---
+
+These variables can be used in the boost message, which is sent when a member boosts your server. You can set it with the `/config boosts add` command. The message can be raw text, [components](/resources/scripting/components) or an [embed](/resources/scripting/embeds).
+
+<Info>
+  `{user.*}` is the member who boosted, and `{channel.*}` is the channel Discord posted its boost notice in. Every `{user.*}`, `{guild.*}`, `{channel.*}`, `{date.*}`, `{time.*}` and `{roblox.*}` variable on the [variables](/resources/scripting/variables) page can be used.
+</Info>
+
+<Warning>
+  Variables must be written exactly as shown, without any spaces inside the brackets. Misspelled variables will not cause an error. They will appear as raw text instead.
+</Warning>
+
+## Boost
+
+| Variable            | Output                                                                            |
+| ------------------- | --------------------------------------------------------------------------------- |
+| `{boost.count}`     | How many times the member boosted, from Discord's boost message (defaults to `1`) |
+| `{boost.time_word}` | `time` or `times` based on the boost count                                        |
+
+<Tip>
+  `{user.mention} boosted {boost.count} {boost.time_word}!` will display as **@member boosted 2 times!**
+</Tip>
+
+## Most Used
+
+| Variable              | Output                                         |
+| --------------------- | ---------------------------------------------- |
+| `{user.mention}`      | The member's mention                           |
+| `{user.name}`         | The member's username                          |
+| `{guild.boost_count}` | The server's boost count                       |
+| `{guild.boost_tier}`  | The server's boost tier, or `No Level` if none |
+| `{guild.name}`        | The server's name                              |
+
+<Info>
+  If the message is wrapped in a code block (` ``` `), the code block will be removed before it is sent.
+</Info>
+
+Every other shared variable can be found on the [variables](/resources/scripting/variables) page.

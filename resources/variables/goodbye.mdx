@@ -1,0 +1,38 @@
+---
+title: "Goodbye"
+description: "Variables for the goodbye message."
+icon: "person-to-door"
+---
+
+These variables can be used in the goodbye message, which is sent when a member leaves your server. You can set it with the `/config goodbye add` command. The message can be raw text, [components](/resources/scripting/components) or an [embed](/resources/scripting/embeds).
+
+<Info>
+  `{user.*}` is the member who left. Every `{user.*}`, `{guild.*}`, `{date.*}`, `{time.*}` and `{roblox.*}` variable on the [variables](/resources/scripting/variables) page can be used, but `{channel.*}` variables cannot.
+</Info>
+
+<Warning>
+  Variables must be written exactly as shown, without any spaces inside the brackets. Misspelled variables will not cause an error. They will appear as raw text instead.
+</Warning>
+
+## Most Used
+
+| Variable                      | Output                                     |
+| ----------------------------- | ------------------------------------------ |
+| `{user.mention}`              | The member's mention                       |
+| `{user.name}`                 | The member's username                      |
+| `{user.display_avatar}`       | The member's available profile picture     |
+| `{user.joined_at_timestamp}`  | The member's server join date in UNIX      |
+| `{user.created_at_timestamp}` | The member's account creation date in UNIX |
+| `{guild.name}`                | The server's name                          |
+| `{guild.count}`               | The server's member count                  |
+| `{guild.icon}`                | The server's icon URL (possibly `N/A`)     |
+
+<Tip>
+  Variables in UNIX can be used with Discord timestamps, such as `<t:{user.joined_at_timestamp}:R>`, which will display as **3 years ago**.
+</Tip>
+
+<Info>
+  If the message is wrapped in a code block (` ``` `), the code block will be removed before it is sent.
+</Info>
+
+Every other shared variable can be found on the [variables](/resources/scripting/variables) page.

@@ -8,7 +8,7 @@ icon: timer
 
 Counters allow you to show important info in your server. This can be useful for showing your members significant milestones.
 
-## Adding a counter
+## Adding a Counter
 
 You can add a counter using the `/automation counter add` command.
 
@@ -50,7 +50,7 @@ You can add a counter using the `/automation counter add` command.
 </Frame>
 <br />
 
-## Naming a counter
+## Naming a Counter
 
 You can choose what a counter's channel is called with the `name` parameter of the `/automation counter add` command. The name must contain at least one of the variables below, such as `{proper(guild.count)} members`. You can also change the name later from `/automation counter menu`.
 
@@ -103,7 +103,7 @@ You can choose what a counter's channel is called with the `name` parameter of t
     | `{bitcoin.symbol}` | The coin's symbol (e.g. `₿`), or its ticker if it has none |
     | `{bitcoin.name}`   | The coin's name (e.g. `Bitcoin`)                           |
   </Accordion>
-  <Accordion title="Goal and countdown">
+  <Accordion title="Goal and Countdown">
     <Info>
     The goal variables require a [goal](#setting-a-goal). `{countdown}` can only be used on a countdown counter.
     </Info>
@@ -123,7 +123,7 @@ You can choose what a counter's channel is called with the `name` parameter of t
   `change`, `ticker`, `symbol` and `name` variables.
 </Tip>
 
-## Setting a goal
+## Setting a Goal
 
 You can view, add, or remove up to **30** server counters in `/automation counter menu`, and select the pencil button beside any counter to configure its **Name**, **Goal** (such as `5000` or `1.5k`), and **Milestones**.
 
@@ -139,7 +139,7 @@ You can view, add, or remove up to **30** server counters in `/automation counte
     <img src="/images/miscellaneous/counters/menu.png" />
 </Frame>
 
-## Setting up milestones
+## Setting Up Milestones
 
 You can have bleed send a message when a counter reaches its goal, or every time it passes a certain amount, such as every `100` members. Milestones can be set up from the `/automation counter menu` command.
 
@@ -152,7 +152,7 @@ You can have bleed send a message when a counter reaches its goal, or every time
     <img src="/images/miscellaneous/counters/milestone.png" />
 </Frame>
 
-### Customizing the milestone message
+### Customizing the Milestone Message
 
 You can customize the milestone message from the `/automation counter menu` command.
 
@@ -178,7 +178,7 @@ The milestone message can be raw text, [components](/resources/scripting/compone
   The goal variables, `{countdown}` and other coins' variables cannot be used in milestone messages. Use `{counter.goal}` instead.
 </Warning>
 
-## Removing a counter
+## Removing a Counter
 
 You can remove a counter using the `/automation counter remove` command.
 

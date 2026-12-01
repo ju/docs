@@ -6,17 +6,17 @@ icon: "fingerprint"
 
 ## Overview
 
-### Why use an antinuke system?
+### Why Use an Antinuke System?
 
 It's important to have an antinuke system in place to prevent moderators from abusing their permissions. This is a security measure which keeps your server safe from any harmful actions.
 
-### How does the antinuke work?
+### How Does the Antinuke Work?
 
 Antinuke sets a limit on the number of actions a moderator can perform in a certain time frame. If the limit is exceeded, the moderator will be punished and a message will be sent to the owner.
 
 ---
 
-## Configuring the antinuke
+## Configuring the Antinuke
 
 <Tip>
   Discord recently implemented a new **mass ban** feature which can quickly ban
@@ -25,7 +25,7 @@ Antinuke sets a limit on the number of actions a moderator can perform in a cert
   feature.
 </Tip>
 
-### Configuring modules
+### Configuring Modules
 
 Run `/antinuke config` to open the antinuke configuration panel. The panel shows
 which modules are enabled and lets you select a module from the dropdown to
@@ -36,7 +36,7 @@ your **Whitelist** and **Admins**.
   <img src="/images/security/antinuke/config-modal.png" alt="Antinuke configuration panel" />
 </Frame>
 
-Selecting a module from **Change antinuke module...** opens its form, where you
+Selecting a module from **Change antinuke module** opens its form, where you
 can set its status, punishment, threshold and command detection.
 
 <Frame caption="The Mass Kicks module form.">
@@ -44,7 +44,7 @@ can set its status, punishment, threshold and command detection.
 </Frame>
 
 
-#### Managing antinuke admins
+#### Managing Antinuke Admins
 
 Initially, only the **server owner** can configure the antinuke. Use
 `/antinuke admin add` to allow another user to manage it.
@@ -92,7 +92,7 @@ antinuke admin.
   <img src="/images/security/antinuke/admins-view.png" alt="Antinuke configuration with the admins list open" />
 </Frame>
 
-#### Exempting users from the antinuke
+#### Exempting Users from the Antinuke
 
 You can exempt users from the antinuke with `/antinuke whitelist add` and
 `/antinuke whitelist remove`.
@@ -122,9 +122,9 @@ You can exempt users from the antinuke with `/antinuke whitelist add` and
   <img src="/images/security/antinuke/whitelist.png" />
 </Frame>
 
-### Available protections
+### Available Protections
 
-#### Watching permission changes
+#### Watching Permission Changes
 
 Select the pencil button beside **Watched Permissions** in `/antinuke config` to
 watch permission grants or removals. When a watched permission changes on a
@@ -148,7 +148,7 @@ Available permission values are:
 | `manage_expressions` |
 | `manage_nicknames`   |
 
-#### Protection modules
+#### Protection Modules
 
 Each module can be toggled on or off and configured in `/antinuke config`.
 Thresholds define how many actions trigger the module, and punishment defines

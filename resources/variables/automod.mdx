@@ -1,0 +1,47 @@
+---
+title: "AutoMod"
+description: "Variables for the AutoMod Punishment DM and Channel Notice."
+icon: "shield-halved"
+---
+
+These variables can be used in the two messages bleed sends when it punishes a member caught by Discord's AutoMod. You can set them with the **Messages** option on the `/filter automod` command:
+
+- The **Punishment DM**, which is sent to the member who was punished.
+- The **Channel Notice**, which is posted in the channel the member was caught in.
+
+Both messages can be raw text, [components](/resources/scripting/components) or an [embed](/resources/scripting/embeds). If no custom message is set, bleed sends its own.
+
+<Info>
+  `{user.*}` is the member who was punished. Every `{user.*}`, `{guild.*}`, `{date.*}`, `{time.*}` and `{roblox.*}` variable on the [variables](/resources/scripting/variables) page can be used, but `{channel.*}` variables cannot.
+</Info>
+
+<Warning>
+  Variables must be written exactly as shown, without any spaces inside the brackets. Misspelled variables will not cause an error. They will appear as raw text instead.
+</Warning>
+
+## AutoMod
+
+| Variable       | Output                                                                                                                                                               |
+| -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `{rule.name}`  | The name of the AutoMod rule that caught the member                                                                                                                  |
+| `{punishment}` | What bleed did, in words: `warned`, `timed out`, `muted`, `jailed`, `kicked`, `soft-banned` or `banned`, or `caught` when it only deleted the message or did nothing |
+| `{duration}`   | How long the punishment lasts, for a timeout, mute, jail or ban with a length. It is empty otherwise                                                                 |
+
+<Tip>
+  `{user.mention} was {punishment} for breaking **{rule.name}**` will display as **@jon was timed out for breaking Spam Links**.
+</Tip>
+
+## Most Used
+
+| Variable         | Output                |
+| ---------------- | --------------------- |
+| `{user.mention}` | The member's mention  |
+| `{user.name}`    | The member's username |
+| `{guild.name}`   | The server's name     |
+
+## Only in Some Cases
+
+- The Punishment DM never pings anyone.
+- The Channel Notice can only ping the member who was punished. Other members, roles and `@everyone` are not pinged.
+
+Every other shared variable can be found on the [variables](/resources/scripting/variables) page.

@@ -1,0 +1,155 @@
+---
+title: "Counters"
+description: "Variables for the counter milestone message and counter names."
+icon: "timer"
+---
+
+These variables can be used in the Milestone Message, which is set from the `/automation counter menu` command and sent when a counter reaches its goal or passes a milestone. The message can be raw text, [components](/resources/scripting/components) or an [embed](/resources/scripting/embeds). You can learn more about counters on the [counters](/miscellaneous/counters) page.
+
+<Info>
+  There are no `{user.*}` variables in the Milestone Message. Only the variables below can be used. `{channel.*}`, `{date.*}`, `{time.*}` and the other [shared variables](/resources/scripting/variables) cannot be used.
+</Info>
+
+<Warning>
+  Variables must be written exactly as shown, without any spaces inside the brackets. Misspelled variables will not cause an error. They will appear as raw text instead.
+</Warning>
+
+## Milestone Message
+
+### Counter
+
+| Variable                      | Output                                                         |
+| ----------------------------- | -------------------------------------------------------------- |
+| `{counter.name}`              | The counter channel's name                                     |
+| `{counter.channel}`           | The counter channel's mention                                  |
+| `{counter.direction}`         | `up` or `down`                                                 |
+| `{counter.value}`             | The counter's value                                            |
+| `{proper(counter.value)}`     | The counter's value with commas                                |
+| `{counter.milestone}`         | The milestone it crossed, or its goal once the goal is reached |
+| `{proper(counter.milestone)}` | The milestone it crossed with commas                           |
+| `{counter.goal}`              | The counter's goal                                             |
+| `{proper(counter.goal)}`      | The counter's goal with commas                                 |
+
+<Info>
+  On crypto counters, the value, milestone and goal are prices in the counter's currency, such as `$67,123`.
+</Info>
+
+### Server
+
+| Variable                              | Output                                                         |
+| ------------------------------------- | -------------------------------------------------------------- |
+| `{guild.name}`                        | The server's name                                              |
+| `{guild.count}`                       | The server's member count                                      |
+| `{guild.human_count}`                 | The server's human count                                       |
+| `{guild.bot_count}`                   | The server's bot count                                         |
+| `{guild.pending_count}`               | The server's pending member count                              |
+| `{guild.voice_member_count}`          | The server's voice member count                                |
+| `{guild.boost_count}`                 | The server's boost count                                       |
+| `{guild.booster_count}`               | The server's booster count                                     |
+| `{guild.boost_tier}`                  | The server's boost tier, like `Level 2`, or `No Level` if none |
+| `{guild.channels_count}`              | The server's channel count                                     |
+| `{guild.text_channels_count}`         | The server's text channel count                                |
+| `{guild.voice_channels_count}`        | The server's voice channel count                               |
+| `{guild.category_channels_count}`     | The server's category count                                    |
+| `{guild.announcement_channels_count}` | The server's announcement channel count                        |
+| `{guild.stage_channels_count}`        | The server's stage channel count                               |
+| `{guild.role_count}`                  | The server's role count                                        |
+| `{guild.emoji_count}`                 | The server's emoji count                                       |
+
+<Tip>
+  Every number can also be used with `proper()` to add commas, such as `{proper(guild.count)}`. It cannot be used on `{guild.name}` or `{guild.boost_tier}`.
+</Tip>
+
+<Warning>
+  `{guild.id}`, `{guild.icon}` and the other `{guild.*}` variables on the [variables](/resources/scripting/variables) page cannot be used in the Milestone Message.
+</Warning>
+
+### Crypto
+
+<Info>
+  Crypto counters can use their own coin's variables. Replace `bitcoin` with the counter's coin, such as `{ethereum.price}`. Other coins' variables cannot be used.
+</Info>
+
+| Variable                  | Output                                                     |
+| ------------------------- | ---------------------------------------------------------- |
+| `{bitcoin.price}`         | The coin's price in the counter's currency                 |
+| `{proper(bitcoin.price)}` | The same as `{bitcoin.price}`                              |
+| `{bitcoin.change}`        | The coin's 24 hour change (e.g. `▲2.1%`)                   |
+| `{bitcoin.ticker}`        | The coin's ticker (e.g. `BTC`)                             |
+| `{bitcoin.symbol}`        | The coin's symbol (e.g. `₿`), or its ticker if it has none |
+| `{bitcoin.name}`          | The coin's name (e.g. `Bitcoin`)                           |
+
+### Only in Some Cases
+
+<Info>
+  `{counter.goal}` and `{proper(counter.goal)}` only work when the counter has a [goal](/miscellaneous/counters#setting-a-goal). Otherwise, they will appear as raw text.
+</Info>
+
+<Info>
+  Countdown counters do not send milestones. The goal variables, `{countdown}` and the stats variables from the [Counter Name](#counter-name) cannot be used in the Milestone Message. Use `{counter.goal}` instead.
+</Info>
+
+## Counter Name
+
+These variables can be used in a counter's name, which is set with the `name` parameter of the `/automation counter add` command or from the `/automation counter menu` command. The name must contain at least one of these variables.
+
+<Warning>
+  If a variable is misspelled, the name will not be saved and bleed will suggest the correct variable. Channel names can be up to **100** characters long once the variables are filled in.
+</Warning>
+
+<AccordionGroup>
+  <Accordion title="Server">
+    Every variable in the Milestone Message's [Server](#server) table can be used in a counter's name.
+  </Accordion>
+  <Accordion title="Stats">
+    <Info>
+      Today starts at midnight in your server's timezone, which is UTC unless it is set on the `/settings config` command. The numbers are up to **5 minutes** old.
+    </Info>
+
+    | Variable                               | Output                                                                       |
+    | -------------------------------------- | ---------------------------------------------------------------------------- |
+    | `{guild.messages_today_count}`         | The server's messages sent today                                             |
+    | `{guild.messages_week_count}`          | The server's messages sent in the last 7 days                                |
+    | `{guild.messages_month_count}`         | The server's messages sent in the last 30 days                               |
+    | `{guild.voice_hours_today}`            | The server's hours spent in voice today (e.g. `12.5`)                        |
+    | `{guild.stream_hours_today}`           | The server's hours spent streaming in voice today (e.g. `12.5`)              |
+    | `{guild.active_members_today_count}`   | The server's members who sent a message today                                |
+    | `{guild.active_members_today_percent}` | The server's share of members who sent a message today (e.g. `4.2%`)         |
+    | `{guild.messages_today_change}`        | The server's messages today against yesterday by this time (e.g. `▲12.0%`)   |
+    | `{guild.messages_week_change}`         | The server's messages in the last 7 days against the 7 before (e.g. `▼3.4%`) |
+    | `{guild.messages_month_change}`        | The server's messages in the last 30 days against the 30 before              |
+
+    <Info>
+      The change variables will be empty until there is a whole earlier period to compare against.
+    </Info>
+  </Accordion>
+  <Accordion title="Crypto">
+    <Info>
+      Replace `bitcoin` with `litecoin`, `ethereum`, `dogecoin`, `monero`, `zcash`, `polkadot`, `solana`, `xrp` or `tron`. Prices use the counter's `currency` and are updated every **5 minutes**.
+    </Info>
+
+    | Variable           | Output                                                     |
+    | ------------------ | ---------------------------------------------------------- |
+    | `{bitcoin.price}`  | The coin's price in the counter's currency                 |
+    | `{bitcoin.change}` | The coin's 24 hour change (e.g. `▲2.1%`)                   |
+    | `{bitcoin.ticker}` | The coin's ticker (e.g. `BTC`)                             |
+    | `{bitcoin.symbol}` | The coin's symbol (e.g. `₿`), or its ticker if it has none |
+    | `{bitcoin.name}`   | The coin's name (e.g. `Bitcoin`)                           |
+  </Accordion>
+  <Accordion title="Goal & Countdown">
+    <Info>
+      The goal variables require a [goal](/miscellaneous/counters#setting-a-goal) and cannot be used on a countdown counter. `{countdown}` can only be used on a countdown counter.
+    </Info>
+
+    | Variable         | Output                                                       |
+    | ---------------- | ------------------------------------------------------------ |
+    | `{goal}`         | The counter's goal                                           |
+    | `{goal.left}`    | The amount left until the goal (`0` once reached)            |
+    | `{goal.percent}` | The counter's progress (e.g. `84%`)                          |
+    | `{countdown}`    | The time left, like `3d 4h 12m`, or `Now` once it has passed |
+  </Accordion>
+</AccordionGroup>
+
+<Tip>
+  `{proper(...)}` adds commas to number variables, for example `{proper(guild.count)}` will display as `1,234`. It cannot be used on `{guild.name}`, `{guild.boost_tier}`, the change variables, `{guild.active_members_today_percent}`, `{goal.percent}`, `{countdown}` or the crypto `change`, `ticker`, `symbol` and `name` variables.
+</Tip>

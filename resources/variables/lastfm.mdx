@@ -1,0 +1,91 @@
+---
+title: "Last.fm"
+description: "Variables for the custom Last.fm Now Playing layout."
+icon: "lastfm"
+---
+
+These variables can be used in your custom Now Playing layout, which is set with the `/lastfm mode set` command. The layout can be [components](/resources/scripting/components) or an [embed](/resources/scripting/embeds), and it must use the `{track.name}` variable.
+
+<Warning>
+  The `/lastfm mode set` command requires a [subscription](/overview/donator-perks).
+</Warning>
+
+<Info>
+  Only the variables below can be used. `{user}` and `{user.name}` are the **Last.fm** username, and `{author.*}` is the Discord member whose track is shown. `{guild.*}`, `{channel.*}`, `{date.*}`, `{time.*}` and the other [shared variables](/resources/scripting/variables) cannot be used.
+</Info>
+
+<Warning>
+  Variables must be written exactly as shown, without any spaces inside the brackets. Misspelled variables will not cause an error. They will appear as raw text instead.
+</Warning>
+
+## Track
+
+| Variable                | Output                                                                     |
+| ----------------------- | -------------------------------------------------------------------------- |
+| `{track.name}`          | The track's title                                                          |
+| `{lower(track.name)}`   | The track's title in lowercase                                             |
+| `{upper(track.name)}`   | The track's title in uppercase                                             |
+| `{track.url}`           | The track's URL (from Last.fm)                                             |
+| `{track.plays}`         | The member's plays of the track                                            |
+| `{proper(track.plays)}` | The member's plays of the track with commas                                |
+| `{track.spotify_url}`   | The track's URL (from Spotify, possibly empty)                             |
+| `{track.duration}`      | The track's length, like `3:25` (from Spotify, `0:00` if not found)        |
+| `{track.release_date}`  | The track's release date, like `2020-01-01` (from Spotify, possibly `N/A`) |
+
+## Artist
+
+| Variable                 | Output                                            |
+| ------------------------ | ------------------------------------------------- |
+| `{artist.name}`          | The artist's name                                 |
+| `{lower(artist.name)}`   | The artist's name in lowercase                    |
+| `{upper(artist.name)}`   | The artist's name in uppercase                    |
+| `{artist.url}`           | The artist's URL (from Last.fm)                   |
+| `{artist.plays}`         | The member's plays of the artist                  |
+| `{proper(artist.plays)}` | The member's plays of the artist with commas      |
+| `{artist.image}`         | The artist's image (from Spotify, possibly empty) |
+
+## Album
+
+| Variable              | Output                                                         |
+| --------------------- | -------------------------------------------------------------- |
+| `{album.name}`        | The album's title                                              |
+| `{lower(album.name)}` | The album's title in lowercase                                 |
+| `{upper(album.name)}` | The album's title in uppercase                                 |
+| `{album.url}`         | The album's URL (from Last.fm)                                 |
+| `{album.cover}`       | The album's cover, or the server's voted artwork if it has one |
+
+## Last.fm Account
+
+| Variable                   | Output                                                                      |
+| -------------------------- | --------------------------------------------------------------------------- |
+| `{user}`                   | The Last.fm username                                                        |
+| `{user.name}`              | The Last.fm username                                                        |
+| `{user.url}`               | The Last.fm profile URL                                                     |
+| `{user.avatar}`            | The Last.fm profile picture, or the member's Discord one if none            |
+| `{user.plays}`             | The Last.fm account's total scrobbles                                       |
+| `{proper(user.plays)}`     | The Last.fm account's total scrobbles with commas                           |
+| `{user.artist_crown}`      | A 👑 if the member using the command has the artist's crown, otherwise empty |
+| `{user.artist_crown_code}` | The same 👑 written as code, otherwise empty                                 |
+
+## Discord Member
+
+| Variable            | Output                                      |
+| ------------------- | ------------------------------------------- |
+| `{author}`          | The member's username                       |
+| `{author.name}`     | The member's username                       |
+| `{author.nickname}` | The member's display name                   |
+| `{author.avatar}`   | The member's available profile picture      |
+| `{author.tag}`      | The member's discriminator (always `0`)     |
+| `{author.emoji}`    | The member's Last.fm emoji (possibly empty) |
+
+<Info>
+  `{proper(...)}`, `{lower(...)}` and `{upper(...)}` can only be used with the variables listed above, such as `{proper(track.plays)}`.
+</Info>
+
+<Info>
+  `{user.artist_crown}` checks the member who used the command, not the member whose track is shown. It is always empty outside of a server that bleed is in.
+</Info>
+
+<Tip>
+  In an embed, `{timestamp}` will display the track's release date from Spotify, or nothing if it is not found.
+</Tip>
