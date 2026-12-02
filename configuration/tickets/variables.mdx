@@ -57,6 +57,9 @@ You can also use other variables from the [scripting variables](/resources/scrip
     | `{ticket.auto_delete_at.raw}` | The scheduled auto-delete time (unix) |
     | `{ticket.auto_delete_at.short}` | The scheduled auto-delete time (short) |
     | `{ticket.closed_automatically}` | Whether the ticket was closed automatically |
+    | `{ticket.closes_at}` | When a close request closes the ticket |
+    | `{ticket.closes_at.raw}` | When a close request closes the ticket (unix) |
+    | `{ticket.closes_at.short}` | When a close request closes the ticket (short) |
 
     <Tip>
 Timestamps usually come in three forms:
@@ -75,12 +78,13 @@ Timestamps usually come in three forms:
     | `{ticket.reason.closed}` | The ticket's closure reason |
     | `{ticket.reason.reopened}` | The ticket's reopen reason |
     | `{ticket.reason.deleted}` | The ticket's deletion reason |
+    | `{ticket.reason.requested}` | The close request's reason |
   </Tab>
 
   <Tab title="Users">
     These same user fields are available for each of the following:
-    `{ticket.author}`, `{ticket.creator}`, `{ticket.claimer}`, `{ticket.closer}`, `{ticket.reopener}`, `{ticket.deleter}`
-    <Info>`ticket.creator` is an alias of `ticket.author`</Info>
+    `{ticket.author}`, `{ticket.creator}`, `{ticket.claimer}`, `{ticket.closer}`, `{ticket.reopener}`, `{ticket.deleter}`, `{ticket.requester}`
+    <Info>`ticket.creator` is an alias of `ticket.author`. `ticket.requester` is the staff member who sent a [close request](/configuration/tickets/lifecycle#close-requests).</Info>
 
     **Use any of the following suffixes with the above prefixes:**
     <Tip>Member-specific fields like `.joined_at`, `.guild_avatar`, `.role_list`, `.top_role`, `.join_position`, and boost values return `N/A` when no data is available.</Tip>
@@ -241,6 +245,7 @@ Timestamps usually come in three forms:
 * Use `ticket.form.field.<key>.raw` when you need the raw stored value or selected ID.
 * `ticket.creator.*` is an alias of `ticket.author.*`.
 * Use `ticket.reason.closed`, `ticket.reason.reopened`, and the other reason vars for lifecycle messages.
+* `ticket.requester`, `ticket.reason.requested`, and `ticket.closes_at` are only filled in on the Close Request message. Without a reason or a time they show `No Reason` and `Not Scheduled`, which `{if}` treats as empty.
 * Use `ticket.closed_automatically` when you want auto-close specific wording.
 * Use `ticket.option.required_roles.mentions` and `ticket.option.required_roles.mode` in the Required Roles message when you want the denial to explain exactly what the member is missing.
 * If you need a field to appear only sometimes, wrap it in `{if ...}{/if}`.

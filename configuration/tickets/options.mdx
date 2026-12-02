@@ -17,11 +17,13 @@ In the configuration system, options are structured into four main categories: *
 The Behavior category is the deepest one, controlling exactly how the ticket acts and looks. It consists of Button UX, Categories, Naming, and Permissions.
 
 ### Button UX
-Each action has its own editor: `Claim`, `Close`, `Reopen`, and `Delete`. Each allows you to configure:
+Each action has its own editor: `Claim`, `Close`, `Keep Open`, `Reopen`, and `Delete`. Each allows you to configure:
 - The button **label**
 - The button **emoji**
 - The button **color**
-- Whether the action requires a **reason popup**
+- Whether the action requires a **reason popup** (not available for `Keep Open`)
+
+`Keep Open` is shown on [close requests](/configuration/tickets/lifecycle#close-requests), next to a `Close` button that uses the option's own `Close` settings.
 <Info>
   The `Delete` action will always maintain its safety confirmation step even if the reason popup is explicitly disabled, strictly to prevent accidental irreversible destruction.
 </Info>
@@ -113,6 +115,7 @@ Messages dictate the literal output text at different points in the ticket workf
   <Accordion title="Close / Reopen" icon="door-closed">
     * **Close Message**: message sent when the ticket is closed
     * **Close DM <Badge stroke color="gray">Optional</Badge>**: DM version of the close message
+    * **Close Request Message**: message sent when staff ask the ticket creator if the ticket can be closed. See [Close Request Message](/configuration/tickets/messages#close-request-message)
     * **Reopen Message**: message sent when the ticket is reopened
     * **Reopen DM <Badge stroke color="gray">Optional</Badge>**: DM version of the reopen message
   </Accordion>

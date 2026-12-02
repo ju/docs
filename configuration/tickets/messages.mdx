@@ -37,6 +37,38 @@ $v{field: Reason && {ticket.form.field.reason}}
 ### Allowed Mentions
 Most message editors have an **Allowed Mentions** checkbox labeled `Roles`. When it is checked, role mentions in that message will ping. Members mentioned in the message are always pinged.
 
+### Close Request Message
+Each option has its own `Close Request` message inside the `Messages` section of the option settings. It is sent when staff use `/tickets closerequest`. See [Close Requests](/configuration/tickets/lifecycle#close-requests).
+- The `Close` and `Keep Open` buttons are always added.
+- The ticket creator is always pinged. If your message doesn't mention them, the mention is added above it.
+- Mentions that come from the reason or another variable don't ping anyone else.
+
+```txt
+{container}
+{text: ### Can we close this ticket?}
+{text: {ticket.requester.mention} asked to close this ticket.}
+{if {ticket.reason.requested}}{text: **Reason:** {ticket.reason.requested}}{/if}
+{controls}
+{if {ticket.closes_at}}{text: -# Closes {ticket.closes_at} unless you reply}{/if}
+{/container}
+```
+
+### Placing the Ticket Buttons
+In a [components](/resources/scripting/components) message, bleed adds the ticket's own buttons or dropdown at the end. Use `{controls}` to place them somewhere else. It works in the panel, greeting, close, close request, reopen, and auto-close messages.
+
+| Code | What it places |
+| ---- | -------------- |
+| `{controls}` | All of the buttons, or the dropdown |
+| `{controls1}`, `{controls2}` | A single button, by its number |
+| `{controls: 1 && side}` | A single button, beside the text block above it |
+
+| Message | Button 1 | Button 2 |
+| ------- | -------- | -------- |
+| Greeting and Reopen | `Close` | `Claim` (if claiming is enabled) |
+| Close and Auto-Close | `Reopen` | `Delete` |
+| Close Request | `Close` | `Keep Open` |
+| Panel with buttons | The first option | The second option, and so on |
+
 ### Required Roles Message
 Each option has its own `Required Roles` message inside the `messages` section of the option settings. Use this to explain to a member why they are not permitted to open that option.
 - It is always sent <Tooltip headline="Ephemeral Messages" tip="Ephemeral messages are only visible to the user who triggered the command." cta="Learn more" href="https://support-apps.discord.com/hc/en-us/articles/26501839512855-Ephemeral-Messages-FAQ">ephemerally</Tooltip>.

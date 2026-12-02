@@ -95,7 +95,7 @@ flowchart TD
 
     subgraph REOPEN["Reopen"]
         direction TB
-        RO1[Mark open again] --> RO2[Restore creator access]
+        RO1[Mark open again] --> RO2[Restore creator access · previous category]
         RO2 --> RO3[Restore manual allows hidden on close]
         RO3 --> RO4[Record reopener & reason]
         RO4 --> RO5[Send reopen message / DM]
@@ -193,6 +193,7 @@ flowchart TD
   <Accordion title="6. Reopen" icon="lock-open">
     Reopening a ticket:
     * Marks it open again.
+    * Moves it back to the category it was in, if closing moved it, unless that category is gone or full.
     * Restores the creator.
     * Restores manually allowed users and roles that were hidden on close.
     * Records who reopened it and why.
@@ -210,6 +211,28 @@ flowchart TD
     `/tickets delete` deletes the ticket right away without asking you to confirm, and replies with the delete countdown. The `Delete` button inside the ticket still asks for confirmation.
   </Accordion>
 </AccordionGroup>
+
+---
+
+## Close Requests
+
+Use `/tickets closerequest` to ask the ticket creator if their ticket can be closed. bleed pings them in the ticket with a `Close` and a `Keep Open` button.
+
+| What happens | Result |
+| ------------ | ------ |
+| The creator presses `Close` | The ticket closes with the request's reason, even if `Creator Can Close` is disabled |
+| The creator or staff press `Keep Open` | The request ends and the ticket stays open |
+| The creator sends a message in the ticket | The timer stops, but the buttons stay |
+| The time runs out | bleed closes the ticket with the normal close message |
+| Staff send another request | The new request replaces the old one |
+| The ticket is closed another way | The request ends |
+
+* **Time** <Badge stroke color="gray">Optional</Badge>: How long to wait before closing the ticket, between `10m` and `30d`. Without a time, the request waits for an answer.
+* **Reason** <Badge stroke color="gray">Optional</Badge>: Shown on the request and saved as the close reason.
+* Anyone who can close the ticket can send a request, except the ticket creator.
+* Tickets closed because the time ran out count as closed automatically, so they are only auto-deleted if `Auto-Delete On Auto-Close` is enabled on the option.
+
+Each option can have its own [Close Request message](/configuration/tickets/messages#close-request-message), and its own `Keep Open` button under [Button UX](/configuration/tickets/options#button-ux).
 
 ---
 
