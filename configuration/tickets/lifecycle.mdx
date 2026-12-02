@@ -236,6 +236,30 @@ Each option can have its own [Close Request message](/configuration/tickets/mess
 
 ---
 
+## Notes
+
+Use `/tickets notes` to keep private staff notes on a ticket. The card is only visible to you, and has an `Add` and a `Remove` button.
+
+* **Who can view and add notes**: the claimer, administrators, and the ticket's <Badge stroke color="red">Support</Badge>, <Badge stroke color="orange">Trainee</Badge>, and <Badge stroke color="yellow">Staff</Badge> roles, even if someone else claimed the ticket.
+* **Who can remove a note**: the person who wrote it, and administrators. Notes can't be edited.
+* **The ticket creator** can never view the notes on their own ticket, even as an administrator.
+* **Limits**: up to `50` notes per ticket, with up to `1,000` characters each.
+
+**Looking up notes:**
+* `/tickets notes` shows the notes on the ticket you are in.
+* `/tickets notes member:<member>` shows the notes on every ticket that member opened. You only see tickets you are staff on, from the `25` tickets with the newest notes.
+* `/tickets notes id:<case ID>` works after the ticket is closed or deleted.
+* `,tickets notes` posts a `View Notes` button that opens the same private card. Only the person who ran the command can use it.
+
+**Where notes are shown:**
+* Notes are never included in transcripts.
+* A panel's log message can show them with the [notes variables](/configuration/tickets/variables). Anyone who can see that log channel can read them.
+* `/logs` has `Note Added` and `Note Removed` events, which don't include the note's text.
+
+<Info>Notes are kept after a ticket is deleted. If bleed leaves, they are deleted with the server's data 30 days later.</Info>
+
+---
+
 ## Automation
 
 Set up automation at the Option level to keep channels clean:
@@ -307,4 +331,4 @@ Transcripts allow archival of ticket data in a log channel to be viewed later.
 **Available access paths via commands:**
 * `/tickets transcript`
 * `/tickets transcript channel:<channel>`
-* `/tickets transcript case_id:<case_id>`
+* `/tickets transcript id:<case ID>`

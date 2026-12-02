@@ -126,7 +126,7 @@ Because ticket ecosystems have so many users and actions, **permissions are stri
     | `/tickets delete [channel] [reason]` | Delete a ticket and its channel. | `/tickets delete channel:#case-1 reason:Spam` | |
     | `/tickets reopen [channel] [reason]` | Reopen a ticket. | `/tickets reopen channel:#case-1 reason:Actually needs help` | |
     | `/tickets move [channel] [reason]` | Move a ticket to another option, or move a regular text channel to a category picked from a dropdown. | `/tickets move channel:#case-1 reason:escalated to billing` | For non-ticket channels: The user must have `Manage Channels`. |
-    | `/tickets transcript [channel] [case_id]` | Generate or refresh a ticket transcript, or fetch an existing one by case ID. | `/tickets transcript channel:#case-1` | |
+    | `/tickets transcript [channel] [id]` | Generate or refresh a ticket transcript, or fetch an existing one by case ID. | `/tickets transcript channel:#case-1` | |
     | `/tickets allow add (target) [channel]` | Allow a user or role to view and send in a ticket. | `/tickets allow add target:@bryce` | |
     | `/tickets allow list [channel]` | List users and roles explicitly allowed in a ticket. | `/tickets allow list` | |
     | `/tickets deny (target) [channel]` | Remove a user or role from a ticket. | `/tickets deny target:@bryce` | |
@@ -142,6 +142,23 @@ Because ticket ecosystems have so many users and actions, **permissions are stri
     </Info>
   </Accordion>
 
+  <Accordion title="Notes" icon="note-sticky">
+    **These require one of the following:**
+    - The current claimer
+    - Server owner / `administrator` permission
+    - A configured option <Badge stroke color="red">Support</Badge> role
+    - A configured option <Badge stroke color="orange">Trainee</Badge> role
+    - A configured global ticket <Badge stroke color="yellow">Staff</Badge> role
+
+    | Command | Description | Example |
+    | --------| ----------- | ------- |
+    | `/tickets notes [channel]` | View and manage private staff notes on a ticket. | `/tickets notes channel:#case-1` |
+    | `/tickets notes [member]` | View the notes on every ticket a member opened. | `/tickets notes member:@bryce` |
+    | `/tickets notes [id]` | View and manage the notes on a ticket by its case ID, even if its channel is gone. | `/tickets notes id:12` |
+
+    <Info>The ticket creator can never view the notes on their own ticket, even as an administrator. Notes can be used while someone else has the ticket claimed. See [Notes](/configuration/tickets/lifecycle#notes).</Info>
+  </Accordion>
+
   <Accordion title="Reason Editing" icon="pen-to-square">
     Reason editing uses its own access rule. The following can update stored claim, close, reopen, and delete reasons:
     - `administrator` permission
@@ -151,7 +168,7 @@ Because ticket ecosystems have so many users and actions, **permissions are stri
 
     | Command | Description | Example |
     | --------| ----------- | ------- |
-    | `/tickets reason (action) (reason) [channel] [case_id]` | Update a stored ticket action reason (`claim`, `close`, `reopen`, or `delete`). | `/tickets reason action:close reason:user was spamming channel:#case-1` |
+    | `/tickets reason (action) (reason) [channel] [id]` | Update a stored ticket action reason (`claim`, `close`, `reopen`, or `delete`). | `/tickets reason action:close reason:user was spamming channel:#case-1` |
   </Accordion>
 
   <Accordion title="Trainee Options" icon="graduation-cap">

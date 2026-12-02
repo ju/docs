@@ -222,6 +222,16 @@ Timestamps usually come in three forms:
     </AccordionGroup>
   </Tab>
 
+  <Tab title="Notes">
+    | Variable | Output |
+    | -------- | ----------- |
+    | `{ticket.notes}` | The ticket's staff notes, newest first, up to 1,000 characters |
+    | `{ticket.notes.count}` | How many notes the ticket has |
+    | `{ticket.notes.latest}` | The newest note |
+
+    <Warning>These are only filled in on a panel's log message, so the ticket creator never sees a [note](/configuration/tickets/lifecycle#notes) in their ticket or DMs. Anyone who can see your log channel can read them.</Warning>
+  </Tab>
+
   <Tab title="Transcript">
     | Variable | Output |
     | -------- | ----------- |
@@ -246,6 +256,7 @@ Timestamps usually come in three forms:
 * `ticket.creator.*` is an alias of `ticket.author.*`.
 * Use `ticket.reason.closed`, `ticket.reason.reopened`, and the other reason vars for lifecycle messages.
 * `ticket.requester`, `ticket.reason.requested`, and `ticket.closes_at` are only filled in on the Close Request message. Without a reason or a time they show `No Reason` and `Not Scheduled`, which `{if}` treats as empty.
+* `ticket.notes`, `ticket.notes.count`, and `ticket.notes.latest` are only filled in on a panel's log message. Everywhere else, or without any notes, they show `No Notes` and `0`, which `{if}` treats as empty.
 * Use `ticket.closed_automatically` when you want auto-close specific wording.
 * Use `ticket.option.required_roles.mentions` and `ticket.option.required_roles.mode` in the Required Roles message when you want the denial to explain exactly what the member is missing.
 * If you need a field to appear only sometimes, wrap it in `{if ...}{/if}`.
