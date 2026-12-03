@@ -8,11 +8,8 @@ icon: microphone
 
 The first step to using **VoiceMaster** is to use the `/voicemaster setup` command.
 
-<Tip>The created channels can be moved and renamed to your liking.</Tip>
-
 <Info>
-  Use `/voicemaster menu` to view and edit your server's VoiceMaster settings,
-  including resending the interface panel if it is deleted.
+  Use `/voicemaster menu` to view and edit your server's VoiceMaster settings. You must have the `Manage Server` permission to use this command.
 </Info>
 
 <Frame>
@@ -21,7 +18,7 @@ The first step to using **VoiceMaster** is to use the `/voicemaster setup` comma
 
 ### What Is the Interface Channel?
 
-The `#interface` channel will contain an embed with buttons that allow members to customize their temporary voice channel. This channel should be locked to keep the embed message at the top of the channel.
+The `#interface` channel will contain a panel with buttons that allow members to customize their temporary voice channel. This channel should be locked to keep the panel at the top of the channel. You can also [write your own panel](#customizing-the-interface).
 
 <Frame>
   <img src="/images/configuration/voicemaster/interface.png" />
@@ -37,7 +34,21 @@ The **Join to Create** channel is where members will join to create their tempor
 
 ## Customizing New Voice Channels
 
-Use `/voicemaster menu` to customize how temporary voice channels are created, including the **Join to Create** and **Interface** channels, public and private categories, join and lock roles, default name, voice region, bitrate, **Random Room**, and whether an interface panel is posted in new channels. You can also use **Resend Interface** if the panel is deleted.
+Use `/voicemaster menu` to customize how temporary voice channels are created. Select the pencil button beside a setting to change it.
+
+| Setting               | What it does                                                                     |
+| --------------------- | -------------------------------------------------------------------------------- |
+| **Public Category**   | The category public voice channels are moved to                                  |
+| **Private Category**  | The category locked voice channels are moved to                                  |
+| **Join Role**         | The role members get while they are in a temporary voice channel                 |
+| **Lock Role**         | The role that locking and ghosting a voice channel changes                       |
+| **Name**              | The default name for new voice channels                                          |
+| **Region**            | The default voice region for new voice channels                                  |
+| **Bitrate**           | The default bitrate for new voice channels                                       |
+| **Random Room**       | A voice channel that moves members who join it to a random public voice channel  |
+| **Interface Panel**   | Whether the interface panel is posted in every new voice channel                 |
+| **Interface Message** | Your own interface panel. See [Customizing the Interface](#customizing-the-interface) |
+| **Interface Channel** | The `#interface` channel. Select **Resend** to post the panel again if it is deleted |
 
 <CodeGroup>
 ```javascript Syntax
@@ -71,7 +82,7 @@ Use `/voicemaster menu` to customize how temporary voice channels are created, i
         <br />`brazil`, `hongkong`, `india`, `japan`, `rotterdam`, `russia`, `singapore`, `south-korea`, `southafrica`, `sydney`, `us-central`, `us-east`, `us-south`, `us-west`
         </Info>
     </Accordion>
-    <Accordion title="Setting the default role">
+    <Accordion title="Setting the lock role">
         Locking and ghosting a voice channel changes this role's permissions. Set it if your server uses a member role instead of `@everyone`.
     </Accordion>
     <Accordion title="Posting an interface in new channels">
@@ -79,6 +90,32 @@ Use `/voicemaster menu` to customize how temporary voice channels are created, i
     </Accordion>
 
 </AccordionGroup>
+
+## Customizing the Interface
+
+You can write your own interface panel with the pencil button beside **Interface Message** on the `/voicemaster menu` command. The message can be raw text, [components](/resources/scripting/components) or an [embed](/resources/scripting/embeds). Leave it empty to go back to bleed's own panel.
+
+Saving changes the panel already posted in your `#interface` channel, and the same panel is posted in every new voice channel while **Interface Panel** is on. To see it first, select **Interface** in the **Preview a message** menu on the same command.
+
+In a components message, you can place each button by name, such as `{button.lock}`, or beside a block of text with `{button.lock && side}`. Every button you do not place goes where `{controls}` is.
+
+<CodeGroup>
+```javascript Example
+{container}
+{content: ### Voice Controls}
+{content: {button.lock.emoji} **Lock** your channel}
+{button.lock && side}
+{content: {button.unlock.emoji} **Unlock** it again}
+{button.unlock && side}
+{separator}
+{controls}
+{/container}
+```
+</CodeGroup>
+
+<Tip>
+  Every button name and variable can be found on the [VoiceMaster variables](/resources/variables/voicemaster) page.
+</Tip>
 
 ## Granting a Role to Members
 

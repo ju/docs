@@ -142,6 +142,7 @@
               "resources/variables/sticky",
               "resources/variables/tags",
               "resources/variables/timers",
+              "resources/variables/voicemaster",
               "resources/variables/welcome",
               {
                 "group": "Social Feeds",

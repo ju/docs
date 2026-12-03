@@ -167,7 +167,7 @@ Hide filtered content (`invites`, `links`, `images`, `word`, `files`, or
 `music`) from snipe inside `/filter config`. Requires **Manage Channels**.
 
 Server administrators can also turn snipe on or off for the server with
-`/settings snipe`. Requires **Administrator**.
+`/settings snipe`. Requires **Administrator**. This command cannot be used with [fake permissions](/security/fake-permissions).
 
 <CodeGroup>
 ```javascript Syntax
@@ -185,7 +185,7 @@ Switch to **Points & Escalation** in `/filter config` to set how many points eac
 
 | Setting                                         | Description                                                                                                                                                       |
 | ----------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Escalation**                                  | Select the pencil button to add escalation steps (`points action [duration] [\| reason]`) and set the maximum **Points Limit** (`5` to `100`; starts at `0` until configured, so points are only counted). |
+| **Escalation**                                  | Select the pencil button to add escalation steps (`points action [duration] [\| reason]`) and set the maximum **Points Limit** (`5` to `100`, `25` by default). Without escalation steps, points are only counted. |
 | **Points**                                      | Select the pencil button to choose whether points come from filters only or also mod actions, and set point values per trigger.                                  |
 | **Expire, Deleted Messages & Next Punishment** | Choose when points expire (`1h` to `365d`, or never), whether deleted messages add points, and whether members are told their next punishment.                   |
 
@@ -193,7 +193,7 @@ For a server that has not set anything up, **Points & Escalation** starts with t
 
 | Setting | Default |
 | --- | --- |
-| Escalation | No steps configured (`0` points limit until set) |
+| Escalation | No steps configured, so points are only counted. The Points Limit is `25` |
 | Points Source / Filter Hits | Filters only (`massmention` and `Scam Images` default to `1` a hit, others `None`) |
 | Expire | Never |
 | Deleted Messages | Add nothing |

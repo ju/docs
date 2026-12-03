@@ -1,0 +1,115 @@
+---
+title: "VoiceMaster"
+description: "Variables for the VoiceMaster interface message."
+icon: "microphone"
+---
+
+These variables can be used in the VoiceMaster interface message, which is set with the pencil button beside **Interface Message** on the `/voicemaster menu` command. The message can be raw text, [components](/resources/scripting/components) or an [embed](/resources/scripting/embeds). Leave it empty to go back to bleed's own panel. You can learn more about VoiceMaster on the [VoiceMaster](/configuration/voicemaster) page.
+
+<Info>
+  The interface is not about any member, so there are no `{user.*}` variables. Only the variables below can be used. `{channel.*}`, `{date.*}`, `{time.*}` and the other [shared variables](/resources/scripting/variables) cannot be used.
+</Info>
+
+<Warning>
+  Variables must be written exactly as shown. A misspelled variable, such as `{button.lock.emojii}`, will appear as raw text. A misspelled button name, such as `{button.lok}`, will not be saved.
+</Warning>
+
+## Placing the Buttons
+
+In a components message, you can place each of the ten buttons by name. These are spots in the script, not variables.
+
+| Write                        | What it does                                                                     |
+| ---------------------------- | -------------------------------------------------------------------------------- |
+| `{button.lock}`              | Places the Lock button here. Buttons written together share a row, five to a row |
+| `{button.lock && side}`      | Places the Lock button beside the text before it                                 |
+| `{button.lock && side && 2}` | Places the Lock button beside text block 2 of that container                     |
+| `{controls}`                 | Places every button that is not placed by name, in rows of five                  |
+
+## Buttons
+
+Each name works as `{button.<name>}`, `{button.<name> && side}` and `{button.<name>.emoji}`.
+
+| Name         | What the button does                                    |
+| ------------ | ------------------------------------------------------- |
+| `lock`       | Locks the voice channel                                 |
+| `unlock`     | Unlocks the voice channel                               |
+| `ghost`      | Hides the voice channel from the channel list           |
+| `reveal`     | Shows the voice channel in the channel list again       |
+| `claim`      | Claims a voice channel when its owner is not in it      |
+| `disconnect` | Opens a menu to disconnect members from your channel    |
+| `music`      | Turns music mode on or off                              |
+| `info`       | Shows the voice channel's information                   |
+| `increase`   | Raises the member limit by one                          |
+| `decrease`   | Lowers the member limit by one                          |
+
+<Card title="Subscription Required" icon="medal" iconType="duotone" horizontal>
+  The `ghost` and `reveal` buttons need a [Tier 2 Subscription](/overview/donator-perks), the same as the `/voicemaster ghost` and `/voicemaster unghost` commands.
+</Card>
+
+## Text
+
+| Variable                | Output                                                           |
+| ----------------------- | ---------------------------------------------------------------- |
+| `{button.<name>.emoji}` | The button's icon, to use in your text (e.g. `{button.lock.emoji}`) |
+| `{guild.name}`          | The server's name                                                |
+| `{guild.id}`            | The server's ID                                                  |
+| `{guild.count}`         | The server's member count                                        |
+| `{guild.icon}`          | The server's icon URL (empty if it has none)                     |
+
+## How the Buttons Are Placed
+
+- A message that places any button shows only the buttons it places, plus the rest where `{controls}` is. This lets you leave a button off. The command behind it still works.
+- A message that places no buttons gets all ten at the end.
+- Under an embed or raw text, the ten buttons are added below it in two rows of five. Placing buttons by name only works in a components message, but `{button.<name>.emoji}` works in all three.
+- Anything between two buttons, such as text or a separator, starts a new row. A sixth button written together with five others starts the next row.
+- Each button can only be placed once.
+- The buttons keep bleed's look: gray, with only an icon. A script can move them, but not change their label, emoji or color.
+
+<Tip>
+  The spaces in `{button.lock && side}` are optional. `{button.lock&&side}` works too.
+</Tip>
+
+## Examples
+
+<CodeGroup>
+```javascript Buttons in Groups
+{container}
+{content: ### Voice Controls
+-# Join **Join to Create**, then manage your channel here.}
+{separator}
+{content: **Privacy**
+Lock your channel, or hide it from the channel list.}
+{button.lock}{button.unlock}{button.ghost}{button.reveal}
+{separator}
+{content: **Your Channel**
+Claim a channel its owner left, remove someone, or turn on music mode.}
+{button.claim}{button.disconnect}{button.music}{button.info}
+{separator}
+{content: **Member Limit**}
+{button.increase}{button.decrease}
+{/container}
+```
+
+```javascript Buttons Beside Text
+{container}
+{content: ### Voice Controls}
+{content: {button.lock.emoji} **Lock** your channel}
+{button.lock && side}
+{content: {button.unlock.emoji} **Unlock** it again}
+{button.unlock && side}
+{separator}
+{controls}
+{/container}
+```
+</CodeGroup>
+
+## What Will Not Be Saved
+
+| Message                                                    | Why                                                   |
+| ---------------------------------------------------------- | ----------------------------------------------------- |
+| A member variable, such as `{user.name}` or `{member.name}` | The interface is not about any member                 |
+| A button name that does not exist, such as `{button.kick}` | Only the ten names above can be placed                |
+| The same button placed twice                               | Each button can only be placed once                   |
+| A message with no room left for the buttons                | Discord allows up to 40 parts in a components message |
+| A blocked word                                             | Saved messages cannot contain blocked words           |
+| A `{pingable: ...}` or a button with `reply:`              | The interface never pings anyone, and its buttons cannot send replies. Link buttons work |
