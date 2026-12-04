@@ -52,16 +52,16 @@ Option permissions are broken into three distinct groups:
     * **Auto-Delete On Auto-Close**: Lets the option's `Auto-Delete Timer` also run on tickets that were closed automatically for inactivity. When this is off, only tickets closed by a person get auto-deleted.
     * **Close On Leave**: Automatically closes tickets if the ticket creator leaves the server. This uses the normal close flow and the documented reason will be `"Ticket creator left the server."`.
     * <Badge stroke color="green">Enabled by default</Badge> **Creator Can Close**: Controls whether the ticket creator can close tickets.
-    * <Badge stroke color="red">Disabled by default</Badge> **Keep Creator Visible**: Lets the ticket creator keep seeing their ticket after it is closed. They can read it but can't send messages.
+    * <Badge stroke color="red">Disabled by default</Badge> **Keep Creator Visible**: Lets the ticket creator keep seeing their ticket after it is closed. They can read it but cannot send messages.
     * <Badge stroke color="red">Disabled by default</Badge> **Keep Greeting**: Keeps the greeting message when the ticket is closed. The close message is posted underneath it instead of replacing it, so transcripts still have the greeting. See [Keep Greeting](/configuration/tickets/lifecycle#keep-greeting).
   </Tab>
   <Tab title="Support">
     Controls support visibility and permissions.
     * **Support Roles**: Staff roles that should see/manage tickets from this option exclusively. If not set, global staff roles will be used.
     * **Ticket Permissions**: Extra permissions given to visible support roles in tickets from this option. See [Ticket Permissions](#ticket-permissions).
-    *  <Badge stroke color="red">Disabled by default</Badge> **Keep Staff Visible On Claim**: Lets option support roles keep seeing tickets even after they are claimed by another staff member.
-    *  <Badge stroke color="red">Disabled by default</Badge> **Staff Can Speak On Claim**: Lets support roles continue replying even when a ticket is claimed. `Keep Staff Visible On Claim` must be enabled for this to work.
-    *  <Badge stroke color="red">Disabled by default</Badge> **Allow Claim Takeovers**: Lets support roles claim a ticket that a <Badge stroke color="orange">Trainee</Badge> already claimed, taking it over from them. Falls back to global staff roles if the option has no support roles.
+    * <Badge stroke color="red">Disabled by default</Badge> **Keep Staff Visible On Claim**: Lets option support roles keep seeing tickets even after they are claimed by another staff member.
+    * <Badge stroke color="red">Disabled by default</Badge> **Staff Can Speak On Claim**: Lets support roles continue replying even when a ticket is claimed. `Keep Staff Visible On Claim` must be enabled for this to work.
+    * <Badge stroke color="red">Disabled by default</Badge> **Allow Claim Takeovers**: Lets support roles claim a ticket that a <Badge stroke color="orange">Trainee</Badge> already claimed, taking it over from them. Falls back to global staff roles if the option has no support roles.
   </Tab>
   <Tab title="Trainees">
     Controls trainee visibility and permissions.

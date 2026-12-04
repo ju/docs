@@ -182,7 +182,7 @@ flowchart TD
   <Accordion title="5. Close" icon="lock">
     Closing a ticket:
     * Marks it closed.
-    * Hides the creator from the channel, unless `Keep Creator Visible` is enabled on the option. Then the creator can still read the ticket but can't send messages.
+    * Hides the creator from the channel, unless `Keep Creator Visible` is enabled on the option. Then the creator can still read the ticket but cannot send messages.
     * Also denies manually allowed users and roles while the ticket is closed.
     * If the option has a close category, the ticket is moved there on close.
     * If the option has a close rename template, the ticket is renamed on close.
@@ -241,7 +241,7 @@ Each option can have its own [Close Request message](/configuration/tickets/mess
 Use `/tickets notes` to keep private staff notes on a ticket. The card is only visible to you, and has an `Add` and a `Remove` button.
 
 * **Who can view and add notes**: the claimer, administrators, and the ticket's <Badge stroke color="red">Support</Badge>, <Badge stroke color="orange">Trainee</Badge>, and <Badge stroke color="yellow">Staff</Badge> roles, even if someone else claimed the ticket.
-* **Who can remove a note**: the person who wrote it, and administrators. Notes can't be edited.
+* **Who can remove a note**: the person who wrote it, and administrators. Notes cannot be edited.
 * **The ticket creator** can never view the notes on their own ticket, even as an administrator.
 * **Limits**: up to `50` notes per ticket, with up to `1,000` characters each.
 
@@ -254,7 +254,7 @@ Use `/tickets notes` to keep private staff notes on a ticket. The card is only v
 **Where notes are shown:**
 * Notes are never included in transcripts.
 * A panel's log message can show them with the [notes variables](/configuration/tickets/variables). Anyone who can see that log channel can read them.
-* `/logs` has `Note Added` and `Note Removed` events, which don't include the note's text.
+* `/logs` has `Note Added` and `Note Removed` events, which do not include the note's text.
 
 <Info>Notes are kept after a ticket is deleted. If bleed leaves, they are deleted with the server's data 30 days later.</Info>
 
@@ -317,7 +317,7 @@ Set up automation at the Option level to keep channels clean:
 
 Transcripts allow archival of ticket data in a log channel to be viewed later.
 
-<Info>Transcripts don't expire. They are kept for as long as bleed is in your server. If bleed leaves, the server's data and transcripts are deleted 30 days later.</Info>
+<Info>Transcripts do not expire. They are kept for as long as bleed is in your server. If bleed leaves, the server's data and transcripts are deleted 30 days later.</Info>
 
 **The transcript system can:**
 * Generate a transcript on demand.
