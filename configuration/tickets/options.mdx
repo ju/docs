@@ -14,7 +14,7 @@ In the configuration system, options are structured into four main categories: *
 
 ## Behavior
 
-The Behavior category is the deepest one, controlling exactly how the ticket acts and looks. It consists of Button UX, Categories, Naming, and Permissions.
+The Behavior category is the deepest one, controlling exactly how the ticket acts and looks. It consists of Button UX, Categories, Naming, Permissions, and [Thread Mode](#thread-mode).
 
 ### Button UX
 Each action has its own editor: `Claim`, `Close`, `Keep Open`, `Reopen`, and `Delete`. Each allows you to configure:
@@ -38,6 +38,34 @@ Each action has its own editor: `Claim`, `Close`, `Keep Open`, `Reopen`, and `De
 - **Claim Rename Template:** Optional rename template applied when the ticket is claimed.
 - **Close Rename Template:** Optional rename template applied when the ticket is closed.
 
+### Thread Mode
+Thread Mode opens the option's tickets as **private threads** in a text channel of its own, instead of as channels. Turn it on in `Behavior` > `Thread Mode` and select the **Thread Channel** the threads open in. Turning it off keeps the channel for next time.
+
+A ticket keeps the mode it was opened with, so changing it only affects tickets opened afterwards.
+
+<Info>
+  Support see every ticket in the thread channel through `Manage Threads`. Any role with `Manage Threads` in that channel can see every ticket there too, so only give it to support.
+</Info>
+
+**Permissions in the thread channel:**
+
+| Who | Needs |
+| --- | ----- |
+| bleed | `View Channel`, `Create Private Threads`, `Send Messages in Threads`, `Manage Threads` |
+| Members (the option's required roles, or `@everyone`) | `View Channel`, `Send Messages in Threads` |
+| Support roles (or the global staff roles if the option has none) | `View Channel`, `Manage Threads` |
+
+When you save the option's `Thread Mode`, `Support` or `Member` settings, bleed lists anything missing in the thread channel. Press **Fix Permissions**, then **Approve**, and bleed adds what's missing for each role. It only adds permissions and never removes any. You and bleed both need `Manage Roles` in the channel, and bleed can only add permissions it has itself. Anything it can't add stays listed, so you can add it by hand.
+
+**What's different in a thread ticket:**
+- The creator, trainee roles and support roles are added to the thread when it opens. At most 100 support members are added; the rest can still see it through `Manage Threads`.
+- Categories aren't used, so `Behavior` > `Categories` is hidden.
+- The `Ticket Permissions` lists, `Keep Staff Visible On Claim`, `Staff Can Speak On Claim` and `Keep Trainees Visible On Claim` are hidden: a thread takes its channel's permissions.
+- `Trainees Can Speak` is hidden, since trainees can always speak in a thread ticket.
+- Hidden settings keep their values for when Thread Mode is turned off.
+
+See [Thread Tickets](/configuration/tickets/lifecycle#thread-tickets) for how claiming, closing and the other actions work on them.
+
 ### Permissions
 Option permissions are broken into three distinct groups:
 
@@ -57,7 +85,7 @@ Option permissions are broken into three distinct groups:
   </Tab>
   <Tab title="Support">
     Controls support visibility and permissions.
-    * **Support Roles**: Staff roles that should see/manage tickets from this option exclusively. If not set, global staff roles will be used.
+    * **Support Roles**: Staff roles that should see/manage tickets from this option exclusively. If not set, global staff roles will be used. In [Thread Mode](#thread-mode), support roles are added to each ticket, and anyone with `Manage Threads` in the thread channel can see them.
     * **Ticket Permissions**: Extra permissions given to visible support roles in tickets from this option. See [Ticket Permissions](#ticket-permissions).
     * <Badge stroke color="red">Disabled by default</Badge> **Keep Staff Visible On Claim**: Lets option support roles keep seeing tickets even after they are claimed by another staff member.
     * <Badge stroke color="red">Disabled by default</Badge> **Staff Can Speak On Claim**: Lets support roles continue replying even when a ticket is claimed. `Keep Staff Visible On Claim` must be enabled for this to work.
