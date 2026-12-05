@@ -239,11 +239,11 @@ Timestamps usually come in three forms:
     | `{ticket.transcript.created_at}` | The transcript's creation date |
     | `{ticket.transcript.created_at.raw}` | The transcript's creation date (unix) |
     | `{ticket.transcript.created_at.short}` | The transcript's creation date (short) |
-    | `{ticket.transcript.expires_at}` | Always `Indefinite` |
-    | `{ticket.transcript.expires_at.raw}` | Always `Indefinite` |
-    | `{ticket.transcript.expires_at.short}` | Always `Indefinite` |
+    | `{ticket.transcript.expires_at}` | The transcript's expiry date |
+    | `{ticket.transcript.expires_at.raw}` | The transcript's expiry date (unix) |
+    | `{ticket.transcript.expires_at.short}` | The transcript's expiry date (short) |
 
-    <Info>Transcripts do not expire. They are kept for as long as bleed is in your server, so the `expires_at` variables always say `Indefinite`. They still work in saved messages, but you can remove them.</Info>
+    <Info>Transcripts are deleted 1 year after they're made.</Info>
   </Tab>
 </Tabs>
 
