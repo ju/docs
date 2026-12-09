@@ -283,6 +283,16 @@ Set up automation at the Option level to keep channels clean:
     * If they reply again, the timer resets.
   </Accordion>
 
+  <Accordion title="Staff Reply Alert" icon="bell">
+    If the option has a Staff Reply `Alert Time`:
+    * Opening the ticket starts the wait, and so does the creator writing after staff last answered.
+    * A reply from staff ends the wait. Staff are the claimer, <Badge stroke color="red">Support</Badge>, <Badge stroke color="yellow">Staff</Badge> and <Badge stroke color="orange">Trainee</Badge> roles, and administrators.
+    * Once the wait passes the Alert Time, the alert is posted in the ticket, once per wait.
+    * It pings the claimer if the ticket is claimed, otherwise the option's support roles. With neither, it is posted without a ping.
+    * With `Do Once` on, the ticket gets one alert until it is reopened.
+    * Closing, reopening or deleting the ticket ends the wait.
+  </Accordion>
+
   <Accordion title="Auto-Close" icon="clock">
     If configured on the option:
     * The system tracks the same creator activity window.

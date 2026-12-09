@@ -53,6 +53,23 @@ Each option has its own `Close Request` message inside the `Messages` section of
 {/container}
 ```
 
+### Staff Reply Message
+Each option has its own `Staff Reply` message inside the `Messages` section of the option settings. It is posted in the ticket when the creator has waited longer than the option's `Alert Time` for a staff reply. See [Staff Reply Alert](/configuration/tickets/lifecycle#automation).
+- `{ticket.staff_alert.mentions}` is who the alert is for: the claimer, or else the option's support roles.
+- The default message always pings them. A custom message pings roles only when **Allowed Mentions** is checked.
+- `{ticket.awaiting_staff_since}` is when the creator started waiting.
+
+```txt
+{text: {ticket.staff_alert.mentions}}
+{container}
+{text: ### Awaiting Staff Response}
+{text: {ticket.author.full} has been waiting on a reply since {ticket.awaiting_staff_since}.}
+{separator}
+{text: **Case:** #{ticket.case}}
+{text: **Ticket Type:** {ticket.opened_label}}
+{/container}
+```
+
 ### Placing the Ticket Buttons
 In a [components](/resources/scripting/components) message, bleed adds the ticket's own buttons or dropdown at the end. Use `{controls}` to place them somewhere else. It works in the panel, greeting, close, close request, reopen, and auto-close messages.
 

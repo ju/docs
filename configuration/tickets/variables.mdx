@@ -51,6 +51,9 @@ You can also use other variables from the [scripting variables](/resources/scrip
     | `{ticket.last_author_message_at.raw}` | The ticket's last author message time (unix) |
     | `{ticket.last_inactivity_notice_at}` | The ticket's last inactivity notice time |
     | `{ticket.last_inactivity_notice_at.raw}` | The ticket's last inactivity notice time (unix) |
+    | `{ticket.awaiting_staff_since}` | When the ticket started waiting on staff, or `Not Waiting` |
+    | `{ticket.awaiting_staff_since.raw}` | When the ticket started waiting on staff (unix), or `0` |
+    | `{ticket.staff_alert.mentions}` | Who a staff reply alert is for: the claimer, or else the support roles. Only in the Staff Reply message |
     | `{ticket.auto_delete_after_close}` | The auto-delete delay (seconds) |
     | `{ticket.auto_delete_after_close.human}` | The auto-delete delay (formatted) |
     | `{ticket.auto_delete_at}` | The scheduled auto-delete time |
@@ -163,6 +166,8 @@ Timestamps usually come in three forms:
     | `{ticket.option.auto_delete_after_close.human}` | The auto-delete delay (formatted) |
     | `{ticket.option.inactivity_time}` | The inactivity delay (seconds) |
     | `{ticket.option.inactivity_time.human}` | The inactivity delay (formatted) |
+    | `{ticket.option.staff_reply_time}` | The staff reply alert time (seconds) |
+    | `{ticket.option.staff_reply_time.human}` | The staff reply alert time (formatted) |
     | `{ticket.option.category.id}` | The option's category ID |
     | `{ticket.option.category.name}` | The option's category name |
     | `{ticket.option.category.mention}`| The option's category ping |

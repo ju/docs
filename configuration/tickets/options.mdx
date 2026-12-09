@@ -154,6 +154,11 @@ Messages dictate the literal output text at different points in the ticket workf
     * **Auto-Delete Timer**: optional per-option timer that deletes closed ticket channels automatically. Set it to `0s` if you want the ticket to delete immediately after it is closed. Reopening or manually deleting the ticket clears that pending auto-delete. Tickets that were auto-closed are only auto-deleted if `Auto-Delete On Auto-Close` is enabled under `Permissions > Member`
     * **Inactivity Message**: reminder sent when the creator has gone quiet for too long
     * **Inactivity Timer**: how long to wait before sending the inactivity reminder
+    * **Staff Reply**: alerts staff when the ticket creator has waited too long for a reply. See [Staff Reply Alert](/configuration/tickets/lifecycle#automation)
+      * **Alert Time**: how long the creator can wait on staff before the alert is posted (set it between `2m` and `30d`, or `0s` to turn it off)
+      * **Alert Message**: the alert. Leave it blank to use the default. See [Staff Reply Message](/configuration/tickets/messages#staff-reply-message)
+      * **Allowed Mentions**: whether a custom alert pings roles. It is on by default, and the default alert always pings
+      * **Do Once**: send one alert per ticket, instead of one each time the creator is left waiting
   </Accordion>
   <Accordion title="Required Roles" icon="shield">
     * **Required Roles Message**: <Tooltip headline="Ephemeral Messages" tip="Ephemeral messages are only visible to the user who triggered the command." cta="Learn more" href="https://support-apps.discord.com/hc/en-us/articles/26501839512855-Ephemeral-Messages-FAQ">Ephemeral</Tooltip> denial message shown when a member fails this option's required-role check (edited from the option's `Messages` section)
