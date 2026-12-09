@@ -225,6 +225,16 @@ Timestamps usually come in three forms:
         * `{ticket.form.field.<key>.mention}`
       </Accordion>
     </AccordionGroup>
+
+    <Info>When more than one member, role, or channel is picked, `{ticket.form.field.<key>}`, `.raw`, `.id`, `.name`, `.mention`, and a user's `.display_name` list every pick, separated by commas, like `@Mod, @Admin`. A user's other details, like `.display_avatar`, are only filled in for one pick, or by number below.</Info>
+
+    **Each Pick by Number:**
+    For **Role Select**, **User Select**, and **Channel Select** fields, add the pick's number, from `1`, before the suffix. This works with one pick too, where `{ticket.form.field.<key>.name}` stays the same.
+    * `{ticket.form.field.<key>.1}`: the first pick, as the field shows it
+    * `{ticket.form.field.<key>.1.name}`, `{ticket.form.field.<key>.2.mention}`: the same suffixes as above, for that pick, including a user's details like `.2.display_avatar`
+    * `{ticket.form.field.<key>.count}`: how many were picked
+
+    <Tip>A number that wasn't picked is empty, so `{if {ticket.form.field.<key>.2}}` only shows its block when there is a second pick.</Tip>
   </Tab>
 
   <Tab title="Notes">

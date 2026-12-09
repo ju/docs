@@ -28,6 +28,7 @@ Due to Discord's modal constraints, the following limits apply:
 - Up to `25` forms per server.
 - Up to `5` fields per form.
 - Up to `25` static options per `select` field.
+- Up to `25` picks per Role, User, or Channel Select field.
 
 ---
 
@@ -106,20 +107,30 @@ All form fields share a few baseline attributes:
     Includes:
     - description
     - placeholder
-    - single-select
+    - min values
+    - max values, up to `25`
   </Accordion>
   
   <Accordion title="User Select" icon="user">
     Includes:
     - description
     - placeholder
-    - single-select
+    - min values
+    - max values, up to `25`
   </Accordion>
 
   <Accordion title="Channel Select" icon="hashtag">
     Includes:
     - description
     - placeholder
-    - single-select
+    - min values
+    - max values, up to `25`
+  </Accordion>
+
+  <Accordion title="Text Display" icon="text">
+    Shows text in the form, like instructions, and asks nothing. It has no answer or variables, and still counts toward the `5` fields.
+
+    Includes:
+    - text, up to `4000` characters. Until it is set, the field's label is shown
   </Accordion>
 </AccordionGroup>
