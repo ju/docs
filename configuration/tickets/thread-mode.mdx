@@ -1,0 +1,50 @@
+---
+title: Thread Mode
+description: Open an option's tickets as private threads instead of channels.
+icon: comments
+---
+
+## Turning It On
+Thread Mode opens the option's tickets as **private threads** in a text channel of its own, instead of as channels. Turn it on in `Behavior` > `Thread Mode` and select the **Thread Channel** the threads open in. Turning it off keeps the channel for next time.
+
+A ticket keeps the mode it was opened with, so changing it only affects tickets opened afterwards.
+
+<Info>
+  Support see every ticket in the thread channel through `Manage Threads`. Any role with `Manage Threads` in that channel can see every ticket there too, so only give it to support.
+</Info>
+
+---
+
+## Permissions
+The thread channel needs these permissions:
+
+| Who | Needs |
+| --- | ----- |
+| bleed | `View Channel`, `Create Private Threads`, `Send Messages in Threads`, `Manage Threads` |
+| Members (the option's required roles, or `@everyone`) | `View Channel`, `Send Messages in Threads` |
+| Support roles (or the global staff roles if the option has none) | `View Channel`, `Manage Threads` |
+
+When you save the option's `Thread Mode`, `Support` or `Member` settings, bleed lists anything missing in the thread channel. Press **Fix Permissions**, then **Approve**, and bleed adds what's missing for each role. It only adds permissions and never removes any. You and bleed both need `Manage Roles` in the channel, and bleed can only add permissions it has itself. Anything it can't add stays listed, so you can add it by hand.
+
+---
+
+## Option Settings
+In Thread Mode, some option settings change:
+- The creator, trainee roles and support roles are added to the thread when it opens. At most 100 support members are added; the rest can still see it through `Manage Threads`.
+- Categories aren't used, so `Behavior` > `Categories` is hidden.
+- The `Ticket Permissions` lists, `Keep Staff Visible On Claim`, `Staff Can Speak On Claim` and `Keep Trainees Visible On Claim` are hidden: a thread takes its channel's permissions.
+- `Trainees Can Speak` is hidden, since trainees can always speak in a thread ticket.
+- Hidden settings keep their values for when Thread Mode is turned off.
+
+---
+
+## Thread Tickets
+Thread tickets follow the same lifecycle, with these differences:
+* **Open:** a private thread is created in the option's thread channel. The creator is added, then the option's trainee and support roles. Members can't invite others. A server can have 1,000 active threads; past that, new tickets can't open.
+* **Claim:** the ticket is renamed if the option has a claim rename template. Who can see it doesn't change.
+* **Close:** the thread is locked and the close message is sent. Once the transcript is saved, the creator is removed (unless `Keep Creator Visible` is enabled), so are members added with `/tickets allow`, and the thread is archived. Trainees stay, read only.
+* **Reopen:** the thread is unarchived and unlocked, and the creator and allowed members are added back.
+* **Move:** a thread ticket can only move to another Thread Mode option with the same thread channel. It's renamed, and the new option's staff are added.
+* **Delete:** the thread is deleted.
+
+Discord archives a thread after 7 days without messages. bleed unarchives an open ticket's thread right away. Close requests, notes, timers, transcripts and logs work the same as in channel tickets.

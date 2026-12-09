@@ -41,6 +41,7 @@
               "configuration/tickets/commands",
               "configuration/tickets/panels",
               "configuration/tickets/options",
+              "configuration/tickets/thread-mode",
               "configuration/tickets/forms",
               "configuration/tickets/access",
               "configuration/tickets/lifecycle",
