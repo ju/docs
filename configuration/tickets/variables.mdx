@@ -237,6 +237,17 @@ Timestamps usually come in three forms:
     <Warning>These are only filled in on a panel's log message, so the ticket creator never sees a [note](/configuration/tickets/lifecycle#notes) in their ticket or DMs. Anyone who can see your log channel can read them.</Warning>
   </Tab>
 
+  <Tab title="Rating">
+    | Variable | Output |
+    | -------- | ----------- |
+    | `{ticket.rating}` | The rating as the option's emoji, once per star, like `⭐⭐⭐⭐` |
+    | `{ticket.rating.stars}` | The rating as a number, from `1` to `5` |
+    | `{ticket.rating.comment}` | The creator's comment |
+    | `{ticket.rating.staff}` | The name of the staff member the creator credited |
+
+    <Info>These are only filled in on a panel's log message. Without a rating they show `Not Rated`, `0`, `No Comment`, and `No Staff Member`. See [Ratings](/configuration/tickets/lifecycle#ratings).</Info>
+  </Tab>
+
   <Tab title="Transcript">
     | Variable | Output |
     | -------- | ----------- |

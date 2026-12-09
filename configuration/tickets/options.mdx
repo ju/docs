@@ -146,12 +146,18 @@ Messages dictate the literal output text at different points in the ticket workf
     * **Close Request Message**: message sent when staff ask the ticket creator if the ticket can be closed. See [Close Request Message](/configuration/tickets/messages#close-request-message)
     * **Reopen Message**: message sent when the ticket is reopened
     * **Reopen DM <Badge stroke color="gray">Optional</Badge>**: DM version of the reopen message
+    * **Rating <Badge stroke color="gray">Optional</Badge>**: asks the ticket creator to rate their ticket the first time it closes. See [Ratings](/configuration/tickets/lifecycle#ratings)
+      * **Enable**: turns ratings on for this option. It is off by default
+      * **Rating Message**: the message sent with the rating buttons. Leave it blank to use the default. See [Rating Message](/configuration/tickets/messages#rating-message)
+      * **Emoji**: the emoji on each rating button, `⭐` by default. A custom emoji must be from a server bleed is in
+      * **Button Color**: the color of the rating buttons, gray by default
   </Accordion>
   <Accordion title="Automations" icon="robot">
     * **Auto-Close Message**: optional message sent when this option closes a ticket automatically
     * **Auto-Close Timer**: optional per-option timer that closes tickets after author inactivity (set it between `1m` and `30d`)
     * **Auto-Delete Message**: optional message sent when this option automatically deletes a closed ticket
     * **Auto-Delete Timer**: optional per-option timer that deletes closed ticket channels automatically. Set it to `0s` if you want the ticket to delete immediately after it is closed. Reopening or manually deleting the ticket clears that pending auto-delete. Tickets that were auto-closed are only auto-deleted if `Auto-Delete On Auto-Close` is enabled under `Permissions > Member`
+    * **Cancel On Message**: when on, a message from anyone but a bot in a closed ticket that's waiting to auto-delete cancels the delete. It's off by default. See [Auto-Delete After Close](/configuration/tickets/lifecycle#automation)
     * **Inactivity Message**: reminder sent when the creator has gone quiet for too long
     * **Inactivity Timer**: how long to wait before sending the inactivity reminder
     * **Staff Reply**: alerts staff when the ticket creator has waited too long for a reply. See [Staff Reply Alert](/configuration/tickets/lifecycle#automation)

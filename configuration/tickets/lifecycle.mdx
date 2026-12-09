@@ -271,6 +271,22 @@ Use `/tickets notes` to keep private staff notes on a ticket. The card is only v
 
 ---
 
+## Ratings
+
+Turn on **Rating** in an option's Messages to ask the ticket creator to rate their ticket.
+
+* **When**: the first time the ticket closes, bleed DMs the creator with the [Rating message](/configuration/tickets/messages#rating-message) and 5 buttons, from `1` to `5`, each with the option's emoji. A gray **Sent from** button under them names your server.
+* **Rating**: pressing a button opens a form where the creator can credit a staff member and leave a comment. Both are optional.
+* **Staff they can credit**: the claimer, the closer, and the staff who wrote in the ticket.
+* **Final**: the first rating sent is kept. The buttons then show it, like `4/5`. They stop working after `7` days.
+* **Reopened tickets** keep their first rating and aren't asked again.
+
+**Where ratings are shown:**
+* The log message, with the [rating variables](/configuration/tickets/variables). The default log message has a Rating line, and a rating sent after the log was posted updates it.
+* `/tickets stats`: **Average Rating** for the window, like `4.6 from 38`. A staff member's own stats only count the ratings that credited them.
+
+---
+
 ## Automation
 
 Set up automation at the Option level to keep channels clean:
@@ -310,6 +326,7 @@ Set up automation at the Option level to keep channels clean:
     * Deleting the ticket manually clears that timer too.
     * When the timer expires, the closed ticket channel is deleted automatically.
     * Tickets closed by **Auto-Close** are skipped unless `Auto-Delete On Auto-Close` is enabled on the option.
+    * With **Cancel On Message** on, a message from anyone but a bot cancels the timer. bleed deletes the auto-delete message and posts "Auto-delete **cancelled**." The ticket stays closed. It isn't deleted unless it's closed again, which starts a new timer.
   </Accordion>
 
   <Accordion title="Close on Leave" icon="person-walking-arrow-right">

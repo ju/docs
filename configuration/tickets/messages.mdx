@@ -70,6 +70,18 @@ Each option has its own `Staff Reply` message inside the `Messages` section of t
 {/container}
 ```
 
+### Rating Message
+Each option has its own `Rating` message inside the `Messages` section of the option settings. It is DMed to the ticket creator with the rating buttons the first time their ticket closes. See [Ratings](/configuration/tickets/lifecycle#ratings).
+- Put `{controls}` where the rating buttons should go.
+
+```txt
+{container}
+{content: ### Rate Your Ticket
+How was the help you got with ticket **#{ticket.case}**? Use the buttons below to rate it.}
+{controls}
+{/container}
+```
+
 ### Placing the Ticket Buttons
 In a [components](/resources/scripting/components) message, bleed adds the ticket's own buttons or dropdown at the end. Use `{controls}` to place them somewhere else. It works in the panel, greeting, close, close request, reopen, and auto-close messages.
 
