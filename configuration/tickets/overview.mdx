@@ -1,12 +1,12 @@
 ---
 title: Overview
-description: Introduce a way for your server members to contact staff privately for support, reports, inquiries, applications, and more.
+description: Let members contact staff privately for support, reports, applications and more.
 icon: magnifying-glass
 ---
 
 ## What the System Supports
 
-The ticket system supports scaling and customizations to fit your server's needs.
+What tickets can do, and their limits.
 
 <Note>
   Most options and toggles listed below can be configured per panel, meaning you can have different configurations for each panel you make.
@@ -83,7 +83,7 @@ The ticket system supports scaling and customizations to fit your server's needs
 
 ## Quick Setup
 
-Follow these steps to create your first ticket panel. While there are many customization options available, this will get you started.
+Follow these steps to create your first ticket panel.
 <Steps>
   <Step title="Create a panel">
     Run `/tickets menu`. Click `Add`, then add the panel's name, channel, and mode (`Buttons` or `Dropdown`).
@@ -92,12 +92,12 @@ Follow these steps to create your first ticket panel. While there are many custo
    Press the pencil next to the panel you just created. Its card lets you change its categories, messages, naming and behavior.
   </Step>
   <Step title="Configure ticket options">
-    Press `Options` on the panel's card, then `Add` to create an option. Press the option's pencil to configure it - there are a lot of settings!
+    Press `Manage Options` on the panel's card, then `Add` to create an option. Press the option's pencil to set it up.
   </Step>
   <Step title="Set up intake questions (optional)"> 
   If you want intake questions, create a form with `/tickets forms` and attach it to the option.
   </Step>
-  <Step title="You're all set!">
+  <Step title="Send the panel">
     Use `/tickets resend` if you want to recreate the panel message with its new configurations. You can add more options to the panel any time from `/tickets menu`.
   </Step>
 </Steps>
@@ -108,15 +108,15 @@ Follow these steps to create your first ticket panel. While there are many custo
 
 <CardGroup cols={2}>
   <Card title="Commands & Permissions" icon="terminal" href="/configuration/tickets/commands">
-    Understand the ticket commands and set up role permissions.
+    Every ticket command and who can use it.
   </Card>
   <Card title="Configure Panels" icon="layer-group" href="/configuration/tickets/panels">
-    Set up your user-facing interfaces with custom styling.
+    Set up the messages members open tickets from.
   </Card>
   <Card title="Detailed Options" icon="sliders" href="/configuration/tickets/options">
-    Configure forms, categories, automations, behavior, and more.
+    Each ticket type's forms, categories, automations and behavior.
   </Card>
   <Card title="Variables" icon="brackets-curly" href="/configuration/tickets/variables">
-    Use dynamic variables inside your custom embeds and messages.
+    Variables for your ticket messages.
   </Card>
 </CardGroup>

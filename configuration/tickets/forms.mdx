@@ -1,6 +1,6 @@
 ---
 title: Forms
-description: Reusable intake flows shown to users before they can create a ticket.
+description: Questions members answer before a ticket opens, usable on any option.
 icon: list-radio
 ---
 
@@ -14,23 +14,23 @@ Forms are managed from `/tickets forms`. It opens the **Ticket Forms** list, whe
 
 <CardGroup cols={2}>
   <Card title="Server Level" icon="server">
-    Forms are owned and managed at the server level.
+    Forms belong to the server, not to a panel.
   </Card>
   <Card title="Many-to-One" icon="diagram-project">
-    A single form can be attached to many different ticket options across various panels.
+    One form can be used by options on any panel.
   </Card>
   <Card title="One per Option" icon="lock">
-    An individual option can have at most **one** intake form attached to it at a time.
+    An option can have **one** form.
   </Card>
   <Card title="Answer Snapshots" icon="camera">
-    Form answers are snapshotted onto the ticket. Old tickets keep the exact answers submitted at that time.
+    Answers are saved on the ticket, so editing a form doesn't change old tickets' answers.
   </Card>
 </CardGroup>
 
 
 ## Form Limits
 
-Due to Discord's modal constraints, the following limits apply:
+Discord's forms set these limits:
 - Up to `25` forms per server.
 - Up to `5` fields per form.
 - Up to `25` static options per `select` field.
@@ -40,20 +40,17 @@ Due to Discord's modal constraints, the following limits apply:
 
 ## Attaching a Form
 
-Once you have created a form, you must attach it to an option so that it triggers when users interact with the panel. 
+A form only shows once it's attached to an option.
 
 <Steps>
-  <Step title="Open ticket forms">
-    Run the `/tickets forms` command. Press `Add` to create a new form, then add its fields from its card.
+  <Step title="Create a form">
+    Run `/tickets forms` and press `Add`, then add its fields from its card. See [The Form Card](#the-form-card).
   </Step>
-  <Step title="Configure form settings">
-    Configure the form settings using the information below.
+  <Step title="Open the option">
+    Run `/tickets menu`, open your panel, press `Manage Options`, then press the pencil next to the option.
   </Step>
-  <Step title="Select your form">
-    Run `/tickets menu`, open your panel, press `Options`, then press the pencil next to the option. Press the pencil on its `Form` row.
-  </Step>
-  <Step title="Bind the form">
-    Choose the form you just created from the dropdown. You're done!
+  <Step title="Attach the form">
+    Press the pencil on the option's `Form` row and select your form.
   </Step>
 </Steps>
 
@@ -85,7 +82,7 @@ Each field is its own row with a pencil that opens the field's card. The switche
 
 ## Supported Field Types
 
-All form fields share a few baseline attributes:
+Every field has:
 - `Label`
 - `Key`
 - `Required`
@@ -122,7 +119,7 @@ All form fields share a few baseline attributes:
     - placeholder
     - min values
     - max values
-    - static child options
+    - its options
   </Accordion>
 
   <Accordion title="Role Select" icon="users">

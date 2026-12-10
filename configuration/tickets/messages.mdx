@@ -1,12 +1,12 @@
 ---
 title: Custom Messages
-description: Learn how to utilize custom messages & embeds inside the tickets system.
+description: Write your own ticket messages with embeds, components, variables and conditions.
 icon: message
 ---
 
 ## Overview
 The ticket system supports plain messages, embed blocks via `{embed}`, [components](/resources/scripting/components), variables, and conditional logic.
-<Tip>When a message field is left blank, the system falls back to the built-in default code (which matches exactly what the editor shows initially).</Tip>
+<Tip>A message left blank uses the default, the same one the editor shows at first.</Tip>
 
 ## Base Customization
 
@@ -99,7 +99,7 @@ In a [components](/resources/scripting/components) message, bleed adds the ticke
 | Panel with buttons | The first option | The second option, and so on |
 
 ### Required Roles Message
-Each option has its own `Required Roles` message in the option card's `Edit a message` menu. Use this to explain to a member why they are not permitted to open that option.
+Each option has its own `Required Roles` message in the option card's `Edit a message` menu. It tells a member why they can't open that option.
 - It is always sent <Tooltip headline="Ephemeral Messages" tip="Ephemeral messages are only visible to the user who triggered the command." cta="Learn more" href="https://support-apps.discord.com/hc/en-us/articles/26501839512855-Ephemeral-Messages-FAQ">ephemerally</Tooltip>.
 - Role mentions and `@everyone` are suppressed.
 - Only the pinged member can be mentioned.
@@ -108,9 +108,7 @@ Each option has its own `Required Roles` message in the option card's `Edit a me
 
 ## Conditional Blocks <Badge stroke color="orange">Advanced</Badge>
 
-Conditional blocks control what gets displayed based on the evaluation value (useful for dynamic flow handling). With conditionals, you can turn your embeds into a program that is able to change values based on given inputs.
-
-
+Conditional blocks show different text depending on the ticket, like whether it was closed automatically.
 
 <Danger>
 Conditional blocks do not support nesting at this time.

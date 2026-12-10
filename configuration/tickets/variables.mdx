@@ -1,6 +1,6 @@
 ---
 title: Variables
-description: Comprehensive list of context variables to use within the ticket system.
+description: Every variable you can use in ticket messages.
 icon: brackets-curly
 ---
 
@@ -191,7 +191,7 @@ Timestamps usually come in three forms:
 
     <br />
 
-    **Form Field Entity Values:**
+    **Form Answers:**
     Use `{ticket.form.field.<key>}` for the display value users submitted. You can append the following parameters to the key:
     * `.raw`: When you need the raw stored value or selected ID.
     * `.label`: The question text for the field.
@@ -200,7 +200,7 @@ Timestamps usually come in three forms:
     
     <AccordionGroup>
       <Accordion title="User Select Fields" icon="user">
-        For a **User Select** field, it supports the same user suffixes as the main ticket user variables.
+        A **User Select** field takes the same suffixes as the ticket's user variables.
         
         **Examples:**
         * `{ticket.form.field.<key>.id}`
@@ -217,7 +217,7 @@ Timestamps usually come in three forms:
       </Accordion>
       
       <Accordion title="Role & Channel Select Fields" icon="hashtag">
-        For **Role Select** and **Channel Select** fields, it supports these explicit entity suffixes:
+        For **Role Select** and **Channel Select** fields, these suffixes work:
 
         **Examples:**
         * `{ticket.form.field.<key>.id}`

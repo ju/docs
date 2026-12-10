@@ -1,12 +1,12 @@
 ---
 title: Lifecycle & Automation
-description: Understand how to manage user access, ticket lifecycles, and automation.
+description: What happens at each step of a ticket, and what runs on its own.
 icon: arrow-progress
 ---
 
 ## Ticket Flow
 <Accordion title="Flowchart" icon="diagram-project">
-This is a flowchart of the ticket lifecycle. It is fairly comprehensive and covers all the major steps possible in the ticket lifecycle. You may need to zoom in.
+This flowchart shows every step a ticket can go through. You may need to zoom in.
 ```mermaid
 flowchart TD
 
@@ -67,8 +67,8 @@ flowchart TD
         MV1[Update panel/option context] --> MV2[Preserve current claimer if claimed]
         MV2 --> MV3[Record move reason]
         MV3 --> MV4[Send move message · recalculate timers]
-        MV4 --> MV5{Channel drag — unique category match?}
-        MV5 -->|Yes — option / panel / overflow category| MV6[Auto-move triggered]
+        MV4 --> MV5{Channel drag - unique category match?}
+        MV5 -->|Yes - option / panel / overflow category| MV6[Auto-move triggered]
         MV5 -->|No match or Uncategorized| MV7[No auto-move · keep existing claim]
     end
 
@@ -145,7 +145,7 @@ flowchart TD
 
     <Info>
       **Ticket Profiles:**
-      If the person claiming the ticket has a personal `/tickets profile` configured, their claim category, rename template, and message can be overridden by their personal profile! Any profile field left blank falls back to the option's normal claim settings.
+      If the person claiming the ticket has a `/tickets profile`, its claim category, rename template and message are used instead. Any field left blank uses the option's claim settings.
 
       Administrators can use `/tickets profiles` to enable/disable profiles server-wide, select a member, and edit that member's overrides. When server-wide profiles are disabled, saved personal profiles are kept but ignored until enabled again.
     </Info>
@@ -171,7 +171,7 @@ flowchart TD
 
     <Tip>
       **Drag-and-Drop Moves:**
-      If an open ticket channel is dragged into a category that uniquely matches a ticket option's category, a panel's default category, or a panel's overflow category, the bot will try to treat that as a move automatically.
+      If an open ticket channel is dragged into a category that uniquely matches a ticket option's category, a panel's default category, or a panel's overflow category, bleed treats it as a move.
 
       If a claimed ticket is dragged somewhere that does not resolve to a unique move target, no automatic move is performed and the existing claim is kept. If a ticket is dragged into *Uncategorized*, no automatic move is performed. The channel stays uncategorized, and if the ticket was claimed, it stays claimed.
     </Tip>
@@ -281,12 +281,12 @@ Turn on **Rating** in an option's Messages to ask the ticket creator to rate the
 
 ## Automation
 
-Set up automation at the Option level to keep channels clean:
+Each option has its own automations:
 
 <AccordionGroup>
   <Accordion title="Inactivity Reminder" icon="zzz">
     If configured on the option:
-    * The system tracks the creator's last message.
+    * bleed tracks the creator's last message.
     * If they go quiet long enough, it sends the inactivity reminder.
     * If they reply again, the timer resets.
   </Accordion>
@@ -303,7 +303,7 @@ Set up automation at the Option level to keep channels clean:
 
   <Accordion title="Auto-Close" icon="clock">
     If configured on the option:
-    * The system tracks the same creator activity window.
+    * bleed tracks the creator's last message, the same way.
     * If the creator stays inactive long enough, the ticket closes automatically.
     * The auto-close message is sent when that timer triggers.
     * The recorded close reason becomes `"Closed automatically after inactivity."`
@@ -324,8 +324,7 @@ Set up automation at the Option level to keep channels clean:
   <Accordion title="Close on Leave" icon="person-walking-arrow-right">
     If `Close On Leave` is enabled on the option:
     * Any still-open ticket from that option closes automatically when the ticket creator leaves the server.
-    * It uses the normal close flow instead of a special one-off shutdown path.
-    * Close category moves, close rename templates, close messages, and close DMs still behave normally.
+    * Close categories, close rename templates, close messages and close DMs all still apply.
     * The recorded close reason becomes `"Ticket creator left the server."`
   </Accordion>
 
@@ -345,20 +344,19 @@ Set up automation at the Option level to keep channels clean:
 
 ## Transcripts
 
-Transcripts allow archival of ticket data in a log channel to be viewed later.
+A transcript is a saved copy of a ticket's messages, linked in your log channel.
 
 <Info>Transcripts are deleted 1 year after they're made, even if bleed leaves your server.</Info>
 
-**The transcript system can:**
+**bleed can:**
 * Generate a transcript on demand.
 * Generate or refresh a transcript automatically when a ticket is closed.
 * Generate or refresh a transcript automatically when a ticket is deleted, even without a log channel.
 * Refresh an existing transcript for the same ticket.
-* Reuse the same transcript record instead of making endless duplicates.
 * Include transcript links in logs and variables.
 * Fetch an existing saved transcript by case ID.
 
-**Available access paths via commands:**
+**Commands:**
 * `/tickets transcript`
 * `/tickets transcript channel:<channel>`
 * `/tickets transcript id:<case ID>`
