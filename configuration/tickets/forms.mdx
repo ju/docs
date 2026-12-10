@@ -4,6 +4,12 @@ description: Reusable intake flows shown to users before they can create a ticke
 icon: list-radio
 ---
 
+Forms are managed from `/tickets forms`. It opens the **Ticket Forms** list, where each form shows its name, how many fields it has, how many options use it, and **Disabled** when it's turned off. Press a form's pencil to open its card.
+
+<Tip>`/tickets forms name:appeal` opens the `appeal` form's card straight away.</Tip>
+
+---
+
 ## Form Rules
 
 <CardGroup cols={2}>
@@ -38,7 +44,7 @@ Once you have created a form, you must attach it to an option so that it trigger
 
 <Steps>
   <Step title="Open ticket forms">
-    Run the `/tickets forms` command. Click `Add` to create a new form.
+    Run the `/tickets forms` command. Press `Add` to create a new form, then add its fields from its card.
   </Step>
   <Step title="Configure form settings">
     Configure the form settings using the information below.
@@ -51,13 +57,29 @@ Once you have created a form, you must attach it to an option so that it trigger
   </Step>
 </Steps>
 
-## Form Settings
+## The Form List
 
-<Tip>Use the dropdown in the form editor to switch to another form.</Tip>
+* **Add**: creates a form. Enter its name, title and whether filtering is on. A server can have up to `25` forms.
+* **Remove**: select a form, then confirm to delete it.
+* **Pencil**: opens that form's card.
 
-- **Name:** Internal form name (for your reference).
-- **Title:** Visible modal title shown to users.
-- **Filtering Enabled:** Whether server word filters and AutoMod keyword checks run against the text answers before a ticket is formally opened.
+## The Form Card
+
+Each field is its own row with a pencil that opens the field's card. The switches turn on or off with one press. The menu under the title switches to another form without going back to the list.
+
+* **Title pencil**: edits the form's **Name** (for your reference) and **Title** (the title members see on the form).
+* **Active**: while a form is off, its options can't open tickets. They stay attached, and open tickets are unaffected.
+* **Filtering**: whether server word filters and AutoMod keyword checks run against the text answers before a ticket is opened.
+* **Used By**: the options that use this form.
+* **Preview the form**: the dropdown shows the form as members see it.
+* **Add Field**, **Move** and **Remove Field** add, reorder and remove the form's fields. **Back** returns to the list.
+
+## The Field Card
+
+* **Title pencil**: edits the field's **Label**, **Key** and **Type**.
+* **Settings**: the pencil edits the settings for the field's type, listed below.
+* **Required**: whether members must answer it. A Text Display asks nothing, so it has no switch.
+* **Options**: a Static Select's choices, up to `25`. Each has a pencil, and **Add**, **Move** and **Remove** sit below them.
 
 ---
 
