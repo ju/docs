@@ -145,7 +145,7 @@ Each group of commands below has its own access rule.
     | `/tickets move [channel] [reason]` | Move a ticket to another option, or move a regular text channel to a category picked from a dropdown. | `/tickets move channel:#case-1 reason:escalated to billing` | For non-ticket channels: The user must have `Manage Channels`. |
     | `/tickets transcript [channel] [id]` | Generate or refresh a ticket transcript, or fetch an existing one by case ID. | `/tickets transcript channel:#case-1` | |
     | `/tickets allow add (target) [channel]` | Allow a user or role to view and send in a ticket. | `/tickets allow add target:@bryce` | |
-    | `/tickets allow list [channel]` | List users and roles explicitly allowed in a ticket. | `/tickets allow list` | |
+    | `/tickets allow list [channel]` | List a ticket's allowed members and roles, with Add and Remove. | `/tickets allow list` | |
     | `/tickets deny (target) [channel]` | Remove a user or role from a ticket. | `/tickets deny target:@bryce` | |
     | `/tickets rename (name) [channel]` | Rename a ticket channel, or rename any text channel if you have Manage Channels. | `/tickets rename name:closed-case-1 channel:#case-1` | For non-ticket channels: The user must have `Manage Channels`. |
 
@@ -195,7 +195,7 @@ Each group of commands below has its own access rule.
     | --------| ----------- | ------- |
     | `/tickets trainee grant (target) [permissions] [channel]` | Grant trainee `speak`, `claim`, `close`, or `all` permissions for a ticket (grants all three if `permissions` is left empty). | `/tickets trainee grant target:@bryce permissions:claim` |
     | `/tickets trainee revoke (target) [permissions] [channel]` | Revoke trainee `speak`, `claim`, `close`, or `all` permissions for a ticket. | `/tickets trainee revoke target:@bryce permissions:claim` |
-    | `/tickets trainee list [channel]` | List trainee permission overrides for a ticket. | `/tickets trainee list` |
+    | `/tickets trainee list [channel]` | List a ticket's trainee permissions. Press the pencil beside one to change theirs. | `/tickets trainee list` |
   </Accordion>
 </AccordionGroup>
 
