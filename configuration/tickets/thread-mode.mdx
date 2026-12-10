@@ -5,7 +5,7 @@ icon: comments
 ---
 
 ## Turning It On
-Thread Mode opens the option's tickets as **private threads** in a text channel of its own, instead of as channels. Turn it on in `Behavior` > `Thread Mode` and select the **Thread Channel** the threads open in. Turning it off keeps the channel for next time.
+Thread Mode opens the option's tickets as **private threads** in a text channel of its own, instead of as channels. Turn on the `Thread Mode` switch on the option's card and select the **Thread Channel** the threads open in. Turning it off keeps the channel for next time.
 
 A ticket keeps the mode it was opened with, so changing it only affects tickets opened afterwards.
 
@@ -24,15 +24,15 @@ The thread channel needs these permissions:
 | Members (the option's required roles, or `@everyone`) | `View Channel`, `Send Messages in Threads` |
 | Support roles (or the global staff roles if the option has none) | `View Channel`, `Manage Threads` |
 
-When you save the option's `Thread Mode`, `Support` or `Member` settings, bleed lists anything missing in the thread channel. Press **Fix Permissions**, then **Approve**, and bleed adds what's missing for each role. It only adds permissions and never removes any. You and bleed both need `Manage Roles` in the channel, and bleed can only add permissions it has itself. Anything it can't add stays listed, so you can add it by hand.
+When you turn on `Thread Mode` or save the option's `Thread Channel`, `Staff` or `Creator Permissions`, bleed lists anything missing in the thread channel. Press **Fix Permissions**, then **Approve**, and bleed adds what's missing for each role. It only adds permissions and never removes any. You and bleed both need `Manage Roles` in the channel, and bleed can only add permissions it has itself. Anything it can't add stays listed, so you can add it by hand.
 
 ---
 
 ## Option Settings
 In Thread Mode, some option settings change:
 - The creator, trainee roles and support roles are added to the thread when it opens. At most 100 support members are added; the rest can still see it through `Manage Threads`.
-- Categories aren't used, so `Behavior` > `Categories` is hidden.
-- The `Ticket Permissions` lists, `Keep Staff Visible On Claim`, `Staff Can Speak On Claim` and `Keep Trainees Visible On Claim` are hidden: a thread takes its channel's permissions.
+- Categories aren't used, so the `Categories` row shows the `Thread Channel` instead.
+- The permissions lists, `Keep Staff Visible On Claim`, `Staff Can Speak On Claim` and `Keep Trainees Visible On Claim` are hidden: a thread takes its channel's permissions.
 - `Trainees Can Speak` is hidden, since trainees can always speak in a thread ticket.
 - Hidden settings keep their values for when Thread Mode is turned off.
 

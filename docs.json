@@ -38,6 +38,7 @@
             "icon": "tickets",
             "pages": [
               "configuration/tickets/overview",
+              "configuration/tickets/changelog",
               "configuration/tickets/commands",
               "configuration/tickets/panels",
               "configuration/tickets/options",

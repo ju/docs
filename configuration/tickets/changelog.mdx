@@ -1,0 +1,66 @@
+---
+title: Changelog
+description: "Updates to tickets, newest first."
+icon: clock-rotate-left
+---
+
+This page lists updates to tickets, with the newest changes first. For the rest of bleed, see the [main changelog](/overview/changelog).
+
+## Ticket Menu Update
+
+### New Features
+
+- **`/tickets menu`:** manage your ticket panels and their options in one place. `/tickets menu name:Support` opens the Support panel straight away. See [Panels](/configuration/tickets/panels) and [Options](/configuration/tickets/options).
+- Panels and options are cards: each setting is its own row with a pencil, and Auto Pin, Claims, Support Bypasses Limit and Thread Mode are switches.
+- A menu under a panel's or option's title switches to another panel or option without leaving the card.
+- An option's on/off settings are three menus, **Claiming**, **Closing** and **Trainees**, and a change saves straight away.
+- The Panel Message form has a **Panel Channel**, which moves the panel to another channel.
+- **Preview a message** on a panel's card shows its panel or log message.
+- `/tickets profile` and `/tickets profiles` are cards too: each claim setting has a pencil, and the profiles list has a switch for profiles server wide.
+
+### Changed Behavior
+
+- An option's ticket buttons and messages are edited from the **Edit a ticket button** and **Edit a message** menus on its card.
+- An option's Member settings are now **Creator Permissions**, with its required roles, and its support and trainee roles are one **Staff** row.
+- **Convert** is on the options list, next to Remove.
+- `/tickets panels` and `/tickets options` were removed. Use `/tickets menu`.
+
+---
+
+## December 7, 2026
+
+### New Features
+
+- **Ratings:** an option can ask the ticket's creator to rate it from 1 to 5 with buttons in their DM when it closes, with an optional comment. Turn it on in the option's Rating message. See [Ratings](/configuration/tickets/lifecycle#ratings).
+- Show ratings in your ticket log with `{ticket.rating}`, `{ticket.rating.stars}`, `{ticket.rating.comment}` and `{ticket.rating.staff}`. `/tickets stats` shows the Average Rating.
+
+### Changed Behavior
+
+- The default ticket messages are components messages, laid out like the old embeds, with the ticket's buttons inside. Messages you saved yourself are unchanged.
+- Previews fill ticket variables with example values instead of "Unavailable", including form answers. This covers `createembed`, `/ce` and `editembed` too.
+
+---
+
+## December 5, 2026
+
+### New Features
+
+- **Thread Mode:** an option's tickets can open as private threads in a channel of their own, instead of as channels. Turn it on in an option's Behavior > Thread Mode. See [Thread Mode](/configuration/tickets/thread-mode).
+- Saving a Thread Mode option lists what its thread channel is missing, with a **Fix Permissions** button that adds it.
+- **Close requests:** `/tickets closerequest` asks a ticket's creator if their ticket can close. They get a Close and a Keep Open button. Add a time and it closes on its own if they don't answer. See [Close Requests](/configuration/tickets/lifecycle#close-requests).
+- Give each option its own Close Request message with `{ticket.requester}`, `{ticket.reason.requested}` and `{ticket.closes_at}`, and its own Keep Open button in Button UX.
+- **Staff notes:** `/tickets notes` opens private staff notes on a ticket, or on every ticket a member has opened. Show them in your ticket log with `{ticket.notes}`, `{ticket.notes.count}` and `{ticket.notes.latest}`, and log Note Added and Note Removed on `/logs menu`.
+- **Keep Greeting:** closing a ticket can keep the greeting and post the close message under it, so transcripts keep it. Find it in an option's Member > Close Behavior.
+- `{ticket.duration}` shows how long a ticket was open, like "1 hour, 55 minutes", and `{ticket.duration.raw}` shows it in seconds.
+- Options and the Claim, Close, Reopen and Delete buttons can use bleed's own emojis.
+
+### Bug Fixes
+
+- Inactivity reminders with Do Once on no longer ping the creator every time they speak after a bot restart.
+- A reopened ticket goes back to the category it was in before it closed.
+- Moving an unclaimed ticket to another option no longer stops its support roles from replying.
+- Deleting a ticket twice no longer skips the delete countdown.
+- Ticket stats count deleted tickets as closed.
+- Renaming a ticket fills in variables, like `refund-{ticket.author.name}`.
+- The message editors no longer freeze or delete themselves while you're using them.
+- Button UX shows a saved emoji, label or color straight away, instead of after going back and in again.

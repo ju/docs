@@ -4,46 +4,70 @@ description: Panels are the public entry points users click to open tickets.
 icon: layer-group
 ---
 
-You can fully customize how the panel functions, and how it looks on the frontend. Panel management is structured into four key sections: **Behavior**, **Categories**, **Display**, and **Messages**.
+Panels and their options are all managed from one menu: `/tickets menu`. It opens the **Ticket Panels** list, where each panel shows its channel, mode and how many options it has. Press a panel's pencil to open its card.
 
-<Frame caption="An example of the panel options menu.">
-  <img src="/images/tickets/panel-options.png" alt="Ticket Panel Options" />
+<Tip>`/tickets menu name:Support` opens the `Support` panel's card straight away.</Tip>
+
+<Frame caption="A panel's card.">
+  <img src="/images/tickets/panel-card.png" alt="Ticket panel card" />
 </Frame>
 
 ---
 
-## Panel Configuration Options
+## The Panel List
 
-<Tip>If your server only has one panel, `/tickets panels` opens it directly. Press `Back` to get to the panel list, where you can add more.</Tip>
+* **Add**: creates a panel. Enter its name, channel and mode (`Buttons` or `Dropdown`). A server can have up to 15 panels.
+* **Remove**: select a panel, then confirm to delete it.
+* **Pencil**: opens that panel's card.
+
+---
+
+## The Panel Card
+
+Each row has a pencil that opens a form for that setting, and the switches turn on or off with one press. The menu under the title switches to another panel without going back to the list.
 
 <AccordionGroup>
-  <Accordion title="Behavior" icon="gear">
-    * **Delete Delay**: How long a deleted ticket waits before its channel is actually removed from the server. Set it to `0s` if you want deletion to happen immediately.
-    * **Maximum Open Tickets**: How many concurrent tickets a single member may have open on this specific panel at once.
-    * **Support Ticket Limit Bypass**: Lets members with a global ticket <Badge stroke color="yellow">Staff</Badge> role open more tickets than the `Maximum Open Tickets` limit.
-    * **Auto-Pin Controls**: Automatically pins the ticket control message in the created ticket.
-    * **Claims Enabled**: Panel-wide toggle controlling whether staff can claim tickets.
+  <Accordion title="Title" icon="pen">
+    The title shows the panel's mode and how many options it has. In `Dropdown` mode it also shows the dropdown's placeholder. Its pencil edits:
+    * **Panel Name**
+    * **Tickets Mode**: switch between `Buttons` and `Dropdown`. Each panel keeps saved options for both modes.
+    * **Dropdown Placeholder**: the text shown on the dropdown before a member selects anything. Only used in `Dropdown` mode.
+  </Accordion>
+
+  <Accordion title="Ticket Name Format" icon="signature">
+    * **Ticket Name Format**: how ticket channels are named, like `case` or a custom template.
+    * **Padding**: pads case numbers. With padding set to `3`, case `7` becomes `007`.
   </Accordion>
 
   <Accordion title="Categories" icon="folder-tree">
-    * **Default Category**: The primary category that dictates where tickets are spawned.
-    * **Overflow Category**: A fallback category used seamlessly if the default category is full (due to Discord channel limits) or unavailable.
+    * **Default Category**: where tickets open.
+    * **Overflow Category**: used when the default category is full or missing.
   </Accordion>
 
-  <Accordion title="Display" icon="desktop">
-    * **Channel Name Format**: Dictates how ticket channels are named. Built-in options include generating by *Case Number*, *Username*, or through a *Custom Template*.
-    * **Case Padding**: Pads your case numbers (for example, padding set to `3` causes case `7` to be generated as `007`).
-    * **Dropdown Placeholder**: Only shown and utilized when the panel is in "Dropdown" mode.
-    * **Tickets Mode**: Switch between `Buttons` or `Dropdown` mode. Each panel keeps saved options for both modes.
+  <Accordion title="Panel Message" icon="message">
+    * **Panel Message**: the public message members use to open tickets. It supports embed scripts, components scripts and variables.
+    * **Panel Channel**: the channel the panel is sent in. Choosing another channel moves the panel there, the same as `/tickets resend`.
   </Accordion>
 
-  <Accordion title="Messages" icon="message">
-    * **Panel Message**: The main public message members interact with to open tickets. It supports large custom embeds and internal variables.
-    * **Log Message**: The custom log template used when logging ticket closures or deletions to your set log channel. Ticket logs can also go to a thread post.
-    * **Auto-Delete Message**: An optional custom template sent exclusively when a closed ticket is scheduled for automatic deletion (only used when `Auto-Delete After Close` is toggled on).
+  <Accordion title="Log Message" icon="file-lines">
+    * **Log Channel**: where ticket logs go. To log to a forum post, type its title to find it.
+    * **Log Message**: the message logged when a ticket is closed or deleted.
+    * **Allowed Mentions**: turn on `Roles` to let the log message ping roles.
+  </Accordion>
+
+  <Accordion title="Behavior" icon="gear">
+    * **Max Open**: how many tickets one member can have open on this panel at once, from 1 to 10.
+    * **Delete Delay**: how long a deleted ticket waits before its channel is removed, up to `5m`. Set it to `0s` to delete straight away.
+    * **Auto Pin**: pins the ticket's control message when it opens.
+    * **Claims**: whether staff can claim this panel's tickets.
+    * **Support Bypasses Limit**: lets members with a global ticket <Badge stroke color="yellow">Staff</Badge> role open more tickets than `Max Open`.
   </Accordion>
 </AccordionGroup>
 
-<Warning>
-  Panel-level claim, close, reopen, and delete button stylings are no longer configured inside the overarching panel. Button styles now live inside the specific **ticket option** that opens the ticket! See [Ticket Options](/configuration/tickets/options) for more information.
-</Warning>
+* **Preview a message**: shows the panel message or the log message as it will look.
+* **Options**: opens the panel's options. See [Options](/configuration/tickets/options).
+* **Back**: returns to the panel list.
+
+<Info>
+  The claim, close, reopen and delete buttons are set on each **ticket option**, not on the panel. See [Ticket Buttons](/configuration/tickets/options#ticket-buttons).
+</Info>

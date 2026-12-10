@@ -4,81 +4,108 @@ description: Options define the exact individual ticket types located underneath
 icon: sliders
 ---
 
-In the configuration system, options are structured into four main categories: **Behavior**, **Form**, **Messages**, and **Style**. The **Convert** button turns a button option into a dropdown option, or the reverse. Each option contains completely unique settings, allowing you to cater every ticket scenario differently.
+Options are the ticket types under a panel: each button, or each entry in the dropdown. Every option has its own settings, so each kind of ticket can work differently.
 
-<Frame caption="Viewing a single ticket option's configuration.">
-  <img src="/images/tickets/option-categories.png" alt="Option categories" />
+To get to them, run `/tickets menu`, open a panel, and press **Options**.
+
+<Frame caption="An option's card.">
+  <img src="/images/tickets/option-card.png" alt="Ticket option card" />
 </Frame>
+
+---
+
+## The Options List
+
+The list shows the panel's options in order, up to 10. Each line shows where the option's tickets open and its form, and says `Disabled` when the option is turned off.
+
+* **Add**: creates an option.
+* **Move**: moves an option to another place on the panel.
+* **Convert**: turns a button option into a dropdown option, or the reverse. If the panel already has 10 of the other kind, you choose one to replace.
+* **Remove**: select an option, then confirm to delete it.
+* **Pencil**: opens that option's card.
+* **Back**: returns to the panel's card.
+
+---
+
+## The Option Card
+
+The title shows the option's emoji and name, with its button color or dropdown description under it. The menu under the title switches to another option on the same panel without going back to the list.
+
+### Style
+The title's pencil edits how the option looks on the panel.
+
+**Both** panel types have:
+- **Label**: the text on the button or dropdown entry.
+- **Emoji**: the emoji on the button or dropdown entry.
+- **Availability**: whether the option is disabled.
+
+**Button panels** also have:
+- **Button Style**: the button's color.
+
+**Dropdown panels** also have:
+- **Description**: extra text shown under the dropdown entry.
+
+### Thread Mode
+A switch that opens the option's tickets as **private threads** in a text channel of its own, instead of as channels. Turning it on for the first time asks for the **Thread Channel**. See [Thread Mode](/configuration/tickets/thread-mode).
+
+### Categories
+- **Category**: where the option's tickets open. Without one, the panel's default category is used.
+- **Claim Category**: where a ticket moves when it's claimed.
+- **Close Category**: where a ticket moves when it's closed.
+
+In Thread Mode, this row shows the **Thread Channel** instead.
+
+### Naming
+- **Channel Name Format**: the option's own name format. Without one, the panel's is used.
+- **Claim Rename Template**: renames the ticket when it's claimed.
+- **Close Rename Template**: renames the ticket when it's closed.
+
+### Form
+Attach an optional form that members fill in before the ticket opens. See [Forms](/configuration/tickets/forms).
+
+### Staff
+- **Support Roles**: staff roles that see and manage this option's tickets. Without any, the global staff roles are used. In [Thread Mode](/configuration/tickets/thread-mode), support roles are added to each ticket, and anyone with `Manage Threads` in the thread channel can see them.
+- **Trainee Roles**: trainee roles that can see this option's tickets.
+- **Support Permissions** and **Trainee Permissions**: extra permissions for each group in this option's tickets. See [Ticket Permissions](#ticket-permissions).
+
+### Creator Permissions
+- **Required Roles**: only members with these roles can open this option's tickets. Leave it empty to let anyone open one.
+- **Require All Roles**: requires **every** selected role, instead of any one.
+- **Creator Permissions**: extra permissions for the ticket's creator. See [Ticket Permissions](#ticket-permissions).
 
 ---
 
 ## Behavior
 
-The Behavior category is the deepest one, controlling exactly how the ticket acts and looks. It consists of Button UX, Categories, Naming, Permissions, and [Thread Mode](/configuration/tickets/thread-mode).
-
-### Button UX
-Each action has its own editor: `Claim`, `Close`, `Keep Open`, `Reopen`, and `Delete`. Each allows you to configure:
-- The button **label**
-- The button **emoji**
-- The button **color**
-- Whether the action requires a **reason popup** (not available for `Keep Open`)
-
-`Keep Open` is shown on [close requests](/configuration/tickets/lifecycle#close-requests), next to a `Close` button that uses the option's own `Close` settings.
-<Info>
-  The `Delete` action will always maintain its safety confirmation step even if the reason popup is explicitly disabled, strictly to prevent accidental irreversible destruction.
-</Info>
-
-### Categories
-- **Category:** Per-option category override (falls back to panel categories if not set).
-- **Claim Category:** Per-option category override applied when the ticket is claimed.
-- **Close Category:** Per-option category override applied when the ticket is closed.
-
-### Naming
-- **Channel Name Format:** Per-option override for panel channel naming format.
-- **Claim Rename Template:** Optional rename template applied when the ticket is claimed.
-- **Close Rename Template:** Optional rename template applied when the ticket is closed.
-
-### Thread Mode
-Thread Mode opens the option's tickets as **private threads** in a text channel of its own, instead of as channels. Turn it on in `Behavior` > `Thread Mode`. See [Thread Mode](/configuration/tickets/thread-mode).
-
-### Permissions
-Option permissions are broken into three distinct groups:
+Three menus under the rows hold the option's on/off settings. The settings selected in a menu are on, and each change saves straight away.
 
 <Tabs>
-  <Tab title="Member">
-    Controls basic user access.
-    * **Required Roles**: Only members with these roles can open tickets from this option. If left empty, any member can open a ticket.
-    * **Require All Roles**: Requires **every** selected role (instead of just any one).
-    * **Ticket Permissions**: Extra permissions given to the ticket creator in tickets from this option. See [Ticket Permissions](#ticket-permissions).
-
-    **Close Behavior:**
-    * **Auto-Delete On Auto-Close**: Lets the option's `Auto-Delete Timer` also run on tickets that were closed automatically for inactivity. When this is off, only tickets closed by a person get auto-deleted.
-    * **Close On Leave**: Automatically closes tickets if the ticket creator leaves the server. This uses the normal close flow and the documented reason will be `"Ticket creator left the server."`.
-    * <Badge stroke color="green">Enabled by default</Badge> **Creator Can Close**: Controls whether the ticket creator can close tickets.
-    * <Badge stroke color="red">Disabled by default</Badge> **Keep Creator Visible**: Lets the ticket creator keep seeing their ticket after it is closed. They can read it but cannot send messages.
-    * <Badge stroke color="red">Disabled by default</Badge> **Keep Greeting**: Keeps the greeting message when the ticket is closed. The close message is posted underneath it instead of replacing it, so transcripts still have the greeting. See [Keep Greeting](/configuration/tickets/lifecycle#keep-greeting).
+  <Tab title="Claiming">
+    * <Badge stroke color="red">Disabled by default</Badge> **Allow Claim Takeovers**: lets support roles claim a ticket a <Badge stroke color="orange">Trainee</Badge> already claimed, taking it over. Falls back to global staff roles if the option has no support roles.
+    * <Badge stroke color="red">Disabled by default</Badge> **Keep Staff Visible On Claim**: support roles keep seeing a ticket after another staff member claims it.
+    * <Badge stroke color="red">Disabled by default</Badge> **Staff Can Speak On Claim**: support roles can still reply once a ticket is claimed. Needs `Keep Staff Visible On Claim`.
   </Tab>
-  <Tab title="Support">
-    Controls support visibility and permissions.
-    * **Support Roles**: Staff roles that should see/manage tickets from this option exclusively. If not set, global staff roles will be used. In [Thread Mode](/configuration/tickets/thread-mode), support roles are added to each ticket, and anyone with `Manage Threads` in the thread channel can see them.
-    * **Ticket Permissions**: Extra permissions given to visible support roles in tickets from this option. See [Ticket Permissions](#ticket-permissions).
-    * <Badge stroke color="red">Disabled by default</Badge> **Keep Staff Visible On Claim**: Lets option support roles keep seeing tickets even after they are claimed by another staff member.
-    * <Badge stroke color="red">Disabled by default</Badge> **Staff Can Speak On Claim**: Lets support roles continue replying even when a ticket is claimed. `Keep Staff Visible On Claim` must be enabled for this to work.
-    * <Badge stroke color="red">Disabled by default</Badge> **Allow Claim Takeovers**: Lets support roles claim a ticket that a <Badge stroke color="orange">Trainee</Badge> already claimed, taking it over from them. Falls back to global staff roles if the option has no support roles.
+  <Tab title="Closing">
+    * <Badge stroke color="red">Disabled by default</Badge> **Auto-Delete On Auto-Close**: lets the option's `Auto-Delete Timer` also run on tickets closed automatically for inactivity. When it's off, only tickets closed by a person are auto-deleted.
+    * <Badge stroke color="red">Disabled by default</Badge> **Close On Leave**: closes a ticket when its creator leaves the server, with the reason `"Ticket creator left the server."`.
+    * <Badge stroke color="green">Enabled by default</Badge> **Creator Can Close**: the ticket's creator can close it.
+    * <Badge stroke color="red">Disabled by default</Badge> **Keep Creator Visible**: the creator keeps seeing their ticket after it's closed. They can read it but can't send messages.
+    * <Badge stroke color="red">Disabled by default</Badge> **Keep Greeting**: keeps the greeting when the ticket closes. The close message is posted under it instead of replacing it, so transcripts still have the greeting. See [Keep Greeting](/configuration/tickets/lifecycle#keep-greeting).
   </Tab>
   <Tab title="Trainees">
-    Controls trainee visibility and permissions.
-    * **Trainee Roles**: Trainee roles that can visually see tickets from this option.
-    * **Ticket Permissions**: Extra permissions given to trainee roles in tickets from this option. See [Ticket Permissions](#ticket-permissions).
-    * <Badge stroke color="green">Enabled by default</Badge> **Keep Trainees Visible On Claim**: Lets trainee roles keep seeing tickets after they are claimed by another staff member.
-    * **Trainees Can Claim**: Allows trainees to claim tickets.
-    * **Trainees Can Close**: Allows trainees to close tickets.
-    * **Trainees Can Speak**: Allows trainees to reply in tickets by default.
+    * <Badge stroke color="red">Disabled by default</Badge> **Trainees Can Claim**: trainees can claim tickets.
+    * <Badge stroke color="red">Disabled by default</Badge> **Trainees Can Close**: trainees can close tickets.
+    * <Badge stroke color="red">Disabled by default</Badge> **Trainees Can Speak**: trainees can reply in tickets.
+    * <Badge stroke color="green">Enabled by default</Badge> **Keep Trainees Visible On Claim**: trainee roles keep seeing a ticket after another staff member claims it.
   </Tab>
 </Tabs>
 
+<Info>
+  In [Thread Mode](/configuration/tickets/thread-mode), the settings a thread can't use are left out of the menus and keep their values.
+</Info>
+
 ### Ticket Permissions
-`Member`, `Support`, and `Trainees` each have their own **Ticket Permissions** list. Any permission you select is allowed for that group in tickets opened from this option. These stay applied when the ticket is claimed, unclaimed, closed, reopened, or moved.
+The creator, support roles and trainee roles each have their own permissions list. Any permission you select is allowed for that group in this option's tickets. They stay applied when the ticket is claimed, unclaimed, closed, reopened, or moved.
 
 | Permission | What it allows |
 | ---------- | -------------- |
@@ -91,18 +118,25 @@ Option permissions are broken into three distinct groups:
 
 ---
 
-## Form
+## Ticket Buttons
 
-Attach an optional intake form prior to ticket creation.
+The **Edit a ticket button** menu edits the buttons on the option's tickets: `Claim`, `Close`, `Delete`, `Keep Open` and `Reopen`. Each one has its own:
+- **Label**
+- **Emoji**
+- **Color**
+- **Reason popup**: whether pressing it asks for a reason. Not available for `Keep Open`.
+
+`Keep Open` is shown on [close requests](/configuration/tickets/lifecycle#close-requests), next to a `Close` button that uses the option's own `Close` settings.
+
 <Info>
-  For full details on how to create forms, visit the [forms guide](/configuration/tickets/forms).
+  The `Delete` button always asks to confirm, even with the reason popup turned off, so a ticket isn't deleted by accident.
 </Info>
 
 ---
 
 ## Messages and Automations
 
-Messages dictate the literal output text at different points in the ticket workflow. You can easily utilize context variables inside of these.
+The **Edit a message** menu edits the messages sent at each point in a ticket's life. You can use variables in all of them.
 
 <Tip>Most message editors have an **Allowed Mentions** checkbox labeled `Roles`. Turn it on to let the message ping roles. Members mentioned in the message are always pinged.</Tip>
 
@@ -131,7 +165,7 @@ Messages dictate the literal output text at different points in the ticket workf
     * **Auto-Close Message**: optional message sent when this option closes a ticket automatically
     * **Auto-Close Timer**: optional per-option timer that closes tickets after author inactivity (set it between `1m` and `30d`)
     * **Auto-Delete Message**: optional message sent when this option automatically deletes a closed ticket
-    * **Auto-Delete Timer**: optional per-option timer that deletes closed ticket channels automatically. Set it to `0s` if you want the ticket to delete immediately after it is closed. Reopening or manually deleting the ticket clears that pending auto-delete. Tickets that were auto-closed are only auto-deleted if `Auto-Delete On Auto-Close` is enabled under `Permissions > Member`
+    * **Auto-Delete Timer**: optional per-option timer that deletes closed ticket channels automatically. Set it to `0s` if you want the ticket to delete immediately after it is closed. Reopening or manually deleting the ticket clears that pending auto-delete. Tickets that were auto-closed are only auto-deleted if `Auto-Delete On Auto-Close` is selected in the [Closing](#behavior) menu
     * **Cancel On Message**: when on, a message from anyone but a bot in a closed ticket that's waiting to auto-delete cancels the delete. It's off by default. See [Auto-Delete After Close](/configuration/tickets/lifecycle#automation)
     * **Inactivity Message**: reminder sent when the creator has gone quiet for too long
     * **Inactivity Timer**: how long to wait before sending the inactivity reminder
@@ -142,23 +176,6 @@ Messages dictate the literal output text at different points in the ticket workf
       * **Do Once**: send one alert per ticket, instead of one each time the creator is left waiting
   </Accordion>
   <Accordion title="Required Roles" icon="shield">
-    * **Required Roles Message**: <Tooltip headline="Ephemeral Messages" tip="Ephemeral messages are only visible to the user who triggered the command." cta="Learn more" href="https://support-apps.discord.com/hc/en-us/articles/26501839512855-Ephemeral-Messages-FAQ">Ephemeral</Tooltip> denial message shown when a member fails this option's required-role check (edited from the option's `Messages` section)
+    * **Required Roles Message**: <Tooltip headline="Ephemeral Messages" tip="Ephemeral messages are only visible to the user who triggered the command." cta="Learn more" href="https://support-apps.discord.com/hc/en-us/articles/26501839512855-Ephemeral-Messages-FAQ">Ephemeral</Tooltip> message shown when a member doesn't have the option's [required roles](#creator-permissions)
   </Accordion>
 </AccordionGroup>
-
----
-
-## Style
-
-Determines visual differences based on the parent panel type.
-
-**Both** allow you to configure the:
-- **Label**: The label shown on the button or dropdown.
-- **Emoji**: The emoji shown on the button or dropdown.
-- **Availability**: Whether the option is disabled or not.
-
-**Button panels** allow you to configure:
-- **Button Style**: The style/color of the button.
-
-**Dropdown panels** allow you to configure:
-- **Description**: Extra text shown under the dropdown label for more context.

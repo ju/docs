@@ -235,7 +235,7 @@ Use `/tickets closerequest` to ask the ticket creator if their ticket can be clo
 * Anyone who can close the ticket can send a request, except the ticket creator.
 * Tickets closed because the time ran out count as closed automatically, so they are only auto-deleted if `Auto-Delete On Auto-Close` is enabled on the option.
 
-Each option can have its own [Close Request message](/configuration/tickets/messages#close-request-message), and its own `Keep Open` button under [Button UX](/configuration/tickets/options#button-ux).
+Each option can have its own [Close Request message](/configuration/tickets/messages#close-request-message), and its own `Keep Open` button under [Ticket Buttons](/configuration/tickets/options#ticket-buttons).
 
 ---
 
@@ -332,7 +332,7 @@ Set up automation at the Option level to keep channels clean:
   <Accordion title="Keep Greeting" icon="hand-wave">
     A ticket's greeting is its first control message, the one with the `Close` and `Claim` buttons. By default, closing a ticket replaces it with the close message.
 
-    If `Keep Greeting` is enabled on the option (`Permissions > Member > Close Behavior`):
+    If `Keep Greeting` is enabled on the option (the option card's `Closing` menu):
     * Closing posts the close message as a new message under the greeting, and the close message gets the ticket's buttons.
     * The greeting only loses its buttons. The rest of it stays, and so does the transcript's copy.
     * Reopening and claiming then work from the close message as usual.
