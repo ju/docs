@@ -16,7 +16,7 @@ This command will open a Discord modal where you can specify the content of the 
 <CodeGroup>
 
 ```javascript Syntax
-/autoresponder add trigger:<trigger> reply:<True|False> delete:<True|False> ignore_command_check:<True|False> strict:<True|False> self_destruct:<number> ticket_form:<ticket_form_name>
+/autoresponder add trigger:<trigger> reply:<True|False> delete:<True|False> ignore_command_check:<True|False> strict:<True|False> self_destruct:<number> ticket_form:<ticket_form_name> cooldown:<duration>
 ```
 
 ```javascript Example
@@ -57,6 +57,9 @@ The following parameters can be used to customize the response
   <Accordion title="Ticket Form">
     The `ticket_form:` parameter restricts the responder to only reply inside tickets created from the specified [ticket form](/configuration/tickets/forms) names, separated by spaces.
   </Accordion>
+  <Accordion title="Cooldown">
+    The `cooldown:` parameter makes a member wait before the responder answers them again, like `30s`, `5m` or `1h`, up to `24h`. Other members aren't affected.
+  </Accordion>
 </AccordionGroup>
 
 ## Removing an Auto Responder
@@ -81,7 +84,11 @@ You can remove an auto responder with the `/autoresponder remove` command.
 
 ## Managing Auto Responders
 
-Use `/autoresponder menu` to view, add, or remove up to **1,500** auto responders (or pass `tickets:True` for ticket auto responders). Select the pencil button beside an auto responder to edit its reply, self-destruct timer, trigger options, role assignment and removal, allowed members or channels (**Allowed For**), and ticket forms.
+Use `/autoresponder menu` to view, add, or remove up to **1,500** auto responders (or pass `tickets:True` for ticket auto responders). Select the pencil button beside an auto responder to edit its reply, self-destruct timer, cooldown, trigger options, role assignment and removal, allowed members or channels (**Allowed For**), and ticket forms.
+
+<Tip>
+  **Cooldown** makes a member wait before the same auto responder answers them again, like `30s`, `5m` or `1h`, up to `24h`. Set it with `cooldown:` when adding, or with the pencil on the **Self Destruct** row; `0` turns it off. A member who tries too soon gets a short warning, and other members aren't affected.
+</Tip>
 
 <Warning>
   Be careful not to mix up trigger restrictions and auto responder roles: **Allowed For** limits **who** or **which channels** can use a trigger, while **Role Assignment** and **Role Removal** grant or remove roles **when** a trigger matches.
