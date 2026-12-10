@@ -27,6 +27,45 @@ This page lists updates to tickets, with the newest changes first. For the rest 
 
 ---
 
+## December 9, 2026
+
+### New Features
+
+- **Text Display** fields in [forms](/configuration/tickets/forms), for text between questions.
+- Each pick of a Role, User or Channel Select field has its own variables by number, like `.1.mention`, with `.count` for how many were picked.
+
+### Changed Behavior
+
+- Role, User and Channel Select fields take up to 25 picks.
+
+### Bug Fixes
+
+- A form pick's name is kept when its ticket message is sent.
+- Emojis from servers on other shards work on ticket panels and buttons.
+
+---
+
+## December 8, 2026
+
+### New Features
+
+- **Staff Reply alerts:** when a ticket's creator has waited on staff longer than the option's Alert Time, an alert pings the claimer, or else the option's support roles. Set it in the option's Staff Reply message, with Do Once for one alert per ticket. See [Staff Reply Alert](/configuration/tickets/lifecycle#automation).
+- Show it in your alert with `{ticket.staff_alert.mentions}`, `{ticket.awaiting_staff_since}` and `{ticket.option.staff_reply_time}`.
+- **Cancel On Message:** a message in a closed ticket that's waiting to auto-delete cancels the delete, and removes the auto-delete message. Find it in an option's Auto-Delete message.
+- `/tickets stats` shows **Average First Reply**: the average time from a ticket opening to its first staff reply, for the server and for each staff member.
+
+### Changed Behavior
+
+- `/tickets stats` is one message with four sections: **Overview**, **Summary**, **Options** and **Staff**.
+- `/tickets stats` reads today, months and years in your timezone, Eastern by default, and names it. Note times do too.
+- Ticket warnings on slash commands are cards, like on prefix.
+
+### Bug Fixes
+
+- The bot and ticket creators no longer show in the Staff section of `/tickets stats`.
+
+---
+
 ## December 7, 2026
 
 ### New Features
