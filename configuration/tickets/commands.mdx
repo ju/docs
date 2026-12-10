@@ -50,7 +50,7 @@ These commands let you configure the structure of the tickets system, as well as
     | Command | Description | Example |
     | --------| ----------- | ------- |
     | `/tickets stats [window] [member]` | Show ticket stats for the server, or workload stats for a staff member (e.g. `30m`, `2h`, `4h20m`, `3d`, `2w`, `today`, `all`). | `/tickets stats window:2w member:@bryce` |
-    | `/tickets list` | List all open tickets in the server. | `/tickets list` |
+    | `/tickets list` | Open the tickets card, with every open and closed ticket. | `/tickets list` |
 
     `/tickets stats` for the server has a dropdown with four sections:
     * **Overview**: the window's opened, closed, and open tickets, the top 3 staff, the top 5 options, **Average First Reply**, and **Average Rating**
@@ -64,6 +64,13 @@ These commands let you configure the structure of the tickets system, as well as
     <Info>Only staff work counts. Claiming, closing, or deleting your own ticket doesn't count, and bots, like bleed closing a ticket on a timer, are never listed.</Info>
     <Info>`today`, a year (`2026`), and a month (`03/2026`) start at midnight in your timezone, set with `/timezone set`, or Eastern time if you haven't set one. The timezone is shown next to the window.</Info>
     <Info>**Average First Reply** in `/tickets stats` is the average time from a ticket opening to its first staff reply. A staff member's stats count the tickets they answered first. Tickets opened before First Reply was added aren't counted.</Info>
+
+    `/tickets list` shows 10 tickets a page, the newest first, with who opened each one and when:
+    * **Open tickets** are shown first. Each one has a **Close** button and says who claimed it, if its option uses claiming.
+    * **Closed tickets** say who closed each one and when, and each one has a **Delete** button.
+    * **All tickets** shows both, and each ticket keeps its own button.
+
+    <Info>**Close** and **Delete** ask for a reason when that ticket's Close or Delete button does. **Delete** always asks you to confirm first.</Info>
   </Accordion>
 
   <Accordion title="Server Profiles" icon="id-card">
