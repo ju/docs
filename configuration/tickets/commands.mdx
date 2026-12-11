@@ -142,7 +142,7 @@ Each group of commands below has its own access rule.
     | --------| ----------- | ------- | ---- |
     | `/tickets delete [channel] [reason]` | Delete a ticket and its channel. | `/tickets delete channel:#case-1 reason:Spam` | |
     | `/tickets reopen [channel] [reason]` | Reopen a ticket. | `/tickets reopen channel:#case-1 reason:Actually needs help` | |
-    | `/tickets move [channel] [reason]` | Move a ticket to another option, or move a regular text channel to a category picked from a dropdown. | `/tickets move channel:#case-1 reason:escalated to billing` | For non-ticket channels: The user must have `Manage Channels`. |
+    | `/tickets move [channel] [reason]` | Move a ticket to another panel, option or category from a card, or move a regular text channel to a category picked from a dropdown. | `/tickets move channel:#case-1 reason:escalated to billing` | For non-ticket channels: The user must have `Manage Channels`. |
     | `/tickets transcript [channel] [id]` | Generate or refresh a ticket transcript, or fetch an existing one by case ID. | `/tickets transcript channel:#case-1` | |
     | `/tickets allow (target) [channel]` | Allow a user or role to view and send in a ticket. | `/tickets allow target:@bryce` | |
     | `/tickets access [channel]` | Manage a ticket's allowed members and roles, and its trainee permissions, on one card. | `/tickets access` | A page you can't use is hidden. Trainee Permissions needs a <Badge stroke color="red">Support</Badge> or <Badge stroke color="yellow">Staff</Badge> role, or `administrator`. |
