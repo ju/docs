@@ -4,120 +4,6 @@ description: What happens at each step of a ticket, and what runs on its own.
 icon: arrow-progress
 ---
 
-## Ticket Flow
-<Accordion title="Flowchart" icon="diagram-project">
-This flowchart shows every step a ticket can go through. You may need to zoom in.
-```mermaid
-flowchart TD
-
-    START([Ticket created]) --> O1
-
-    subgraph OPEN["Open"]
-        direction TB
-        O1[Record panel & option] --> O2{Blacklist / role check}
-        O2 -->|Blocked| OBLOCKED([Access denied])
-        O2 -->|Pass| O3[Create channel in category]
-        O3 --> O4[Grant creator access]
-        O4 --> O5[Save panel/option context]
-        O5 --> O6[Send greeting · start timers]
-    end
-
-    O6 --> ACTIVE([Ticket active])
-
-    ACTIVE --> CLAIM_IN([Staff claims])
-    ACTIVE --> MOVE_IN([Move initiated])
-    ACTIVE --> CLOSE_IN([Close initiated])
-    ACTIVE --> DELETE_IN([Delete initiated])
-
-    subgraph CLAIM["Claim"]
-        direction TB
-        CL1[Record claimer] --> CL2[Reduce channel visibility]
-        CL2 --> CL3{Keep Staff Visible on Claim?}
-        CL3 -->|Yes| CL4[Support roles stay visible]
-        CL3 -->|No| CL5{Option has support roles?}
-        CL5 -->|Yes| CL6[Option roles visible]
-        CL5 -->|No| CL7[Global staff roles visible]
-        CL4 & CL6 & CL7 --> CL8[Manual allows preserved]
-        CL8 --> CL9{Staff profile overrides?}
-        CL9 -->|Yes - apply non-blank fields| CL10[Profile: category / rename / message]
-        CL9 -->|No| CL11[Use option defaults]
-        CL10 & CL11 --> CL12[Move / rename if configured · send claim message]
-    end
-
-    CLAIM_IN --> CL1
-    CL12 --> CLAIMED([Ticket claimed])
-
-    CLAIMED --> UNCLAIM_IN([Staff unclaims])
-    CLAIMED --> MOVE_IN2([Move initiated])
-    CLAIMED --> CLOSE_IN2([Close initiated])
-    CLAIMED --> DELETE_IN2([Delete initiated])
-
-    subgraph UNCLAIM["Unclaim"]
-        direction TB
-        UC1[Clear claimer] --> UC2[Restore normal visibility]
-        UC2 --> UC3[Manual allows preserved]
-        UC3 --> UC4[Restore standard controls]
-    end
-
-    UNCLAIM_IN --> UC1
-    UC4 --> ACTIVE
-
-    subgraph MOVE["Move"]
-        direction TB
-        MV1[Update panel/option context] --> MV2[Preserve current claimer if claimed]
-        MV2 --> MV3[Record move reason]
-        MV3 --> MV4[Send move message · recalculate timers]
-        MV4 --> MV5{Channel drag - unique category match?}
-        MV5 -->|Yes - option / panel / overflow category| MV6[Auto-move triggered]
-        MV5 -->|No match or Uncategorized| MV7[No auto-move · keep existing claim]
-    end
-
-    MOVE_IN --> MV1
-    MOVE_IN2 --> MV1
-    MV6 & MV7 --> ACTIVE
-    MV6 & MV7 --> CLAIMED
-
-    subgraph CLOSE["Close"]
-        direction TB
-        CLS1[Mark closed · hide creator unless Keep Creator Visible] --> CLS2[Deny manual allows while closed]
-        CLS2 --> CLS3[Move to close category if configured]
-        CLS3 --> CLS4[Rename via close template if configured]
-        CLS4 --> CLS5[Record closer & reason]
-        CLS5 --> CLS6[Send close message / DM]
-    end
-
-    CLOSE_IN --> CLS1
-    CLOSE_IN2 --> CLS1
-    CLS6 --> CLOSED([Ticket closed])
-
-    CLOSED --> REOPEN_IN([Reopen initiated])
-    CLOSED --> DELETE_IN3([Delete initiated])
-
-    subgraph REOPEN["Reopen"]
-        direction TB
-        RO1[Mark open again] --> RO2[Restore creator access · previous category]
-        RO2 --> RO3[Restore manual allows hidden on close]
-        RO3 --> RO4[Record reopener & reason]
-        RO4 --> RO5[Send reopen message / DM]
-    end
-
-    REOPEN_IN --> RO1
-    RO5 --> ACTIVE
-
-    subgraph DELETE["Delete"]
-        direction TB
-        DL1[Mark deleted · record who & why] --> DL2[Generate or refresh transcript]
-        DL2 --> DL3[Log to log channel if configured]
-        DL3 --> DL4[Remove channel after configured delay]
-    end
-
-    DELETE_IN --> DL1
-    DELETE_IN2 --> DL1
-    DELETE_IN3 --> DL1
-    DL4 --> DELETED([Ticket deleted])
-```
-</Accordion>
-
 ## Lifecycle Actions
 
 <AccordionGroup>
@@ -345,8 +231,6 @@ Each option has its own automations:
 ## Transcripts
 
 A transcript is a saved copy of a ticket's messages, linked in your log channel.
-
-<Info>Transcripts are deleted 1 year after they're made, even if bleed leaves your server.</Info>
 
 **bleed can:**
 * Generate a transcript on demand.
