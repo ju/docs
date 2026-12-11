@@ -5,7 +5,7 @@ icon: message
 ---
 
 ## Overview
-The ticket system supports plain messages, embed blocks via `{embed}`, [components](/resources/scripting/components), variables, and conditional logic.
+The ticket system supports plain messages, [components](/resources/scripting/components), embed blocks via `{embed}`, variables, and conditional logic. Every default message is a components message, and the examples below are too.
 <Tip>A message left blank uses the default, the same one the editor shows at first.</Tip>
 
 ## Base Customization
@@ -13,25 +13,31 @@ The ticket system supports plain messages, embed blocks via `{embed}`, [componen
 <Callout icon="terminal" color="#658A95" iconType="regular">You can learn how to create your own embeds on the [Embeds](/resources/scripting/embeds) documentation page.</Callout>
 <Callout icon="images" color="#658A95" iconType="regular">Don't want to make your own? Check out our community-created [Showcase](https://discord.com/channels/721627270527188995/1306162710815313921) channel.</Callout>
 
-### Basic Embed Example
+### Basic Example
 
 ```txt
-{embed}
-$v{title: Ticket Intake}
-$v{description: A new ticket has been opened.}
-$v{field: Case && #{ticket.case} inline}
-$v{field: Creator && {ticket.creator.full} inline}
-$v{field: Option && {ticket.option.label} inline}
+{container}
+{content: ### Ticket Intake
+A new ticket has been opened.}
+{separator}
+{content: **Case:** #{ticket.case}
+**Creator:** {ticket.creator.full}
+**Option:** {ticket.option.label}}
+{controls}
+{/container}
 ```
 
 ### Form Submission Example
 
 ```txt
-{embed}
-$v{title: Ticket Intake}
-$v{description: A new ticket was opened with the submitted form info.}
-$v{field: User && {ticket.form.field.user} inline}
-$v{field: Reason && {ticket.form.field.reason}}
+{container}
+{content: ### Ticket Intake
+A new ticket was opened with the submitted form info.}
+{separator}
+{content: **User:** {ticket.form.field.user}
+**Reason:** {ticket.form.field.reason}}
+{controls}
+{/container}
 ```
 
 ### Allowed Mentions
@@ -132,15 +138,16 @@ other code here if nothing else matches
 
 ### Auto-Close Example
 ```txt
-{embed}
-$v{title: Ticket Closed}
-$v{description: This ticket has been closed.}
-
+{container}
+{content: ### Ticket Closed
+This ticket has been closed.}
 {if {ticket.closed_automatically} == yes}
-$v{message: This ticket was closed automatically due to inactivity.}
+{content: This ticket was closed automatically due to inactivity.}
 {else}
-$v{message: This ticket was closed by staff.}
+{content: This ticket was closed by staff.}
 {/if}
-
-$v{field: Reason && {ticket.reason.closed}}
+{separator}
+{content: **Reason:** {ticket.reason.closed}}
+{controls}
+{/container}
 ```

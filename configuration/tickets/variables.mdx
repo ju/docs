@@ -280,6 +280,7 @@ Timestamps usually come in three forms:
 * Use `ticket.form.field.<key>` for the display value users submitted.
 * Use `ticket.form.field.<key>.raw` when you need the raw stored value or selected ID.
 * `ticket.creator.*` is an alias of `ticket.author.*`.
+* A panel's message fills in `ticket.panel.*` and `ticket.controller.*` with that panel's values. Its default uses `{guild.name}`, `{ticket.panel.name}` and `{ticket.panel.maximum}`, so it stays right when the panel is renamed.
 * Use `ticket.reason.closed`, `ticket.reason.reopened`, and the other reason vars for lifecycle messages.
 * `ticket.requester`, `ticket.reason.requested`, and `ticket.closes_at` are only filled in on the Close Request message. Without a reason or a time they show `No Reason` and `Not Scheduled`, which `{if}` treats as empty.
 * `ticket.notes`, `ticket.notes.count`, and `ticket.notes.latest` are only filled in on a panel's log message. Everywhere else, or without any notes, they show `No Notes` and `0`, which `{if}` treats as empty.
