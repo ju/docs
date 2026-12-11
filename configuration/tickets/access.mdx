@@ -64,24 +64,24 @@ Support visibility is controlled per option. If an option does not define suppor
     <CodeGroup>
 
 ```javascript Syntax
-/tickets allow add target:<member|role> channel:<channel>
+/tickets allow target:<member|role> channel:<channel>
 ```
 
 ```javascript Example
-/tickets allow add target:@bryce
-/tickets allow add target:@Helper channel:#ticket-123
+/tickets allow target:@bryce
+/tickets allow target:@Helper channel:#ticket-123
 ```
 
 </CodeGroup>
 
   </Accordion>
 
-  <Accordion title="Allow List" icon="list-ol">
-    Shows the members and roles let into the current ticket, or the ticket specified, by hand. Press **Add** to let in up to 25 at once (members only in a thread ticket), or **Remove** to take some out.
+  <Accordion title="Ticket Access" icon="list-ol">
+    Shows the members and roles let into the current ticket, or the ticket specified, by hand. Press **Add** to let in up to 25 at once (members only in a thread ticket), or **Remove** to take some out. Pick **Trainee Permissions** in the dropdown to manage the ticket's trainees on the same card. A page you can't use is hidden.
     <CodeGroup>
 
 ```javascript Syntax
-/tickets allow list channel:<channel>
+/tickets access channel:<channel>
 ```
 
 </CodeGroup>

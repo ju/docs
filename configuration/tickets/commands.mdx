@@ -144,14 +144,14 @@ Each group of commands below has its own access rule.
     | `/tickets reopen [channel] [reason]` | Reopen a ticket. | `/tickets reopen channel:#case-1 reason:Actually needs help` | |
     | `/tickets move [channel] [reason]` | Move a ticket to another option, or move a regular text channel to a category picked from a dropdown. | `/tickets move channel:#case-1 reason:escalated to billing` | For non-ticket channels: The user must have `Manage Channels`. |
     | `/tickets transcript [channel] [id]` | Generate or refresh a ticket transcript, or fetch an existing one by case ID. | `/tickets transcript channel:#case-1` | |
-    | `/tickets allow add (target) [channel]` | Allow a user or role to view and send in a ticket. | `/tickets allow add target:@bryce` | |
-    | `/tickets allow list [channel]` | List a ticket's allowed members and roles, with Add and Remove. | `/tickets allow list` | |
+    | `/tickets allow (target) [channel]` | Allow a user or role to view and send in a ticket. | `/tickets allow target:@bryce` | |
+    | `/tickets access [channel]` | Manage a ticket's allowed members and roles, and its trainee permissions, on one card. | `/tickets access` | A page you can't use is hidden. Trainee Permissions needs a <Badge stroke color="red">Support</Badge> or <Badge stroke color="yellow">Staff</Badge> role, or `administrator`. |
     | `/tickets deny (target) [channel]` | Remove a user or role from a ticket. | `/tickets deny target:@bryce` | |
     | `/tickets rename (name) [channel]` | Rename a ticket channel, or rename any text channel if you have Manage Channels. | `/tickets rename name:closed-case-1 channel:#case-1` | For non-ticket channels: The user must have `Manage Channels`. |
 
     <Info>
       **Extra notes:**
-      - `/tickets allow add` and `/tickets deny` require the bot to have `Manage Channels`.
+      - `/tickets allow` and `/tickets deny` require the bot to have `Manage Channels`.
       - `/tickets delete` is strict for trainees. A trainee cannot delete a ticket.
       - `/tickets delete` deletes the ticket right away without a confirmation, and replies with the delete countdown. The `Delete` button inside a ticket still asks first.
       - `/tickets rename` supports [ticket variables](/configuration/tickets/variables) in tickets, like `refund-{ticket.author.name}`.
@@ -193,9 +193,7 @@ Each group of commands below has its own access rule.
 
     | Command | Description | Example |
     | --------| ----------- | ------- |
-    | `/tickets trainee grant (target) [permissions] [channel]` | Grant trainee `speak`, `claim`, `close`, or `all` permissions for a ticket (grants all three if `permissions` is left empty). | `/tickets trainee grant target:@bryce permissions:claim` |
-    | `/tickets trainee revoke (target) [permissions] [channel]` | Revoke trainee `speak`, `claim`, `close`, or `all` permissions for a ticket. | `/tickets trainee revoke target:@bryce permissions:claim` |
-    | `/tickets trainee list [channel]` | List a ticket's trainee permissions. Press the pencil beside one to change theirs. | `/tickets trainee list` |
+    | `/tickets access [channel]` | Pick **Trainee Permissions** to see each trainee's `Speak`, `Claim` and `Close`. Press **Add** to grant them, the pencil beside one to change theirs, or **Remove** to take them all off. | `/tickets access` |
   </Accordion>
 </AccordionGroup>
 
