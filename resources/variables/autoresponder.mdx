@@ -25,6 +25,21 @@ These variables can be used in auto responder messages, which are set with the [
 | `{guild.name}`        | The server's name                          |
 | `{date.now}`          | The current date in the server's time zone |
 
+## Cooldown Message
+
+An auto responder's **Cooldown Message** is sent to a member who uses it again before its cooldown ends. It can use every variable above, and these two.
+
+| Variable               | Output                                              |
+| ---------------------- | --------------------------------------------------- |
+| `{cooldown.remaining}` | The time the member has left, like `4 minutes`       |
+| `{cooldown.duration}`  | The auto responder's whole cooldown, like `5 minutes` |
+
+```
+{container}
+{content: Slow down {user.mention}, try again in **{cooldown.remaining}**}
+{/container}
+```
+
 ## Ticket Variables
 
 An auto responder can also use the [ticket variables](/configuration/tickets/variables).

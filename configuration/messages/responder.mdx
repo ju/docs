@@ -87,7 +87,7 @@ You can remove an auto responder with the `/autoresponder remove` command.
 Use `/autoresponder menu` to view, add, or remove up to **1,500** auto responders (or pass `tickets:True` for ticket auto responders). Select the pencil button beside an auto responder to edit its reply, self-destruct timer, cooldown, trigger options, role assignment and removal, allowed members or channels (**Allowed For**), and ticket forms.
 
 <Tip>
-  **Cooldown** makes a member wait before the same auto responder answers them again, like `30s`, `5m` or `1h`, up to `24h`. Set it with `cooldown:` when adding, or with the pencil on the **Self Destruct** row; `0` turns it off. A member who tries too soon gets a short warning, and other members aren't affected.
+  **Cooldown** makes a member wait before the same auto responder answers them again, like `30s`, `5m` or `1h`, up to `24h`. Set it with `cooldown:` when adding, or with the pencil on the **Self Destruct** row; `0` turns it off. A member who tries too soon gets a short warning, and other members aren't affected. To send your own warning instead, fill in **Cooldown Message** on the same form, with `{cooldown.remaining}` for the time left; leave it empty for the default.
 </Tip>
 
 <Warning>
