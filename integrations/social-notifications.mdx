@@ -6,9 +6,9 @@ icon: bells
 
 ## Supported Platforms
 
-There are nine social notification commands, each with the same subcommands.
+There are ten social notification commands, each with the same subcommands.
 
-- **TikTok** - Dispatched whenever a new video is uploaded.
+- **TikTok** - Dispatched whenever a new video or story is uploaded.
 - **Instagram** <Badge stroke color="yellow" icon="medal">Tier 3</Badge> - Dispatched whenever a new post or story is uploaded.
 - **YouTube** - Dispatched whenever a new video or short is uploaded.
 - **Twitter / X** (`/social x`) - Dispatched whenever a new tweet is posted by a user.
@@ -16,10 +16,11 @@ There are nine social notification commands, each with the same subcommands.
 - **SoundCloud** - Dispatched whenever an artist releases a song or album.
 - **Pinterest** - Dispatched whenever a new pin is saved to a board.
 - **Twitch** & **Kick** - Dispatched whenever a streamer goes live.
+- **Bluesky** - Dispatched whenever a new post is made by an account.
 
 ## Commands
 
-The following examples use YouTube, but the same `add`, `remove`, and `menu` subcommands apply to the other social notification platforms (with platform-specific option names such as `handle` for X, `streamer` for Twitch/Kick, `username` for Instagram/TikTok/SoundCloud, `name` for Subreddit, and `user` plus an optional `board` for Pinterest). Leave `board` empty to follow all pins.
+The following examples use YouTube, but the same `add`, `remove`, and `menu` subcommands apply to the other social notification platforms (with platform-specific option names such as `handle` for X and Bluesky, `streamer` for Twitch/Kick, `username` for Instagram/TikTok/SoundCloud, `name` for Subreddit, and `user` plus an optional `board` for Pinterest). Leave `board` empty to follow all pins.
 
 <AccordionGroup>
     <Accordion title="Creating a new feed">
@@ -54,7 +55,7 @@ The following examples use YouTube, but the same `add`, `remove`, and `menu` sub
     <Accordion title="Managing Feeds">
         Use `/social youtube menu` (or the matching `menu` command for another platform, such as `/social tiktok menu` or `/social instagram menu`) to view, add, or remove monitored feeds, customize notification messages and pingable mentions via **Messages** (or **Options** on Pinterest and Subreddit), change platform options, and clear feed settings.
         <Info>
-          Feed limits per server vary by platform: **YouTube**, **Twitch**, **Kick**, and **Pinterest** support up to **45** feeds; **SoundCloud** up to **35**; **X** up to **8**; **Instagram** and **Subreddit** up to **5**; and **TikTok** up to **2**. Adding an Instagram feed (including via `/social instagram menu`) requires a [Tier 3 subscription](/overview/donator-perks), and customizing or clearing **TikTok** notification messages requires a [Tier 2 subscription](/overview/donator-perks).
+          Feed limits per server vary by platform: **YouTube**, **Twitch**, **Kick**, **Pinterest** and **Bluesky** support up to **45** feeds; **SoundCloud** up to **35**; **X** up to **8**; **Instagram** and **Subreddit** up to **5**; and **TikTok** up to **2**. Adding an Instagram feed (including via `/social instagram menu`) requires a [Tier 3 subscription](/overview/donator-perks), and customizing or clearing **TikTok** notification messages requires a [Tier 2 subscription](/overview/donator-perks).
         </Info>
         <Tip>
         When customizing notification messages, enable the **pingable** option if you want a role or user mention in the message to notify them.
@@ -104,11 +105,35 @@ Platform-specific feed options are managed inside each platform's `menu` command
         ```
         </CodeGroup>
     </Accordion>
+    <Accordion title="TikTok Stories">
+        Toggle notifications for a user's TikTok stories with the **Stories** option in `/social tiktok menu`. It is off for a new feed, and it applies to every feed of that account in the server, like **Live**. When you turn it on, every story that is still up is posted, oldest first.
+        <CodeGroup>
+        ```javascript Syntax
+        /social tiktok menu
+        ```
+        </CodeGroup>
+    </Accordion>
     <Accordion title="Instagram Stories">
         Toggle notifications for a user's Instagram stories in `/social instagram menu`.
         <CodeGroup>
         ```javascript Syntax
         /social instagram menu
+        ```
+        </CodeGroup>
+    </Accordion>
+    <Accordion title="Bluesky Reposts">
+        Toggle notifications for an account's reposts in `/social bluesky menu`. It is on for a new feed. A repost shows the original author at the top and who reposted it at the bottom.
+        <CodeGroup>
+        ```javascript Syntax
+        /social bluesky menu
+        ```
+        </CodeGroup>
+    </Accordion>
+    <Accordion title="Bluesky Thread Replies">
+        Toggle notifications for an account's replies in its own threads in `/social bluesky menu`. It is off for a new feed, so only the first post of a thread is posted. When it is on, each of the account's replies in that thread is posted as its own message, up to **50** per thread. Replies to other people are never posted.
+        <CodeGroup>
+        ```javascript Syntax
+        /social bluesky menu
         ```
         </CodeGroup>
     </Accordion>
@@ -135,6 +160,16 @@ This is because the channel isn't a known result on YouTube. If this happens, yo
 Most social notifications are monitored at an interval.
 This can cause a slight delay in the notification being dispatched, however **YouTube** and **Twitch**
 notifications should be dispatched instantly whenever a new video or stream goes live.
+
+</Card>
+
+<Card title="Bluesky Handles" icon="at">
+The `handle` option takes a handle (such as `name.bsky.social`), a name without a dot (read as `name.bsky.social`), or a `bsky.app/profile/...` link. A feed keeps working if the account changes its handle.
+
+</Card>
+
+<Card title="Bluesky Adult Posts" icon="triangle-exclamation">
+A Bluesky post labeled as adult content is only posted in a channel marked as NSFW. In any other channel, it is skipped.
 
 </Card>
 

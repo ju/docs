@@ -20,6 +20,29 @@ These variables can be used in the level-up message, which is set with the penci
 | ------------------ | ---------------------- |
 | `{level.new_rank}` | The member's new level |
 | `{level.user_xp}`  | The member's total XP  |
+| `{level.image}`    | The level up picture   |
+
+## Level Up Image
+
+bleed's default level up message always has the level up picture under it, such as "Reached Level 13". A message you write only shows the picture where it uses `{level.image}`. It is never added on its own.
+
+- In an embed, put it where a picture goes, such as `{image: {level.image}}` or `{thumbnail: {level.image}}`. In a [components](/resources/scripting/components) message, put it in a thumbnail or a media gallery.
+- In a raw text message, the picture is sent as a file under the text.
+- Written in an embed's or a components message's text, it is taken out and shows nothing.
+- If **Level Up Image** is turned off, `{level.image}` is empty. The embed has no image, but the message is still sent.
+
+## Voice Levels
+
+Voice levels have their own level up message, set in the **Voice Message** field of the same form. It uses the same variables, with these differences:
+
+- `{level.new_rank}` is the member's voice level, and `{level.user_xp}` is their voice XP.
+- `{level.image}` reads "Reached Voice Level 13".
+- `{channel.*}` is the voice channel the member is in, while they are in one.
+- If nothing is written, bleed sends "Good job, name! You're now **Voice Level 13** in Server".
+
+## Messages for One Level
+
+Any level up to **500** can have its own message, for chat and for voice separately, set with **Level Messages** on `/levels config`. A level's own message replaces the server's level up message at that level, and uses the same variables.
 
 ## Most Used
 

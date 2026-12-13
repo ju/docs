@@ -149,6 +149,7 @@
               {
                 "group": "Social Feeds",
                 "pages": [
+                  "resources/variables/bluesky",
                   "resources/variables/instagram",
                   "resources/variables/kick",
                   "resources/variables/pinterest",

@@ -4,7 +4,7 @@ description: "Variables for TikTok feed messages."
 icon: "tiktok"
 ---
 
-These variables can be used in the TikTok feed message, which is sent with each new post or live from a TikTok account. The message is set with `/social tiktok menu`, under **Messages**. It can be raw text, [components](/resources/scripting/components) or an [embed](/resources/scripting/embeds).
+These variables can be used in the TikTok feed message, which is sent with each new post, story or live from a TikTok account. The message is set with `/social tiktok menu`, under **Messages**. It can be raw text, [components](/resources/scripting/components) or an [embed](/resources/scripting/embeds).
 
 <Info>
   Every `{guild.*}`, `{date.*}` and `{time.*}` variable on the [variables](/resources/scripting/variables) page can be used, but `{channel.*}` variables cannot.
@@ -31,6 +31,8 @@ These variables can be used in the TikTok feed message, which is sent with each 
 ## Notes
 
 - For a live, `{tiktok.caption}` is the stream's title, or `<name> is now live!` if it has none, and `{tiktok.image}` is the live's cover. `{tiktok.views}`, `{tiktok.likes}` and `{tiktok.created_at}` are empty.
+- For a story, `{tiktok.url}` is the account's page, since a story has no lasting link of its own. `{tiktok.image}` is the story's first photo or the video's cover. `{tiktok.views}` and `{tiktok.likes}` are empty.
+- Stories are only posted while the feed's **Stories** option is on. Each story is posted once.
 - When a live ends, bleed updates its own card. A message that replaced the card is left as it is.
 
 ## Format

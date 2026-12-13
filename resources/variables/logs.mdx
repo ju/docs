@@ -60,12 +60,12 @@ In the tables below, **Moderator** means `{log.moderator}`, `{log.moderator.name
     | Event               | Extra variables                                  |
     | ------------------- | ------------------------------------------------ |
     | Message Delete      | `{log.content}`                                  |
-    | Message Bulk Delete | `{log.count}`                                    |
+    | Message Bulk Delete | Moderator, `{log.count}`                         |
     | Message Edit        | `{log.before}` `{log.after}` `{log.message.url}` |
     | Message Pinned      | Audit, Member, `{log.message.url}`               |
     | Message Unpinned    | Audit, Member, `{log.message.url}`               |
 
-    - `{log.content}` is the deleted message's text, and `{log.count}` is how many messages were deleted.
+    - `{log.content}` is the deleted message's text, and `{log.count}` is how many messages were deleted. In **Message Bulk Delete**, Moderator is whoever purged the messages, with bleed or another bot (possibly empty).
     - `{log.before}` and `{log.after}` are the message's text before and after the edit.
     - In **Message Pinned** and **Message Unpinned**, Member is the message's author, and `{user.*}` is who pinned or unpinned it.
   </Accordion>
@@ -80,15 +80,18 @@ In the tables below, **Moderator** means `{log.moderator}`, `{log.moderator.name
     | Server Avatar Change | `{log.before}` `{log.after}`      |
     | Member Banned        | Audit                             |
     | Member Unbanned      | Audit                             |
+    | Member Kicked        | Audit                             |
+    | Member Prune         | Audit, `{log.count}` `{log.days}` |
     | Boost Start          | `{log.count}`                     |
     | Boost End            | `{log.count}`                     |
     | Bot Added            | Audit, `{log.bot}` `{log.bot.id}` |
 
     - `{log.before}` and `{log.after}` are the old and new nickname, or the old and new server avatar URL (possibly empty).
     - `{log.until}` is when the timeout ends, as a Discord timestamp (possibly empty).
-    - `{log.count}` is the server's boost count.
+    - In **Member Prune**, `{log.count}` is how many members were pruned and `{log.days}` is how many days they were inactive for. `{user.*}` is who pruned them, and each pruned member also gets their own **Member Leave** post.
+    - In **Boost Start** and **Boost End**, `{log.count}` is the server's boost count.
     - `{log.bot}` is the added bot's mention, and `{log.bot.id}` is its ID. In **Bot Added**, `{user.*}` is who added it.
-    - Bans and unbans made with bleed are posted as a case in the Mod Log instead. You can customize those with a [Mod Log message](#mod-log-messages).
+    - **Member Kicked** and **Member Prune** are off until you turn them on. **Member Kicked** is a kick from Discord or another bot. Kicks, bans and unbans made with bleed are posted as a case in the Mod Log instead. You can customize those with a [Mod Log message](#mod-log-messages).
   </Accordion>
   <Accordion title="Voice">
     | Event         | Extra variables              |
@@ -353,7 +356,7 @@ Every other shared variable can be found on the [variables](/resources/scripting
 
 These variables can be used in Mod Log messages, which replace the text of bleed's case card in your Mod Log channel. You can set them with the **Mod Log Message** setting on the **Moderation** page of the `/settings config` command. The message can be raw text, [components](/resources/scripting/components) or an [embed](/resources/scripting/embeds).
 
-You can write one message for **All Cases**, one for each case type, one for **Antinuke** and **Antiraid** cases, and one for each alert. A case uses its own type's message first, then the **All Cases** message, then bleed's card. Antinuke and Antiraid cases use their system's message instead of their type's. An alert only uses its own message, never **All Cases**.
+You can write one message for **All Cases**, one for each case type, one for **Antinuke** and **Antiraid** cases, and one for each alert (**Nuke Alert**, **Permission Alert**, **Mass Join**, **Raid Lockdown** and **Raid Removal**). A case uses its own type's message first, then the **All Cases** message, then bleed's card. Antinuke and Antiraid cases use their system's message instead of their type's. An alert only uses its own message, never **All Cases**.
 
 <Info>
   `{user.*}` is the member the case or alert is about. When it is about nobody, such as a **Mass Join** or **Raid Lockdown** alert, `{user.*}` is bleed. Every `{guild.*}`, `{date.*}` and `{time.*}` variable on the [variables](/resources/scripting/variables) page can be used. Mod Log messages never ping anyone.
@@ -395,7 +398,7 @@ These variables can be used in the messages for **All Cases**, every case type (
 
 ### Alerts
 
-Alerts are posted once for a whole nuke or raid, without a case number.
+Alerts are posted once for a whole nuke or raid, without a case number. **Raid Removal** is posted once for each time the raid command is run.
 
 | Alert            | Extra variables                                                                                           |
 | ---------------- | --------------------------------------------------------------------------------------------------------- |
@@ -403,9 +406,11 @@ Alerts are posted once for a whole nuke or raid, without a case number.
 | Permission Alert | `{log.action}` `{log.name}`                                                                               |
 | Mass Join        | `{log.count}` `{log.threshold}` `{log.window}` `{log.action}`                                             |
 | Raid Lockdown    | `{log.count}` `{log.action}`                                                                              |
+| Raid Removal     | `{log.count}` `{log.action}` `{log.window}` `{log.moderator}` `{log.reason}` `{log.failed}`               |
 
 - In **Nuke Alert**, `{user.*}` is the member who was caught. `{log.action}` is what they did and what bleed did about it, `{log.count}` is how many actions were caught, `{log.threshold}` is the module's threshold, `{log.window}` is the time they were caught in (e.g. `20s`), and `{log.module}` is the module's name. When the vanity URL is changed, `{log.before}` and `{log.after}` are the old and new vanity code.
 - In **Permission Alert**, `{user.*}` is the member who changed the role. `{log.action}` is what was done, and `{log.name}` is the role's name.
 - In **Mass Join**, `{log.count}` is how many members joined, `{log.threshold}` is the threshold, and `{log.action}` is what bleed did to new members, or `None`. `{log.window}` is empty.
 - In **Raid Lockdown**, `{log.count}` is how many channels were locked, and `{log.action}` is `Locked`.
+- In **Raid Removal**, `{user.*}` is who ran `/antiraid raid`. `{log.count}` is how many members were removed, `{log.action}` is `Kicked` or `Banned`, `{log.window}` is how far back it looked (e.g. `5 minutes`), `{log.moderator}` is the mention of who ran it, `{log.reason}` is the reason, and `{log.failed}` is how many members could not be removed. A `raid-members.txt` file on the post lists every member by name and ID.
 - A variable an alert has no value for is filled empty.
