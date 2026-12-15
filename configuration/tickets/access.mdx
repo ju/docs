@@ -19,7 +19,7 @@ Support visibility is controlled per option. If an option does not define suppor
 <Callout icon="earth" color="#658A95" iconType="regular">These commands apply to all tickets in a guild and are not per-ticket-specific.</Callout>
 
 <AccordionGroup>
-  <Accordion title="Blacklist Member or Role" icon="user-minus">
+  <Accordion title="Add or remove" icon="user-minus">
     Toggles a member or role on or off the ticket blacklist. Blacklisted users or users with a blacklisted role cannot open tickets.
     <CodeGroup>
 
@@ -38,7 +38,7 @@ Support visibility is controlled per option. If an option does not define suppor
 
   </Accordion>
 
-  <Accordion title="Blacklist List" icon="list-ol">
+  <Accordion title="View the list" icon="list-ol">
     Run `/tickets blacklist` without any arguments to open the blacklist card, listing the members and roles that can't open tickets. Use **Add** to blacklist up to 25 members and roles at once, and **Remove** to take entries off. **Search** shows only the entries whose name or ID matches what you provide. To blacklist a raw ID, provide it as `target:`.
     <CodeGroup>
 
@@ -59,7 +59,7 @@ Support visibility is controlled per option. If an option does not define suppor
 </Note>
 
 <AccordionGroup>
-  <Accordion title="Allow member or role" icon="user-plus">
+  <Accordion title="Allow" icon="user-plus">
     Explicitly lets a user or a role view and send messages in the current ticket or the ticket specified while it is open.
     <CodeGroup>
 
@@ -76,7 +76,7 @@ Support visibility is controlled per option. If an option does not define suppor
 
   </Accordion>
 
-  <Accordion title="Ticket Access" icon="list-ol">
+  <Accordion title="View access" icon="list-ol">
     Shows the members and roles let into the current ticket, or the ticket specified, by hand. Press **Add** to let in up to 25 at once (members only in a thread ticket), or **Remove** to take some out. Pick **Trainee Permissions** in the dropdown to manage the ticket's trainees on the same card. A page you can't use is hidden.
     <CodeGroup>
 
@@ -88,7 +88,7 @@ Support visibility is controlled per option. If an option does not define suppor
 
   </Accordion>
   
-  <Accordion title="Deny Member or Role" icon="user-xmark">
+  <Accordion title="Deny" icon="user-xmark">
     Removes a user or role's explicit ticket access to the current ticket or the ticket specified.
     <CodeGroup>
 

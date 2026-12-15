@@ -6,11 +6,7 @@ icon: party-horn
 
 ## Starting a Giveaway
 
-You can start a giveaway with the `/giveaways start` command.
-
-<Info>
-  A giveaway needs a `prize` and a `duration`, unless its preset has them. Every other parameter is optional. The defaults are `1` winner, the current channel, `🎉`, and the server's entry mode (`reaction` or `button`, defaulting to `reaction`). You can also pass a `preset` (other options override it) or custom embed/components scripts for `message`, `end_message`, and `win_message`, or customize giveaways afterward in `/giveaways menu`.
-</Info>
+You can start a giveaway with the `/giveaways start` command. Only the `prize` and `duration` are required, unless the preset you choose has them.
 
 <CodeGroup>
 ```javascript Syntax
@@ -22,6 +18,21 @@ You can start a giveaway with the `/giveaways start` command.
 ```
 
 </CodeGroup>
+
+| Option | What it does | Default |
+| --- | --- | --- |
+| `prize` | What the winners get | Required |
+| `duration` | How long the giveaway runs, such as `24h` | Required |
+| `winners` | How many members win | `1` |
+| `channel` | The channel the giveaway is posted in | The current channel |
+| `emoji` | The emoji members enter with | `🎉` |
+| `entry` | Whether members enter with a reaction or a button | Your server's entry mode |
+| `preset` | A saved preset to start from. Any other option you fill in overrides it | None |
+| `message`, `end_message`, `win_message` | Your own [components](/resources/scripting/components) or [embed](/resources/scripting/embeds) messages | bleed's messages |
+
+<Warning>
+  A custom `message` must include `{giveaway.prize}`. You can learn more on the [Giveaways variables](/resources/variables/giveaways#required-variables) page.
+</Warning>
 <br />
 <Frame>
     <img src="/images/miscellaneous/giveaway/start.png" />

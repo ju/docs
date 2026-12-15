@@ -14,6 +14,14 @@ These variables can be used in a giveaway's Message, End Message and Win Message
   Variables must be written exactly as shown, without any spaces inside the brackets. Misspelled variables will not cause an error. They will appear as raw text instead.
 </Warning>
 
+## Required Variables
+
+A giveaway's Message cannot be saved without `{giveaway.prize}`, wherever it is set: in `/giveaways start`, in `/giveaways menu` or in a preset. If it is missing, bleed replies "Your **message** needs `{giveaway.prize}`" and keeps your old message. The End Message and Win Message have no required variables.
+
+<Info>
+  A preset saved before December 13, 2026 without `{giveaway.prize}` in its Message cannot start a giveaway until its Message is fixed.
+</Info>
+
 ## Giveaway
 
 | Variable                     | Output                                                              |

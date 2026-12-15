@@ -396,6 +396,10 @@ These variables can be used in the messages for **All Cases**, every case type (
 | `{log.duration}`       | How long the punishment lasts (possibly empty)                      |
 | `{log.module}`         | The Antinuke or Antiraid module that made the case (possibly empty) |
 
+#### Required Variables
+
+A case message cannot be saved unless it says who the case is about, with `{log.member}`, `{user}`, `{user.mention}` or `{user.name}`. `{log.member.id}` and `{user.id}` alone do not count. If none is used, bleed replies "Your **mod log message** needs `{log.member}`" and keeps your old message. Alert messages have no required variables.
+
 ### Alerts
 
 Alerts are posted once for a whole nuke or raid, without a case number. **Raid Removal** is posted once for each time the raid command is run.

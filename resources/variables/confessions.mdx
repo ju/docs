@@ -14,6 +14,19 @@ These variables can be used in the confession message, which is set with the pen
   Variables must be written exactly as shown, without any spaces inside the brackets. Misspelled variables will not cause an error. They will appear as raw text instead.
 </Warning>
 
+## Required Variables
+
+A confession message cannot be saved without these variables. If one is missing, bleed replies "Your **confession message** needs `{confession.text}`" and keeps your old message.
+
+| Message           | Required                             |
+| ----------------- | ------------------------------------ |
+| Raw text or embed | `{confession.text}`                  |
+| Components        | `{confession.text}` and `{controls}` |
+
+<Info>
+  A message saved before December 13, 2026 without `{confession.text}` is sent in bleed's default look until it is fixed. Previewing it shows what is missing.
+</Info>
+
 ## Confession
 
 | Variable              | Output                                                  |
@@ -36,5 +49,5 @@ These variables can be used in the confession message, which is set with the pen
 </Warning>
 
 <Tip>
-  In a components message, use `{controls}` to place the **Report** button, or `{controls && side}` to place it beside a block of text. `{controls}` is a spot in the script, not a variable.
+  In a components message, `{controls}` is required. Use it to place the **Report** button, or `{controls && side}` to place it beside a block of text. `{controls}` is a spot in the script, not a variable.
 </Tip>

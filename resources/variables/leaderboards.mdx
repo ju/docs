@@ -14,6 +14,10 @@ These variables can be used in the leaderboard message, which is set with the **
   Variables must be written exactly as shown, without any spaces inside the brackets. Misspelled variables will not cause an error. They will appear as raw text instead.
 </Warning>
 
+## Required Variables
+
+A leaderboard message cannot be saved without at least one place, which is any [rank](#ranks) variable such as `{user.first.mention}` or `{proper(user.third.hour_count)}`. Showing only first place is enough. `{user.mention}` and `{user.name}` do not count. If no place is shown, bleed replies "Your **leaderboard message** needs at least one place, like `{user.first.mention}`" and keeps your old message.
+
 ## Leaderboard
 
 | Variable                  | Output                                                       |
