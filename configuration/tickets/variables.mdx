@@ -54,6 +54,10 @@ You can also use other variables from the [scripting variables](/resources/scrip
     | `{ticket.awaiting_staff_since}` | When the ticket started waiting on staff, or `Not Waiting` |
     | `{ticket.awaiting_staff_since.raw}` | When the ticket started waiting on staff (unix), or `0` |
     | `{ticket.staff_alert.mentions}` | Who a staff reply alert is for: the claimer, or else the support roles. Only in the Staff Reply message |
+    | `{ticket.hours}` | The option's Open Hours with your server's timezone, like `Mon-Fri 9:00-17:00 (EST)`, or `Always Open`. Only in the Open Hours message |
+    | `{ticket.hours.opens}` | When the Open Hours next open, or `Now`. Only in the Open Hours message |
+    | `{ticket.hours.opens.raw}` | When the Open Hours next open (unix) |
+    | `{ticket.hours.opens.short}` | When the Open Hours next open (short) |
     | `{ticket.auto_delete_after_close}` | The auto-delete delay (seconds) |
     | `{ticket.auto_delete_after_close.human}` | The auto-delete delay (formatted) |
     | `{ticket.auto_delete_at}` | The scheduled auto-delete time |

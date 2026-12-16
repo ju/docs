@@ -186,6 +186,18 @@ Each option has its own automations:
     * It pings the claimer if the ticket is claimed, otherwise the option's support roles. With neither, it is posted without a ping.
     * With `Do Once` on, the ticket gets one alert until it is reopened.
     * Closing, reopening or deleting the ticket ends the wait.
+    * An alert due outside the option's [Open Hours](#automation) waits until they open.
+  </Accordion>
+
+  <Accordion title="Open Hours" icon="business-time">
+    If the option has Open Hours:
+    * Hours are a line each, like `Mon-Fri 9:00-17:00` and `Sat 10:00-14:00`, in your server's timezone, set in `/settings config`. Without one, they're in UTC.
+    * Write days as `Mon` to `Sun` or in full, as ranges (`Mon-Fri`), as lists (`Sat, Sun`), or as `daily`, `weekdays` or `weekends`.
+    * Write times as `9`, `9:00` or `9am`. Put several ranges on one line with commas, like `Mon-Fri 9:00-12:00, 13:00-17:00`.
+    * A range past midnight, like `Fri 22:00-2:00`, belongs to the day it starts on.
+    * Outside the hours, a ticket still opens, and the [Open Hours message](/configuration/tickets/messages#open-hours-message) is posted in it.
+    * With `Don't Open` on, no ticket opens outside the hours. The member gets the message privately, before any form.
+    * Staff Reply alerts wait until the hours open.
   </Accordion>
 
   <Accordion title="Auto-Close" icon="clock">

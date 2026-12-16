@@ -6,6 +6,20 @@ icon: clock-rotate-left
 
 This page lists updates to tickets, with the newest changes first. For the rest of bleed, see the [main changelog](/overview/changelog).
 
+## December 16, 2026
+
+### New Features
+
+- **Open Hours:** set the hours an option's tickets open normally, like `Mon-Fri 9:00-17:00`, in your server's timezone. Find it in the option card's `Edit a message` menu. See [Open Hours](/configuration/tickets/lifecycle#automation).
+- A ticket opened outside the hours still opens, with the Open Hours message posted in it. Turn on **Don't Open** to refuse it instead, with the message sent privately.
+- Show the hours in your message with `{ticket.hours}` and `{ticket.hours.opens}`.
+
+### Changed Behavior
+
+- Staff Reply alerts due outside an option's Open Hours wait until they open.
+
+---
+
 ## December 15, 2026
 
 ### New Features

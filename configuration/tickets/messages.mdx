@@ -76,6 +76,21 @@ Each option has its own `Staff Reply` message in the option card's `Edit a messa
 {/container}
 ```
 
+### Open Hours Message
+Each option has its own `Open Hours` message in the option card's `Edit a message` menu. It is posted in a ticket opened outside the option's Open Hours, after the greeting. With **Don't Open** on, no ticket opens and it is the private reply instead. See [Open Hours](/configuration/tickets/lifecycle#automation).
+- `{ticket.hours}` is the option's hours on one line, with your server's timezone, like `Mon-Fri 9:00-17:00 (EST)`.
+- `{ticket.hours.opens}` is when they next open.
+- The default message pings no one. A custom message pings roles only when **Allowed Mentions** is checked.
+
+```txt
+{container}
+{content: ### Out of Hours
+Our team is away right now. We're back {ticket.hours.opens}.}
+{separator}
+{content: -# Hours: {ticket.hours}}
+{/container}
+```
+
 ### Rating Message
 Each option has its own `Rating` message in the option card's `Edit a message` menu. It is DMed to the ticket creator with the rating buttons the first time their ticket closes. See [Ratings](/configuration/tickets/lifecycle#ratings).
 - Put `{controls}` where the rating buttons should go.

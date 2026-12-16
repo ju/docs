@@ -181,6 +181,11 @@ The **Edit a message** menu edits the messages sent at each point in a ticket's 
       * **Alert Message**: the alert. Leave it blank to use the default. See [Staff Reply Message](/configuration/tickets/messages#staff-reply-message)
       * **Allowed Mentions**: whether a custom alert pings roles. It is on by default, and the default alert always pings
       * **Do Once**: send one alert per ticket, instead of one each time the creator is left waiting
+    * **Open Hours**: when the option's tickets open normally. See [Open Hours](/configuration/tickets/lifecycle#automation)
+      * **Hours**: a line each, like `Mon-Fri 9:00-17:00`, in your server's timezone. Leave it blank to turn Open Hours off
+      * **Message**: posted in a ticket opened outside the hours. Leave it blank to use the default. See [Open Hours Message](/configuration/tickets/messages#open-hours-message)
+      * **Allowed Mentions**: whether a custom message pings roles. It is off by default
+      * **Don't Open**: refuse new tickets outside the hours, and send the message as an <Tooltip headline="Ephemeral Messages" tip="Ephemeral messages are only visible to the user who triggered the command." cta="Learn more" href="https://support-apps.discord.com/hc/en-us/articles/26501839512855-Ephemeral-Messages-FAQ">ephemeral</Tooltip> reply instead
   </Accordion>
   <Accordion title="Required Roles" icon="shield">
     * **Required Roles Message**: <Tooltip headline="Ephemeral Messages" tip="Ephemeral messages are only visible to the user who triggered the command." cta="Learn more" href="https://support-apps.discord.com/hc/en-us/articles/26501839512855-Ephemeral-Messages-FAQ">Ephemeral</Tooltip> message shown when a member doesn't have the option's [required roles](#creator-permissions)
