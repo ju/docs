@@ -86,7 +86,7 @@ Three menus under the rows hold the option's on/off settings. The settings selec
     * <Badge stroke color="red">Disabled by default</Badge> **Staff Can Speak On Claim**: support roles can still reply once a ticket is claimed. Needs `Keep Staff Visible On Claim`.
   </Tab>
   <Tab title="Closing">
-    * <Badge stroke color="red">Disabled by default</Badge> **Auto-Delete On Auto-Close**: lets the option's `Auto-Delete Timer` also run on tickets closed automatically for inactivity. When it's off, only tickets closed by a person are auto-deleted.
+    * <Badge stroke color="red">Disabled by default</Badge> **Auto-Delete On Auto-Close**: lets the option's `Auto-Delete Timer` also run on tickets closed automatically for inactivity. When disabled, only tickets closed by a person are auto-deleted.
     * <Badge stroke color="red">Disabled by default</Badge> **Close On Leave**: closes a ticket when its creator leaves the server, with the reason `"Ticket creator left the server."`.
     * <Badge stroke color="green">Enabled by default</Badge> **Creator Can Close**: the ticket's creator can close it.
     * <Badge stroke color="red">Disabled by default</Badge> **Keep Creator Visible**: the creator keeps seeing their ticket after it's closed. They can read it but can't send messages.
@@ -173,7 +173,7 @@ The **Edit a message** menu edits the messages sent at each point in a ticket's 
     * **Auto-Close Timer**: optional per-option timer that closes tickets after author inactivity (set it between `1m` and `30d`)
     * **Auto-Delete Message**: optional message sent when this option automatically deletes a closed ticket
     * **Auto-Delete Timer**: optional per-option timer that deletes closed ticket channels automatically. Set it to `0s` if you want the ticket to delete immediately after it is closed. Reopening or manually deleting the ticket clears that pending auto-delete. Tickets that were auto-closed are only auto-deleted if `Auto-Delete On Auto-Close` is selected in the [Closing](#behavior) menu
-    * **Cancel On Message**: when on, a message from anyone but a bot in a closed ticket that's waiting to auto-delete cancels the delete. It's off by default. See [Auto-Delete After Close](/configuration/tickets/lifecycle#automation)
+    * **Cancel On Message**: when enabled, a message from anyone but a bot in a closed ticket that's waiting to auto-delete cancels the delete. It's off by default. See [Auto-Delete After Close](/configuration/tickets/lifecycle#automation)
     * **Inactivity Message**: reminder sent when the creator has gone quiet for too long
     * **Inactivity Timer**: how long to wait before sending the inactivity reminder
     * **Staff Reply**: alerts staff when the ticket creator has waited too long for a reply. See [Staff Reply Alert](/configuration/tickets/lifecycle#automation)

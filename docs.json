@@ -141,6 +141,7 @@
               "resources/variables/leveling",
               "resources/variables/logs",
               "resources/variables/punishments",
+              "resources/variables/ratios",
               "resources/variables/sticky",
               "resources/variables/tags",
               "resources/variables/timers",

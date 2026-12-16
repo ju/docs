@@ -53,10 +53,16 @@ The following examples use YouTube, but the same `add`, `remove`, and `menu` sub
         </CodeGroup>
     </Accordion>
     <Accordion title="Managing Feeds">
-        Use `/social youtube menu` (or the matching `menu` command for another platform, such as `/social tiktok menu` or `/social instagram menu`) to view, add, or remove monitored feeds, customize notification messages and pingable mentions via **Messages** (or **Options** on Pinterest and Subreddit), change platform options, and clear feed settings.
-        <Info>
-          Feed limits per server vary by platform: **YouTube**, **Twitch**, **Kick**, **Pinterest** and **Bluesky** support up to **45** feeds; **SoundCloud** up to **35**; **X** up to **8**; **Instagram** and **Subreddit** up to **5**; and **TikTok** up to **2**. Adding an Instagram feed (including via `/social instagram menu`) requires a [Tier 3 subscription](/overview/donator-perks), and customizing or clearing **TikTok** notification messages requires a [Tier 2 subscription](/overview/donator-perks).
-        </Info>
+        Use `/social youtube menu`, or another platform's `menu` command, to view, add or remove feeds, set messages and pingable mentions, change platform options, and clear feed settings.
+
+        | Feeds per server | Platforms |
+        | --- | --- |
+        | 45 | YouTube, Twitch, Kick, Pinterest, Bluesky |
+        | 35 | SoundCloud |
+        | 8 | X |
+        | 5 | Instagram ([Tier 3](/overview/donator-perks)), Subreddit |
+        | 2, or 5 with [Tier 3](/overview/donator-perks) | TikTok |
+
         <Tip>
         When customizing notification messages, enable the **pingable** option if you want a role or user mention in the message to notify them.
         </Tip>
@@ -74,7 +80,7 @@ The following examples use YouTube, but the same `add`, `remove`, and `menu` sub
 
 ## Message Variables
 
-The **SoundCloud** and **YouTube** variables that can be used in custom notification messages can be found on the [variables](/resources/scripting/variables) page.
+Each platform has its own variables for custom notification messages. You can find them on the [X](/resources/variables/x), [Instagram](/resources/variables/instagram), [TikTok](/resources/variables/tiktok), [Bluesky](/resources/variables/bluesky), [YouTube](/resources/variables/youtube), [Subreddit](/resources/variables/reddit), [SoundCloud](/resources/variables/soundcloud), [Pinterest](/resources/variables/pinterest), [Twitch](/resources/variables/twitch) and [Kick](/resources/variables/kick) variables pages.
 
 ## Platform Options
 
@@ -106,7 +112,7 @@ Platform-specific feed options are managed inside each platform's `menu` command
         </CodeGroup>
     </Accordion>
     <Accordion title="TikTok Stories">
-        Toggle notifications for a user's TikTok stories with the **Stories** option in `/social tiktok menu`. It is off for a new feed, and it applies to every feed of that account in the server, like **Live**. When you turn it on, every story that is still up is posted, oldest first.
+        Toggle notifications for a user's TikTok stories with **Stories** in `/social tiktok menu`. It is off for a new feed and applies to every feed of that account. When enabled, stories that are still up are posted, oldest first.
         <CodeGroup>
         ```javascript Syntax
         /social tiktok menu
@@ -130,10 +136,23 @@ Platform-specific feed options are managed inside each platform's `menu` command
         </CodeGroup>
     </Accordion>
     <Accordion title="Bluesky Thread Replies">
-        Toggle notifications for an account's replies in its own threads in `/social bluesky menu`. It is off for a new feed, so only the first post of a thread is posted. When it is on, each of the account's replies in that thread is posted as its own message, up to **50** per thread. Replies to other people are never posted.
+        Toggle notifications for an account's replies in its own threads in `/social bluesky menu`. It is off for a new feed. When enabled, each reply is posted as its own message, up to **50** per thread. Replies to other people are never posted.
         <CodeGroup>
         ```javascript Syntax
         /social bluesky menu
+        ```
+        </CodeGroup>
+    </Accordion>
+    <Accordion title="Card Color">
+        Set a platform's card color with **Color**, under **Options** in its menu. Use a hex code (such as `#e1306c`) or a color name. It applies to every feed of that platform.
+        <CodeGroup>
+        ```javascript Syntax
+        /social x menu
+        /social instagram menu
+        /social tiktok menu
+        /social bluesky menu
+        /social twitch menu
+        /social kick menu
         ```
         </CodeGroup>
     </Accordion>
@@ -174,6 +193,6 @@ A Bluesky post labeled as adult content is only posted in a channel marked as NS
 </Card>
 
 <Card title="Customizing the Message" icon="message">
-You can customize the message dispatched for each platform from its `menu` command (such as `/social youtube menu`). The message can be raw text, [components](/resources/scripting/components) or an [embed](/resources/scripting/embeds) with [variables](/resources/scripting/variables). You can also toggle embeds for Pinterest in `/social pinterest menu`, and set or clear the embed color for subreddits in `/social subreddit menu`.
+You can customize each platform's message from its `menu` command, such as `/social youtube menu`. It can be raw text, [components](/resources/scripting/components) or an [embed](/resources/scripting/embeds).
 
 </Card>

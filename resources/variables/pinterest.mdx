@@ -14,28 +14,44 @@ These variables can be used in the Pinterest feed message, which is sent with ea
   Variables must be written exactly as shown, without any spaces inside the brackets. Misspelled variables will not cause an error. They will appear as raw text instead.
 </Warning>
 
+## Required Variables
+
+An embed or components script must contain `{pinterest.media}` to keep the pin's image or video. Without it, bleed replies "Your **Pinterest message** needs `{pinterest.media}`". Scripts saved before this rule keep posting.
+
 ## Variables
 
-| Variable                    | Output                                            |
-| --------------------------- | ------------------------------------------------- |
-| `{pinterest.url}`           | The pin's link                                    |
-| `{pinterest.title}`         | The pin's title (possibly empty)                  |
-| `{pinterest.image}`         | The pin's image (possibly empty)                  |
-| `{pinterest.video}`         | The pin's video as an MP4 (possibly empty)        |
-| `{pinterest.board}`         | The board's name (possibly empty)                 |
-| `{pinterest.author}`        | The pin author's username                         |
-| `{pinterest.author.avatar}` | The pin author's profile picture (possibly empty) |
+| Variable                    | Output                                             |
+| --------------------------- | -------------------------------------------------- |
+| `{pinterest.url}`           | The pin's link                                     |
+| `{pinterest.title}`         | The pin's title (possibly empty)                   |
+| `{pinterest.image}`         | The pin's image (possibly empty)                   |
+| `{pinterest.video}`         | The pin's video as an MP4 (possibly empty)         |
+| `{pinterest.board}`         | The board's name (possibly empty)                  |
+| `{pinterest.author}`        | The pin author's username                          |
+| `{pinterest.author.avatar}` | The pin author's profile picture (possibly empty)  |
+| `{pinterest.media}`         | The pin's image or video, as bleed's card shows it |
 
 ## Notes
 
 - `{pinterest.video}` is empty for image pins.
 - When **Embeds** is off for the channel, raw text is sent as the post's text, with the pin's file.
 
+## Post Media
+
+`{pinterest.media}` is the pin's image or video, as bleed's card shows it.
+
+| Used in | Shows |
+| --- | --- |
+| A gallery, like `{gallery: {pinterest.media}}` | The image or video |
+| An embed script | The image or video, above the embed |
+| A `{thumbnail: ...}`, or an embed's `{image: ...}` | The first image |
+| Raw text | Cannot be used |
+
 ## Format
 
 - Raw text is sent above bleed's card.
 - An embed or components script replaces bleed's card and is the whole post.
 - In a components script, `{pingable: everyone}` only pings while **Allow @everyone and role mentions** is on for the feed.
-- If the message cannot be sent, bleed's card is sent without it.
+- If the message or the pin's media cannot be sent, bleed's card is sent instead.
 
 Every other shared variable can be found on the [variables](/resources/scripting/variables) page.

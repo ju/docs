@@ -1,0 +1,44 @@
+---
+title: "Ratios"
+description: "Variables for the ratio callout."
+icon: "fire"
+---
+
+These variables can be used in the Callout Message, which bleed sends as a reply to a ratio when **Ratio Callouts** is turned on. You can set it with the **Callout Message** setting on the `/stats config` command. The message can be raw text, [components](/resources/scripting/components) or an [embed](/resources/scripting/embeds).
+
+<Info>
+  `{user.*}` is the member who made the ratio. Every `{user.*}`, `{guild.*}`, `{date.*}`, `{time.*}` and `{roblox.*}` variable on the [variables](/resources/scripting/variables) page can be used, but `{channel.*}` variables cannot.
+</Info>
+
+<Warning>
+  Variables must be written exactly as shown, without any spaces inside the brackets. Misspelled variables will not cause an error. They will appear as raw text instead.
+</Warning>
+
+## Required Variables
+
+A Callout Message cannot be saved without `{ratio.target}` or `{ratio.target_mention}`. If neither is used, bleed replies "Your **callout message** needs `{ratio.target}`" and keeps your old message.
+
+## Most Used
+
+| Variable                   | Output                                                           |
+| -------------------------- | ---------------------------------------------------------------- |
+| `{ratio.target}`           | The name of the member who got ratio'd (`a member` if they left) |
+| `{ratio.target_mention}`   | The mention of the member who got ratio'd                        |
+| `{ratio.reactions}`        | The number of reactions on the ratio                             |
+| `{ratio.target_reactions}` | The number of reactions on the message that got ratio'd          |
+| `{ratio.url}`              | The ratio's link                                                 |
+| `{ratio.count}`            | How many times the member has ratio'd someone in the server      |
+| `{user.mention}`           | The mention of the member who made the ratio                     |
+| `{user.name}`              | The username of the member who made the ratio                    |
+
+The callout never pings anyone. Mentions show as names.
+
+## Default Message
+
+When no Callout Message is set, or a saved one stops working, bleed sends its default message in a box:
+
+```
+🔥 @member ratio'd @other - 12 reactions to 4
+```
+
+Every other shared variable can be found on the [variables](/resources/scripting/variables) page.

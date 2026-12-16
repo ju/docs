@@ -4,7 +4,7 @@ description: "Variables for Bluesky feed messages."
 icon: "bluesky"
 ---
 
-These variables can be used in the Bluesky feed message, which is sent with each new post from a Bluesky account. The message is set with `/social bluesky menu`, under **Messages**. It can be raw text, [components](/resources/scripting/components) or an [embed](/resources/scripting/embeds).
+These variables can be used in the Bluesky feed message, which is sent with each new post from a Bluesky account. The message is set with `/social bluesky menu`, under **Options** and then **Messages**. It can be raw text, [components](/resources/scripting/components) or an [embed](/resources/scripting/embeds).
 
 <Info>
   Every `{guild.*}`, `{date.*}` and `{time.*}` variable on the [variables](/resources/scripting/variables) page can be used, but `{channel.*}` variables cannot.
@@ -14,31 +14,47 @@ These variables can be used in the Bluesky feed message, which is sent with each
   Variables must be written exactly as shown, without any spaces inside the brackets. Misspelled variables will not cause an error. They will appear as raw text instead.
 </Warning>
 
+## Required Variables
+
+An embed or components script must contain `{bluesky.media}` to keep the post's video and images. Without it, bleed replies "Your **Bluesky message** needs `{bluesky.media}`". Scripts saved before this rule keep posting.
+
 ## Variables
 
-| Variable                  | Output                                                              |
-| ------------------------- | ------------------------------------------------------------------- |
-| `{bluesky.url}`           | The post's link                                                     |
-| `{bluesky.text}`          | The post's text (possibly empty)                                    |
-| `{bluesky.author}`        | The post author's handle                                            |
-| `{bluesky.author.name}`   | The post author's display name (possibly empty)                     |
-| `{bluesky.author.avatar}` | The post author's profile picture (possibly empty)                  |
-| `{bluesky.image}`         | The post's first image, or a video's thumbnail (possibly empty)     |
-| `{bluesky.created_at}`    | The post's date in UTC (e.g. `2026-11-20 18:30:00`, possibly empty) |
-| `{bluesky.quote.author}`  | The quoted post author's handle (possibly empty)                    |
-| `{bluesky.quote.text}`    | The quoted post's text (possibly empty)                             |
-| `{bluesky.reposter}`      | The handle of the account that reposted it (possibly empty)         |
+| Variable                  | Output                                                                   |
+| ------------------------- | ------------------------------------------------------------------------ |
+| `{bluesky.url}`           | The post's link                                                          |
+| `{bluesky.text}`          | The post's text (possibly empty)                                         |
+| `{bluesky.author}`        | The post author's handle                                                 |
+| `{bluesky.author.name}`   | The post author's display name (possibly empty)                          |
+| `{bluesky.author.avatar}` | The post author's profile picture (possibly empty)                       |
+| `{bluesky.image}`         | The post's first image, or a video's thumbnail (possibly empty)          |
+| `{bluesky.created_at}`    | The post's date in UTC (e.g. `2026-11-20 18:30:00`, possibly empty)      |
+| `{bluesky.quote.author}`  | The quoted post author's handle (possibly empty)                         |
+| `{bluesky.quote.text}`    | The quoted post's text (possibly empty)                                  |
+| `{bluesky.reposter}`      | The handle of the account that reposted it (possibly empty)              |
+| `{bluesky.media}`         | The post's video and images, as bleed's card shows them (possibly empty) |
 
 ## Notes
 
 - `{bluesky.quote.author}` and `{bluesky.quote.text}` are empty unless the post quotes another post.
 - `{bluesky.reposter}` is only filled for a repost. Then `{bluesky.author}`, `{bluesky.author.name}` and `{bluesky.author.avatar}` are the account that wrote the original post, and `{bluesky.reposter}` is the feed's account.
 
+## Post Media
+
+`{bluesky.media}` is the post's video and images, up to **10**, as bleed's card shows them.
+
+| Used in | Shows |
+| --- | --- |
+| A gallery, like `{gallery: {bluesky.media}}` | The video and images |
+| An embed script | The video and images, above the embed |
+| A `{thumbnail: ...}`, or an embed's `{image: ...}` | The first image |
+| Raw text | Cannot be used |
+
 ## Format
 
 - Raw text is sent above bleed's card.
 - An embed or components script replaces bleed's card and is the whole post.
 - In a components script, `{pingable: everyone}` only pings while **Allow @everyone and role mentions** is on for the feed.
-- If the message cannot be sent, bleed's card is sent without it.
+- If the message or the post's media cannot be sent, bleed's card is sent instead.
 
 Every other shared variable can be found on the [variables](/resources/scripting/variables) page.

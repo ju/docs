@@ -4,7 +4,7 @@ description: "Variables for Instagram feed messages."
 icon: "instagram"
 ---
 
-These variables can be used in the Instagram feed message, which is sent with each new post or story from an Instagram account. The message is set with `/social instagram menu`, under **Messages**. It can be raw text, [components](/resources/scripting/components) or an [embed](/resources/scripting/embeds).
+These variables can be used in the Instagram feed message, which is sent with each new post or story from an Instagram account. The message is set with `/social instagram menu`, under **Options** and then **Messages**. It can be raw text, [components](/resources/scripting/components) or an [embed](/resources/scripting/embeds).
 
 <Info>
   Every `{guild.*}`, `{date.*}` and `{time.*}` variable on the [variables](/resources/scripting/variables) page can be used, but `{channel.*}` variables cannot.
@@ -13,6 +13,10 @@ These variables can be used in the Instagram feed message, which is sent with ea
 <Warning>
   Variables must be written exactly as shown, without any spaces inside the brackets. Misspelled variables will not cause an error. They will appear as raw text instead.
 </Warning>
+
+## Required Variables
+
+An embed or components script must contain `{instagram.media}` to keep the post's video and pictures. Without it, bleed replies "Your **Instagram message** needs `{instagram.media}`". Scripts saved before this rule keep posting.
 
 ## Variables
 
@@ -25,17 +29,29 @@ These variables can be used in the Instagram feed message, which is sent with ea
 | `{instagram.author.name}`   | The account's full name (possibly empty)                                    |
 | `{instagram.author.avatar}` | The account's profile picture (possibly empty)                              |
 | `{instagram.created_at}`    | The post's date in UTC (e.g. `2026-11-20 18:30:00`, possibly empty)         |
+| `{instagram.media}`         | The post's video and pictures, as bleed's card shows them                   |
 
 ## Notes
 
 - For a story, `{instagram.url}` is the account's stories page, and `{instagram.caption}` is empty.
 - `{instagram.image}` is empty when the post has only videos.
 
+## Post Media
+
+`{instagram.media}` is the post's video and pictures, up to **10**, as bleed's card shows them.
+
+| Used in | Shows |
+| --- | --- |
+| A gallery, like `{gallery: {instagram.media}}` | The video and pictures |
+| An embed script | The video and pictures, above the embed |
+| A `{thumbnail: ...}`, or an embed's `{image: ...}` | The first picture |
+| Raw text | Cannot be used |
+
 ## Format
 
 - Raw text is sent above bleed's card.
 - An embed or components script replaces bleed's card and is the whole post.
 - In a components script, `{pingable: everyone}` only pings while **Allow @everyone and role mentions** is on for the feed.
-- If the message cannot be sent, bleed's card is sent without it.
+- If the message or the post's media cannot be sent, bleed's card is sent instead.
 
 Every other shared variable can be found on the [variables](/resources/scripting/variables) page.

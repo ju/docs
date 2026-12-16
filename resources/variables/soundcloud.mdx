@@ -14,11 +14,11 @@ These variables can be used in the SoundCloud feed message, which is sent with e
   Variables must be written exactly as shown, without any spaces inside the brackets. Misspelled variables will not cause an error. They will appear as raw text instead.
 </Warning>
 
-## Variables
+## Required Variables
 
-<Info>
-  The message must use at least **one** of these variables.
-</Info>
+Every message must use at least **one** of the [variables](#variables) below. An embed or components script must also contain `{sc.url}` or `{sc.artwork.url}`. Without either, bleed replies "Your **SoundCloud message** needs `{sc.url}`". Scripts saved before this rule keep posting.
+
+## Variables
 
 | Variable                | Output                                                      |
 | ----------------------- | ----------------------------------------------------------- |
