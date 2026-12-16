@@ -6,6 +6,42 @@ icon: clock-rotate-left
 
 This page lists updates to tickets, with the newest changes first. For the rest of bleed, see the [main changelog](/overview/changelog).
 
+## December 15, 2026
+
+### New Features
+
+- **Move and Access buttons:** an option can put `Move` and `Access` on its open tickets. Move opens the Move Ticket card and Access opens the ticket's Allowed Members & Roles, both only for you. Tick **Show Button** in each one's form. See [Move and Access Buttons](/configuration/tickets/options#move-and-access-buttons).
+
+### Changed Behavior
+
+- The Close, Reopen, Keep Open, Delete, Claim and rating buttons use bleed's own ticket emojis when you haven't set one.
+- `{ticket.rating}` shows that rating emoji too, when the option has none set.
+- A delete sent while a ticket is still closing waits for the close to finish.
+
+### Bug Fixes
+
+- A ticket couldn't open in a server where bleed doesn't have Administrator. bleed now lets itself into each new ticket channel.
+- Closing a ticket and deleting it right after said it couldn't save the closed state.
+
+---
+
+## December 13, 2026
+
+### New Features
+
+- **New transcript viewer:** transcripts are drawn as Discord draws the messages, with profiles, threads, stickers and reactions. A link to another message in the ticket scrolls to it, and right-clicking a message copies its link or ID. See [Transcripts](/configuration/tickets/lifecycle#transcripts).
+- **Transcript Downloads:** the server owner picks who can download transcripts, on `/tickets access`. See [Transcript Downloads](/configuration/tickets/access#transcript-downloads).
+- On the transcript site, your server's list has a **Filter** for types, claimed tickets and ratings, a **Rating** column, and **Columns** to hide the ones you don't need.
+
+### Changed Behavior
+
+- Transcripts open in the new viewer. A ticket closed before keeps its old transcript.
+- A deleted ticket's transcript is saved at the end of the delete countdown, so it has what was said during the countdown.
+- Only the server owner, administrators and the roles picked can download a transcript. Everyone else who can open it, the ticket's creator included, no longer sees Save.
+- Ticket cards and logs show each member's username beside their mention, so it still reads when Discord shows @unknown-user.
+
+---
+
 ## Ticket Forms Update
 
 ### New Features

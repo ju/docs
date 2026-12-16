@@ -130,7 +130,7 @@ Each group of commands below has its own access rule.
   </Accordion>
 
   <Accordion title="Ticket Modifications" icon="bolt">
-    For modifying ticket channels, these all share the same main access rule (**Delete, Reopen, Move, Transcript, Allow, Allow List, Deny, Rename**).
+    For modifying ticket channels, these all share the same main access rule (**Delete, Reopen, Move, Transcript, Allow, Access, Deny, Rename**). The `Delete`, `Reopen`, `Move` and `Access` buttons in a ticket follow it too.
 
     **These require one of the following:**
     - The current claimer
@@ -143,7 +143,7 @@ Each group of commands below has its own access rule.
     | `/tickets delete [channel] [reason]` | Delete a ticket and its channel. | `/tickets delete channel:#case-1 reason:Spam` | |
     | `/tickets reopen [channel] [reason]` | Reopen a ticket. | `/tickets reopen channel:#case-1 reason:Actually needs help` | |
     | `/tickets move [channel] [reason]` | Move a ticket to another panel, option or category from a card, or move a regular text channel to a category picked from a dropdown. | `/tickets move channel:#case-1 reason:escalated to billing` | For non-ticket channels: The user must have `Manage Channels`. |
-    | `/tickets transcript [channel] [id]` | Generate or refresh a ticket transcript, or fetch an existing one by case ID. | `/tickets transcript channel:#case-1` | |
+    | `/tickets transcript [channel] [case_id]` | Generate or refresh a ticket transcript, or fetch an existing one by case ID. | `/tickets transcript channel:#case-1` | |
     | `/tickets allow (target) [channel]` | Allow a user or role to view and send in a ticket. | `/tickets allow target:@bryce` | |
     | `/tickets access [channel]` | Manage a ticket's allowed members and roles, and its trainee permissions, on one card. | `/tickets access` | A page you can't use is hidden. Trainee Permissions needs a <Badge stroke color="red">Support</Badge> or <Badge stroke color="yellow">Staff</Badge> role, or `administrator`. |
     | `/tickets deny (target) [channel]` | Remove a user or role from a ticket. | `/tickets deny target:@bryce` | |
@@ -154,6 +154,7 @@ Each group of commands below has its own access rule.
       - `/tickets allow` and `/tickets deny` require the bot to have `Manage Channels`.
       - `/tickets delete` is strict for trainees. A trainee cannot delete a ticket.
       - `/tickets delete` deletes the ticket right away without a confirmation, and replies with the delete countdown. The `Delete` button inside a ticket still asks first.
+      - A delete sent while the ticket is still closing waits for the close to finish first.
       - `/tickets rename` supports [ticket variables](/configuration/tickets/variables) in tickets, like `refund-{ticket.author.name}`.
       - `/tickets transcript` by case ID falls back to archived transcript access. If there is no matching live ticket record, only the server owner or an administrator can access it.
     </Info>
@@ -171,7 +172,7 @@ Each group of commands below has its own access rule.
     | --------| ----------- | ------- |
     | `/tickets notes [channel]` | View and manage private staff notes on a ticket. | `/tickets notes channel:#case-1` |
     | `/tickets notes [member]` | View the notes on every ticket a member opened. | `/tickets notes member:@bryce` |
-    | `/tickets notes [id]` | View and manage the notes on a ticket by its case ID, even if its channel is gone. | `/tickets notes id:12` |
+    | `/tickets notes [case_id]` | View and manage the notes on a ticket by its case ID, even if its channel is gone. | `/tickets notes case_id:12` |
 
     <Info>The ticket creator can never view the notes on their own ticket, even as an administrator. Notes can be used while someone else has the ticket claimed. See [Notes](/configuration/tickets/lifecycle#notes).</Info>
   </Accordion>
@@ -185,7 +186,7 @@ Each group of commands below has its own access rule.
 
     | Command | Description | Example |
     | --------| ----------- | ------- |
-    | `/tickets reason (action) (reason) [channel] [id]` | Update a stored ticket action reason (`claim`, `close`, `reopen`, or `delete`). | `/tickets reason action:close reason:user was spamming channel:#case-1` |
+    | `/tickets reason (action) (reason) [channel] [case_id]` | Update a stored ticket action reason (`claim`, `close`, `reopen`, or `delete`). | `/tickets reason action:close reason:user was spamming channel:#case-1` |
   </Accordion>
 
   <Accordion title="Trainee Options" icon="graduation-cap">

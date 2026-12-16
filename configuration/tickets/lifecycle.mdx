@@ -90,11 +90,12 @@ icon: arrow-progress
     Deleting a ticket:
     * Marks the ticket deleted.
     * Records who deleted it and why.
-    * Generates or refreshes a transcript before deletion, even if no log channel is configured.
+    * Saves the transcript at the end of the delete countdown, just before the channel goes, so it has what was said during the countdown. This happens even if no log channel is configured.
     * Can log the final result in the configured log channel.
     * Removes the channel after the configured delete delay.
 
     `/tickets delete` deletes the ticket right away without asking you to confirm, and replies with the delete countdown. The `Delete` button inside the ticket still asks for confirmation.
+    
   </Accordion>
 </AccordionGroup>
 
@@ -240,7 +241,18 @@ A transcript is a saved copy of a ticket's messages, linked in your log channel.
 * Include transcript links in logs and variables.
 * Fetch an existing saved transcript by case ID.
 
+Transcripts open in bleed's transcript viewer, drawn as Discord draws the messages: embeds, components, uploads, stickers, reactions and threads. In the viewer:
+* Click a member's name, picture or mention to open their profile.
+* A link to another message in the same ticket scrolls to that message.
+* Right-click a message to copy its link or ID. The link opens the transcript at that message.
+* An upload still being saved after the close is marked **Saving**.
+* **Save** downloads the transcript as one file you can open without the site. Only the server owner, administrators and the roles picked in [Transcript Downloads](/configuration/tickets/access#transcript-downloads) see it.
+
+A ticket closed before the viewer came keeps its old transcript.
+
+On the transcript site, your server's list of transcripts has a **Filter** for types, claimed or unclaimed tickets, and ratings, a **Rating** column, and **Columns** to hide the ones you don't need. Columns is saved for you on each server.
+
 **Commands:**
 * `/tickets transcript`
 * `/tickets transcript channel:<channel>`
-* `/tickets transcript id:<case ID>`
+* `/tickets transcript case_id:<case ID>`

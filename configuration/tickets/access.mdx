@@ -78,6 +78,8 @@ Support visibility is controlled per option. If an option does not define suppor
 
   <Accordion title="View access" icon="list-ol">
     Shows the members and roles let into the current ticket, or the ticket specified, by hand. Press **Add** to let in up to 25 at once (members only in a thread ticket), or **Remove** to take some out. Pick **Trainee Permissions** in the dropdown to manage the ticket's trainees on the same card. A page you can't use is hidden.
+
+    An option can also put an **Access** button on its tickets, which opens this page. See [Move and Access Buttons](/configuration/tickets/options#move-and-access-buttons).
     <CodeGroup>
 
 ```javascript Syntax
@@ -104,3 +106,16 @@ Support visibility is controlled per option. If an option does not define suppor
 </CodeGroup>
   </Accordion>
 </AccordionGroup>
+
+---
+
+## Transcript Downloads
+<Callout icon="earth" color="#658A95" iconType="regular">This setting applies to every transcript in the server.</Callout>
+
+The server owner picks who can download (**Save**) the server's transcripts. Run `/tickets access` and pick **Transcript Downloads** in the dropdown. Only the server owner sees this page, in a ticket or out of one.
+
+* **Owner**: can always download.
+* **Admins**: can download unless you turn it off.
+* **Roles**: the roles you pick can download too.
+
+Everyone else who can open a transcript, the ticket's creator included, can read it but doesn't see **Save**.

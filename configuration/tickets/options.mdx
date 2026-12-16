@@ -120,13 +120,20 @@ The creator, support roles and trainee roles each have their own permissions lis
 
 ## Ticket Buttons
 
-The **Edit a ticket button** menu edits the buttons on the option's tickets: `Claim`, `Close`, `Delete`, `Keep Open` and `Reopen`. Each one has its own:
+The **Edit a ticket button** menu edits the buttons on the option's tickets: `Claim`, `Close`, `Delete`, `Keep Open`, `Reopen`, `Move` and `Access`. Each one has its own:
 - **Label**
-- **Emoji**
+- **Emoji**: with none set, each button uses bleed's own ticket emoji.
 - **Color**
-- **Reason popup**: whether pressing it asks for a reason. Not available for `Keep Open`.
+- **Reason popup**: whether pressing it asks for a reason. Not available for `Keep Open`, `Move` or `Access`.
 
 `Keep Open` is shown on [close requests](/configuration/tickets/lifecycle#close-requests), next to a `Close` button that uses the option's own `Close` settings.
+
+### Move and Access Buttons
+
+`Move` and `Access` are hidden until you tick **Show Button** in their form. Then they're on the option's open tickets, after `Close` and `Claim`, in [Thread Mode](/configuration/tickets/thread-mode) too. A ticket that's already open gets them the next time its buttons change, like on a claim.
+
+- **Move** opens the [Move Ticket](/configuration/tickets/lifecycle) card, only for you. It has the same rules as `/tickets move`.
+- **Access** opens the ticket's **Allowed Members & Roles**, only for you, to add or remove members and roles. It has the same rules as `/tickets access`, and its Add and Remove the same as `/tickets allow` and `/tickets deny`.
 
 <Info>
   The `Delete` button always asks to confirm, even with the reason popup turned off, so a ticket isn't deleted by accident.
