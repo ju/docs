@@ -24,8 +24,8 @@ A Callout Message cannot be saved without `{ratio.target}` or `{ratio.target_men
 | -------------------------- | ---------------------------------------------------------------- |
 | `{ratio.target}`           | The name of the member who got ratio'd (`a member` if they left) |
 | `{ratio.target_mention}`   | The mention of the member who got ratio'd                        |
-| `{ratio.reactions}`        | The number of reactions on the ratio                             |
-| `{ratio.target_reactions}` | The number of reactions on the message that got ratio'd          |
+| `{ratio.reactions}`        | How many members reacted to the ratio                            |
+| `{ratio.target_reactions}` | How many members reacted to the message that got ratio'd         |
 | `{ratio.url}`              | The ratio's link                                                 |
 | `{ratio.count}`            | How many times the member has ratio'd someone in the server      |
 | `{user.mention}`           | The mention of the member who made the ratio                     |
@@ -38,7 +38,7 @@ The callout never pings anyone. Mentions show as names.
 When no Callout Message is set, or a saved one stops working, bleed sends its default message in a box:
 
 ```
-🔥 @member ratio'd @other - 12 reactions to 4
+🔥 @member ratio'd @other - 12 members to 4
 ```
 
 Every other shared variable can be found on the [variables](/resources/scripting/variables) page.

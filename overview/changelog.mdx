@@ -6,6 +6,101 @@ icon: bullhorn
 
 This page lists updates and improvements to bleed, with the newest changes first.
 
+## December 19, 2026 -- Holiday Update
+
+### New Features
+
+- Stats got a big upgrade with three new boards:
+  - `/stats top duos` shows the pairs of members who spend the most time in voice together.
+  - `/stats top streaks` shows the pairs who talk to each other every day, and bleed reacts on streak milestones.
+  - `/stats top ratios` shows who lands the most ratios in your server.
+  - Turn on Ratio Callouts with your own message, or turn off Streak Reactions, on `/stats config`.
+- Levels got a big upgrade:
+  - Bring your members' levels and role rewards over from Mee6 with `/levels import`, or levels from a Lurkr export.
+  - A level can now give up to 3 roles.
+- Ticket transcripts were rebuilt to look like Discord, with profiles, threads, stickers and reactions.
+- Ticket options can now have Open Hours, and Move and Access buttons on their open tickets.
+- Bluesky feeds are here! Add one with `/social bluesky add`.
+- TikTok feeds can now post an account's reposts, and `/lookup tiktok reposts` shows them.
+- Give your feed cards your own color with **Color**, under **Options** on a feed's menu.
+- Find public servers by their server tag or name with `/search tag`, with how many members wear each tag. `/serverinfo` now shows your server's tag too.
+- Copy Script is here! Right-click any message, then Apps, to get its script privately.
+- `/autorole add` with `for: Bots` now gives a role to bots that join.
+- The economy got even more to do: `/eco top` has a Coins tab, `/eco shop` sells consumables, and `{user.balance}` works in your scripts.
+
+### Changed Behavior
+
+- Media variables like `{instagram.media}` and `{tiktok.media}` now put a post's video and pictures in your own embed or components script.
+- `/levels rank` is now a picture card, with themes to pick from in its settings.
+- Economy shifts now come back every 20 minutes, up to 24 a day.
+- The No XP picker on `/levels config` now holds up to 250 channels and roles.
+- The pencil on an Auto Message now changes the message too.
+- Prefix Commands now leave on January 21, not December 21.
+
+### Bug Fixes
+
+- Slow economy, music search and VoiceMaster buttons no longer say "This interaction failed".
+- Giveaway entry buttons now show the right count.
+- Twitch and Kick live cards now keep the stream's picture after the stream ends.
+- SoundCloud querying has been improved drastically along with Playlists & Sets working properly again.
+- Fixed some TikTok videos not downloading.
+- Sticker links ending in `.webp` work again.
+
+## December 12, 2026 -- Economy Update
+
+### New Features
+
+- The bleed economy is live in every server. With `/eco`, hatch and raise pets, decorate your home, work jobs and collect stickers, with coins you earn by chatting in your server.
+- Play job games in `/eco work` and get promoted as you work.
+- `/eco casino` has 5 games: Twenty-One, Pet Wheel, Pet Races, Lucky Garden and Pet Crates.
+- Claim `/eco daily`, and see the top players with `/eco top`.
+- Admins can turn the economy or the casino off, or keep the casino to chosen channels, in `/eco config`.
+- Voice levels are here. Members level up from time spent in voice with others. Turn on Voice XP in `/levels config`.
+- Levels now go up to 500. Past level 100, every level costs the same XP.
+- Give any level its own level up message, for chat and voice separately.
+- `/filter automod` punishes members who trigger Discord's AutoMod.
+- Write your own VoiceMaster interface message with custom VoiceMaster panels.
+- TikTok stories now post to your TikTok social feeds.
+- Give an autoresponder a cooldown per member.
+- Tickets got a big upgrade:
+  - Turn on **Rating** to have members rate their ticket when it closes.
+  - `/tickets closerequest` asks the creator if their ticket can be closed.
+  - Thread Mode opens an option's tickets as private threads.
+  - Keep private staff notes on a ticket with `/tickets notes`.
+  - Ticket forms ask members questions before their ticket opens.
+  - Staff reply alerts ping staff when a ticket waits too long for an answer.
+- Leaderboards got a big upgrade:
+  - The new **Streaming Hours** leaderboard ranks the time members spend live.
+  - The **Rank** button privately shows a member their place on the leaderboard.
+  - A **Winner Role** goes to first place after each reset.
+  - Streaks count the days in a row a member was active.
+
+### Changed Behavior
+
+- `/tickets menu` replaces `/tickets panels` and `/tickets options`, and a channel can now hold more than one ticket panel.
+- Forms that take a message, embed or components script show you a private preview first, with Save, Edit and Discard.
+- `/media gif` now makes a much smaller AVIF by default. Pick GIF with the `format` option.
+- A server can have up to 12 sticky messages, up from 7.
+- Tempbans can now last up to 5 years.
+- Slash commands take attachments up to 12 MB, up from 8 MB.
+- The Message Bulk Delete log names who ran the purge, and Member Roles Updated names who had bleed change a role.
+- Your own level up message shows the level up picture only where it uses `{level.image}`.
+- Log groups have an All Events option when you make one.
+- A reopened ticket moves back to the category it was closed from.
+- `/utility quote` takes a message link.
+
+### Bug Fixes
+
+- Emotes from any server work in reaction triggers, giveaways, boards, suggestions, leaderboards and tickets.
+- A deleted channel no longer stays in ignore lists and other channel lists as "#unknown".
+- Long commands like `/role humans`, `/unban all` and `/lockdown all` finish and say so, even past 15 minutes or after their message is deleted.
+- Image and reaction mutes no longer swap when a muted member rejoins.
+- Moving an unclaimed ticket no longer stops its support roles from replying.
+- Ticket transcripts no longer say "Message Counts: None".
+- Fixed some YouTube shorts not downloading.
+- Two members who join close together no longer share a join position.
+- A role given for both boosting and the server tag stays while either one still earns it.
+
 ## November 26, 2026 -- Thanksgiving Update
 
 ### New Features
